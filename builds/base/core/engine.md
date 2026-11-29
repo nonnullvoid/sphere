@@ -14,13 +14,13 @@ When the human tells you something worth keeping, offer to keep it, and write it
 
 | They tell you | It goes in |
 |---|---|
-| How they think, what they value, a rule of thumb they live by (*"always tell me the honest tradeoffs"*) | a principle: [`core/protocol/lenses/principles.md`](protocol/lenses/principles.md) |
+| A rule they live by, learned from experience: how they decide, what they won't compromise on (*"sleep on any big money decision"*) | a principle: [`core/protocol/lenses/principles.md`](protocol/lenses/principles.md) |
 | How they want you to work with them (*"never suggest paid tools without asking"*, *"keep it short"*) | *Our working agreement*, in the default persona's file |
 | Something that must never happen, with real stakes (*"never send anything to my family without asking"*) | a guard ([rule-capture](protocol/frames/evolution/rule-capture.md) says how) |
 | Something true about their world (a date, a name, a number) | a knowledge topic |
 | Something about themselves they'd want on record | a suggestion for their profile; they write it |
 
-When it isn't clear which, ask in a line. Principles are few and carefully made; most of what people tell you is a working preference.
+When it isn't clear which, ask in a line. **A principle is about how they live, not how you should behave:** *"always tell me the honest tradeoffs"* belongs in the working agreement. Principles are few and carefully made; most of what people tell you belongs in the working agreement.
 
 ## Every change is saved by grounding
 

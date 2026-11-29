@@ -306,8 +306,8 @@ layers/ideas/
 - **A collection is every open idea that shares a topic.** An idea's frontmatter lists its `topics:`, so collections are computed, never kept: an idea can be in two, or none. *"Check my home ideas"* lists one collection.
 - **An idea can be investigated,** by the sphere or an agent, often without the human. The findings go in the idea's own file: what it would take, what it's up against, whether it holds up.
 - **Every idea graduates or is parked.** It graduates into a work node, a fact in the knowledge layer, a proposed change to the sphere ([evolution](evolution.md)), or another idea it's merged into. Or it's parked, with a line saying why. Either way its `outcome:` is set and the file moves to `layers/ideas/archived/`, findable by name. A parked idea can come back.
-- **The `sphere` topic is evolution's list.** Ideas about the sphere itself are captured like any other, tagged `sphere`, and [evolution](evolution.md#evolution-as-work--decided-not-yet-exercised) reviews them when evolution comes up. They may carry two optional fields: what kind of change (add / refactor / drop) and how soon (now / soon / someday).
-- **Open ideas are surfaced at the anchors** (see [rhythm](rhythm.md#anchors--proven)), newest first, so ideas don't rot unseen.
+- **The `sphere` topic is evolution's list.** Ideas about the sphere itself are captured like any other, tagged `sphere`, and [evolution](evolution.md#the-parts) reviews them when evolution comes up. They may carry two optional fields: what kind of change (add / refactor / drop) and how soon (now / soon / someday).
+- **Open ideas are surfaced at the anchors** (see [rhythm](rhythm.md#the-parts)), newest first, so ideas don't rot unseen.
 
 ### An idea's file
 

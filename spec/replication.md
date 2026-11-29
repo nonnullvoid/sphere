@@ -33,7 +33,7 @@ Private by definition. No export, mirror, broadcast or published view includes t
 | Rendered views | `surface/` |
 | **Private lenses**, and frames that inherit their level | `core/protocol/` (`sharing: private`). See [sharing](protocol.md#sharing--decided-not-yet-exercised) |
 | Facts about other people | anywhere. See [knowledge](knowledge.md#facts-about-other-people) |
-| The incidents behind guardrails | guardrail records. See [guardrails](guardrails.md#what-travels) |
+| The incidents behind guardrails | guardrail records. See [guardrails](guardrails.md#guarantees) |
 
 ## What can travel
 
@@ -204,7 +204,7 @@ Spheres can let other spheres in, in specific and limited ways. For example, one
 }
 ```
 
-- **Trust starts at nothing.** A trusted sphere can do only what it was explicitly granted, and grants are specific: reading projections, proposing changes, fixing drift, receiving protected lenses, reading [library](literacy.md#the-library--proven) artifacts.
+- **Trust starts at nothing.** A trusted sphere can do only what it was explicitly granted, and grants are specific: reading projections, proposing changes, fixing drift, receiving protected lenses, reading [library](literacy.md#the-parts) artifacts.
 - **Changes from a trusted sphere arrive as proposals,** unless direct changes were specifically granted. The trusting sphere's human still decides.
 - **Everything a trusted sphere does is recorded** in the trusting sphere, in plain words its human can read: what was looked at, what was proposed, what was changed.
 - **The trusting sphere can narrow or revoke any grant, at any time,** and the change is immediate. Trust given is never trust owed.
@@ -233,7 +233,7 @@ Connection comes in steps, each with more automation than the last:
 3. **A supervised sync:** two spheres compare and exchange proposals, with their humans watching.
 4. **Auto-sync:** a sphere discovers and gathers capabilities by itself.
 
-**The safety rule that scales to all of it: gathering can be autonomous; changing your own sphere never is.** *Acquiring* a capability means pulling it into a staging area, inert and stamped with where it came from, and it can happen unattended. *Assimilating* it into the live protocol always goes through absorb and the human's yes. The autonomy is in the gathering, never the integrating. (It's the same rule as for agents: [the dial moves execution, never authority](guardrails.md#the-human-can-always-override--proven).)
+**The safety rule that scales to all of it: gathering can be autonomous; changing your own sphere never is.** *Acquiring* a capability means pulling it into a staging area, inert and stamped with where it came from, and it can happen unattended. *Assimilating* it into the live protocol always goes through absorb and the human's yes. The autonomy is in the gathering, never the integrating. (It's the same rule as for agents: [the dial moves execution, never authority](guardrails.md#guarantees).)
 
 - **Visibility is enforced at the catalog.** A catalog shows only what each requesting sphere is allowed to see. Private items never appear, and time-bound ones drop off when their date passes. Nothing relies on the other side choosing not to look.
 - **Hosting adds exposure.** A sphere that serves its own tools or apps to others takes on a second concern, what it's exposing, governed by the sharing levels and by that service's own guards.

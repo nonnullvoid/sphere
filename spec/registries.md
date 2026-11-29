@@ -105,7 +105,7 @@ A structural change rebuilds its registry in the same ground; a swapped componen
 | **Knowledge index** (`layers/knowledge/index.md`) | every domain and topic, by namespace, and how they relate | generated | topic frontmatter | [knowledge](knowledge.md) |
 | **Literacy index** (`layers/literacy/index.md`) | every tracked subject and library artifact, and what's stale | generated | subject and artifact frontmatter | [literacy](literacy.md) |
 | **Ideas** (`layers/ideas/`) | every open idea, one file each; collections by topic are computed from their `topics:` | authored, in each idea's file; the folder listing is the registry | each idea's frontmatter | [work](work.md#ideas-come-before-work--proven) |
-| **Agents** (`core/ai/agents/index.md`) | every agent: where its definition lives, its earned rung per kind of work | generated | each agent's file in `core/ai/agents/` | [agent trust](agent-trust.md#agents--decided-not-yet-exercised) |
+| **Agents** (`core/ai/agents/index.md`) | every agent: where its definition lives, its earned rung per kind of work | generated | each agent's file in `core/ai/agents/` | [agent trust](agent-trust.md#the-parts) |
 | **Projections** | every rendered view: source, freshness, home | generated | each projection's declaration | [projections](projections.md) |
 | **Focus** (`layers/focus/`) | which foci are open and what each holds; the folder listing is the registry | authored, in each node's `focus.md` | git, for the facts | [focus](focus.md) |
 

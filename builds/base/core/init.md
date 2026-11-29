@@ -47,13 +47,17 @@ Then write [`core/identity.json`](identity.json):
 
 ## 5. One principle, together
 
-This is the moment that shows them how the sphere grows. Ask:
+This is the moment that shows them how the sphere grows. The question is about **them, not you:** a rule they live by, not an instruction for the AI. Ask:
 
-> *"Is there one thing you'd always want me to keep in mind when I help you? A rule of thumb, something you care about, something that's gone wrong before."*
+> *"Is there a principle you live by? Something experience has taught you that you try to stick to, about decisions, money, people or work. A line is plenty."*
 
-Draft it **with** them as the first principle in [`core/protocol/lenses/principles.md`](protocol/lenses/principles.md): the principle in their words, then a line on why, then when it applies. Read it back. Adjust until they say it's right. Then set `verified: true` and today's date in `updated:`, because they've confirmed it.
+If they'd rather not, or nothing comes to mind, that's fine: say they can add one any time, and move on.
 
-Tell them, in one line, that this is how the sphere learns: when they correct you or tell you how they like to work, you'll offer to keep it, each in the place it belongs.
+**If what they give is about how you should work** (*"keep me informed of your thinking"*), it belongs in the working agreement, not the principles: write it in *Our working agreement*, in the default persona's file, say so in a line, and ask once more for one about how they live. Don't push past that.
+
+Draft a principle **with** them as the first one in [`core/protocol/lenses/principles.md`](protocol/lenses/principles.md): the principle in their words, then a line on why (the experience that taught it), then when it applies. Read it back. Adjust until they say it's right. Then set `verified: true` and today's date in `updated:`, because they've confirmed it.
+
+Tell them, in one line, that you'll keep it in the background, and mention it only if a decision ever pulls against it. Then, in one more line, that this is how the sphere learns: when they correct you or tell you how they like to work, you'll offer to keep it, each in the place it belongs.
 
 ## 6. What's on their plate
 

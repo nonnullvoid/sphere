@@ -77,6 +77,7 @@ Something the human wants, steadily over time.
 | `I-know-whats-next` | know the next step on work that follows a plan | [plans](frames/work-tracking/plans.md) | work-tracking | — |
 | `I-know-where-i-stand` | know what I understand, and how well | [skill-progress](frames/literacy-tracking/skill-progress.md) | literacy-tracking | — |
 | `I-know-where-it-came-from` | know which sphere this is and where it began | [sphere-identity](frames/replication/sphere-identity.md) | replication | — |
+| `I-live-by-my-principles` | my own principles guide what I do, and I hear it when I step off them | [principle-guard](frames/human-is-highest/principle-guard.md) | human-is-highest | — |
 | `I-meet-me-where-i-am` | explanations pitched to what I already know | [adapt-to-level](frames/literacy-tracking/adapt-to-level.md) | literacy-tracking | — |
 | `I-never-lose-an-idea` | every idea is caught and can be found again | [idea-nodes](frames/idea-capture/idea-nodes.md) | idea-capture | — |
 | `I-never-overwrite-unseen` | nothing someone else depends on is overwritten unseen | [focus-holds](frames/focus/focus-holds.md) | focus | [check-shared-state](frames/continuity/check-shared-state.md), [kinds-of-file](frames/nodes/kinds-of-file.md) |
@@ -142,6 +143,7 @@ Something the sphere can do for an intent. An ability can also run on a sense in
 | `A-design-check` | walk the design questions for a new part | [node-shape](frames/nodes/node-shape.md) | `I-one-way-to-read-anything` | — |
 | `A-detach` | ground and send a focus to the background | [focus-nodes](frames/focus/focus-nodes.md) | `I-pick-up-where-i-left-off`, `I-see-whats-in-focus` | — |
 | `A-dispatch` | send an agent off unattended, reporting back | [agent-definitions](frames/agent-trust/agent-definitions.md) | `I-know-my-agents` | — |
+| `A-distill-principle` | offer to write a recurring lesson as a principle, with the experience behind it | [principle-guard](frames/human-is-highest/principle-guard.md) | `I-live-by-my-principles` | — |
 | `A-draft-outbound` | draft anything that leaves, for the human to send | [outbound-guard](frames/human-is-highest/outbound-guard.md) | `I-trust-what-leaves` | — |
 | `A-evolve` | make an approved sphere change, in order, in one ground | [crystallization](frames/evolution/crystallization.md) | `I-a-sphere-that-fits-how-i-work` | — |
 | `A-explain-sphere` | explain the sphere at the asked depth | [teaching](frames/literacy-tracking/teaching.md) | `I-understand-more` | — |
@@ -216,6 +218,7 @@ Something the sphere can do for an intent. An ability can also run on a sense in
 | `A-show-work` | show what's on the plate, or the tree | [work-registry](frames/work-tracking/work-registry.md) | `I-whats-on-my-plate` | — |
 | `A-start-day` | orient the human at the start of the day | [daily-cadence](frames/human-rhythm/daily-cadence.md) | `I-daily-rhythm` | — |
 | `A-stop-tracking` | stop tracking a subject | [skill-progress](frames/literacy-tracking/skill-progress.md) | `I-know-where-i-stand` | — |
+| `A-surface-departure` | name, once, a principle the current path departs from | [principle-guard](frames/human-is-highest/principle-guard.md) | `I-live-by-my-principles` | — |
 | `A-swap-theme` | replace or drop a growth theme | [growth-themes](frames/growth-tracking/growth-themes.md) | `I-see-myself-grow` | — |
 | `A-switch-operating-mode` | switch a focus's operating mode | [operating-modes](frames/modes/operating-modes.md) | `I-right-behavior-for-the-work` | — |
 | `A-switch-persona` | switch a focus's persona | [persona](frames/modes/persona.md) | `I-a-companion-who-knows-me` | — |

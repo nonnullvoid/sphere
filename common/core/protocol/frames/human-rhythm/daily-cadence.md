@@ -102,7 +102,7 @@ On the human's chosen day: what got done (foci closed, work finished, from histo
 | Past the usual end of day, the human is there | Offer the wrap once |
 | Past the usual end of day, the human has gone | If scheduled: ground only stale foci with unsaved work, and say so in their history. Fire `wrap-missed` |
 | The next morning, after a missed wrap with no scheduler | Lead with what was left unsaved; offer to ground it |
-| The weekly anchor | Fire `week-reviewed`; look back and ahead |
+| The weekly anchor, or *"how was my week?"* | Fire `week-reviewed`; look back and ahead |
 | A pattern in the human's days becomes clear | Offer it once as an *inferred* fact; keep it only on a yes |
 | The human skips an anchor | Nothing. Never mention it |
 

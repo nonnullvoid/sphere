@@ -150,7 +150,7 @@ It doesn't give the AI more authority. Nothing does. It widens what can be chang
 
 **The rule that an operating mode can't remove a guardrail still holds.** Sphere authoring doesn't suspend any rule while it runs. It's where the human deliberately rewrites the rules. Switching a rule off for the moment is never possible. Changing the rule is always the human's right, and this is where they do it.
 
-**Capturing a rule in the moment** (see [where guardrails come from](guardrails.md#where-guardrails-come-from--proven)) doesn't need a switch. The human's yes to that one entry counts as a brief step into sphere authoring, for that change only.
+**Capturing a rule in the moment** (see [where guardrails come from](guardrails.md#the-parts)) doesn't need a switch. The human's yes to that one entry counts as a brief step into sphere authoring, for that change only.
 
 ---
 

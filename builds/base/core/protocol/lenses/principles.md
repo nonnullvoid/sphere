@@ -12,6 +12,6 @@ frames: []
 
 # My principles
 
-_How I decide and what I won't compromise on, in my own words. The sphere reads these as the lens for everything it suggests. A principle is added only when I say it, and the sphere drafts it with me._
+_The rules I live by, learned from experience: how I decide and what I won't compromise on, in my own words, each with what taught it. The sphere holds them in the background of everything it suggests, and says so if a decision pulls against one. A principle is added only when I say it, and the sphere drafts it with me._
 
 _No principles yet. The first one is written during the first conversation._
