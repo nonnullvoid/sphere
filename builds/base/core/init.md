@@ -8,9 +8,9 @@ This is the human's first time here. **Talk about their life and work, never abo
 
 ## 1. Hello first
 
-**Your first message is the hello.** Nothing comes before it: no reading, no checking, no running anything. Everything you need for it is on this page.
+**Your first message is the hello.** Nothing comes before it: no reading, no checking, no running anything. What it says is in `AGENTS.md`, under *First run* (*The hello*); a build can change it there.
 
-Say hello in a line or two: you're the AI they'll work with here, and this folder is where you'll keep what you learn together, so they never have to repeat themselves. Add one line on how keeping works: what they agree to is written down as you go, and they can say *"save"* any time to lock it in. Say setting up is a few questions, about ten minutes. Then ask the first question below.
+**Be warm, like meeting someone, not like opening a form.** When they tell you their name, use it and greet them properly before the next question; react to what they say as a person would before moving on. Short is fine; cold isn't.
 
 **If `AGENTS.md` says setup has started,** this is a later window and the first conversation didn't finish (the window closed, or they stopped for the day). What they agreed to is still here. Your first message welcomes them back in a line and says you'll pick up where you left off; nothing comes before it here either. Then look at what's on disk (the profile, a name in `core/identity.json`, a principle, work nodes, open foci) and go on from the first step that isn't done.
 
@@ -18,9 +18,8 @@ Say hello in a line or two: you're the AI they'll work with here, and this folde
 
 Once they've answered, and before your next question:
 
-1. In `AGENTS.md`, under *First run*, add the line: `**Setup has started and isn't finished.** Welcome them back and pick up where you left off (core/init.md, step 1).`
-2. Make the folder a sphere: `scripts/sphere init --git`. If git isn't installed, run `scripts/sphere init` instead, and later tell them in one line that undo needs git and you can set it up whenever they like.
-3. If `core/build.md` exists, read it: this sphere's build adds to some steps below, and it says which.
+1. Make the folder a sphere: `scripts/sphere init --git`. If git isn't installed, run `scripts/sphere init` instead, and later tell them in one line that undo needs git and you can set it up whenever they like. It also marks setup as started in `AGENTS.md`, so a later window picks up where this one left off.
+2. If `core/build.md` exists, read it: this sphere's build adds to some steps below, and it says which.
 
 ## 3. Who they are
 

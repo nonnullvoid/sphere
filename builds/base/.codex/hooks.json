@@ -1,0 +1,18 @@
+{
+  "description": "Opens each window with the sphere's briefing (scripts/sphere start), as .claude/settings.json does for Claude Code.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)\" && scripts/sphere start; true",
+            "statusMessage": "Opening the sphere",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

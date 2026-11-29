@@ -17,6 +17,7 @@ import argparse
 import datetime
 import json
 import os
+import re
 import shutil
 import sys
 from collections.abc import Callable
@@ -48,6 +49,26 @@ def frontmatter_value(path: str, key: str) -> str:
 def first_lens(path: str) -> str:
     value = frontmatter_value(path, "lens").strip("[]")
     return value.split(",")[0].strip()
+
+
+def carry_the_builds_hello(target: str) -> None:
+    """A build's `## Hello` (in core/build.md) replaces base's hello in AGENTS.md's First run, where every
+    tool has it before saying anything: tools without imports read nothing else first."""
+    build_md = os.path.join(target, "core", "build.md")
+    agents_md = os.path.join(target, "AGENTS.md")
+    if not (os.path.isfile(build_md) and os.path.isfile(agents_md)):
+        return
+    with open(build_md, encoding="utf-8") as handle:
+        found = re.search(r"^## Hello\n(.*?)(?=^## |\Z)", handle.read(), re.S | re.M)
+    if not found:
+        return
+    lines = [line for line in found.group(1).strip().split("\n") if line.strip() and not line.startswith("_")]
+    with open(agents_md, encoding="utf-8") as handle:
+        agents = handle.read()
+    hello = "**The hello:** " + " ".join(lines)
+    agents = re.sub(r"^\*\*The hello:\*\* .*$", lambda _: hello, agents, count=1, flags=re.M)
+    with open(agents_md, "w", encoding="utf-8") as handle:
+        handle.write(agents)
 
 
 def copy_tree(source: str, target: str, keep: Optional[Callable[[str], bool]] = None) -> int:
@@ -127,6 +148,8 @@ def main(argv: list[str]) -> int:
     for tool in TOOLS:
         shutil.copy2(os.path.join(REPO, "scripts", tool), os.path.join(scripts, tool))
         copied += 1
+
+    carry_the_builds_hello(target)
 
     with open(os.path.join(target, MANIFEST), "w", encoding="utf-8") as handle:
         handle.write(build_manifest(os.path.join(target, "core", "protocol"), datetime.date.today().isoformat()))

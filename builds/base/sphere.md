@@ -12,7 +12,7 @@ Otherwise, reading only what each step names. **Don't read a file that's already
 2. **How.** [`core/engine.md`](core/engine.md): the kernel every window runs on.
 3. **The guards.** Every frame marked `always: true`. The manifest lists them under *Always on*. They hold in every window, for every persona and every operating mode.
 4. **What it can do.** [`core/manifest.md`](core/manifest.md): every lens and frame in a line, and when each applies. Open nothing else until a task points at it. If it's missing, run `scripts/sphere manifest`.
-5. **Where we are.** Run `scripts/sphere start`, unless its output is already in your context (Claude Code runs it when the window opens). It prints the sphere's name, what's open, and attaches **once**: the focus the human names (`scripts/sphere start <focus>`), else the one open focus besides `main`, else, with several open, it asks you to ask them which. The briefing ends with a sense and its reactions: act on each one whose condition applies.
+5. **Where we are.** Run `scripts/sphere start`, unless its output is already in your context (Claude Code and Codex run it when the window opens). It prints the sphere's name, what's open, and attaches **once**: the focus the human names (`scripts/sphere start <focus>`), else the one open focus besides `main`, else, with several open, it asks you to ask them which. The briefing ends with a sense and its reactions: act on each one whose condition applies.
 6. **Say hello in a line,** and nothing about the steps above.
 
 ### Startup context

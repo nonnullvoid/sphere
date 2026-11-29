@@ -842,6 +842,7 @@ def reactions_gate(senses: list[str], reacted: bool) -> None:
 
 
 IDENTITY = "core/identity.json"
+INBOX = "surface/inbox"
 
 
 def uuid7() -> str:
@@ -861,6 +862,23 @@ def give_identity_an_id() -> None:
         text = handle.read()
     if re.search(r'"id":\s*""', text):
         write_text(IDENTITY, re.sub(r'"id":\s*""', f'"id": "{uuid7()}"', text, count=1))
+
+
+SETUP_STARTED = (
+    "**Setup has started and isn't finished.** Welcome them back and pick up where you left off (core/init.md, step 1)."
+)
+
+
+def mark_setup_started() -> bool:
+    """In the first conversation, AGENTS.md's First run gets the line that lets a later window pick up setup."""
+    if not os.path.isfile("AGENTS.md"):
+        return False
+    agents = read_text("AGENTS.md")
+    if "## First run\n" not in agents:
+        return False
+    if SETUP_STARTED not in agents:
+        write_text("AGENTS.md", agents.replace("## First run\n", f"## First run\n\n{SETUP_STARTED}\n", 1))
+    return True
 
 
 def cmd_init(args: argparse.Namespace) -> None:
@@ -888,6 +906,7 @@ def cmd_init(args: argparse.Namespace) -> None:
         append_line_once(".gitattributes", line)
     append_line_once(".gitignore", "surface/state/")
     give_identity_an_id()
+    setup_started = mark_setup_started()
     if not shape_ok(main_dir):
         fail("f0-main/focus.md is out of shape (above)")
 
@@ -908,6 +927,10 @@ def cmd_init(args: argparse.Namespace) -> None:
             "There's no git here, so there's no undo, and only one focus can be in the foreground at a time. "
             "Set up git? (git init, then: sphere ground)"
         )
+    if setup_started:
+        has_build = os.path.isfile("core/build.md")
+        build_note = " Read core/build.md first: this build changes some steps." if has_build else ""
+        print(f"Setup: carry on with core/init.md, from step 2.{build_note}")
 
 
 def new_focus_md(number: str, name: str, parent_number: str, args: argparse.Namespace, holds: list[str]) -> str:
@@ -1066,6 +1089,13 @@ def startup_context() -> list[tuple[str, str]]:
     return found
 
 
+def inbox_items() -> list[str]:
+    """What's waiting in surface/inbox: each file or folder at its top, hidden files and READMEs aside."""
+    if not os.path.isdir(INBOX):
+        return []
+    return sorted(name for name in os.listdir(INBOX) if not name.startswith(".") and name != "README.md")
+
+
 def cmd_start(args: argparse.Namespace) -> None:
     """The whole startup in one command: the sphere, what's open, and the briefing to work from.
     Attaches once: the focus named; else the one open focus besides main; else, with several, asks."""
@@ -1076,6 +1106,12 @@ def cmd_start(args: argparse.Namespace) -> None:
     print(f"== {name or 'this sphere'} · {local_now()}")
     for label, text in startup_context():
         print(f"== {label}: {text}")
+    arrived = inbox_items()
+    if arrived:
+        print(
+            f"== arrived in {INBOX}/: {len(arrived)}, untrusted until they say yes to each "
+            "(offer them, see the export contract): " + ", ".join(arrived)
+        )
     if refresh_manifest():
         print(f"{MANIFEST} rebuilt: a lens or frame changed since it was built (save it with the next ground)")
     if args.focus:

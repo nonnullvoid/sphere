@@ -61,6 +61,8 @@ class BaseBuildTest(BuildCase):
         for path in [
             "AGENTS.md",
             "CLAUDE.md",
+            ".claude/settings.json",
+            ".codex/hooks.json",
             "sphere.md",
             "core/init.md",
             "core/engine.md",
@@ -307,6 +309,13 @@ class ExtendsBase(BuildCase):
     def test_links_inside_the_sphere_resolve(self):
         self.assertEqual(self.broken_links(), [])
 
+    def test_codex_opens_a_window_with_the_briefing(self):
+        self.sphere("init", "--git")
+        hooks = json.loads(self.read(".codex/hooks.json"))["hooks"]["SessionStart"][0]
+        self.assertEqual(hooks["matcher"], "startup|resume")
+        command = hooks["hooks"][0]["command"]
+        self.assertIn("== anchors this sphere keeps:", run(["sh", "-c", command], cwd=self.root, env=self.who).out)
+
 
 class LifesphereBuildTest(ExtendsBase):
     """lifesphere extends base: base's files, then its own on top."""
@@ -461,6 +470,18 @@ class HomesphereBuildTest(ExtendsBase):
         self.assertIn("Bash(scripts/sphere *)", settings["permissions"]["allow"])
         self.assertEqual(settings["permissions"]["defaultMode"], "acceptEdits")
         self.assertIn("scripts/sphere start", json.dumps(settings["hooks"]))  # base's hook kept
+        rules = self.read(".codex/rules/sphere.rules")  # the same, for Codex
+        self.assertIn('pattern = ["scripts/sphere"],\n    decision = "allow"', rules)
+
+    def test_the_hello_and_setup_need_no_extra_reads(self):
+        agents = self.read("AGENTS.md")
+        self.assertEqual(agents.count("**The hello:**"), 1)
+        self.assertIn("you keep what matters on your own as you go", agents)
+        self.assertNotIn("what they agree to is written down as you go", agents)  # base's hello, replaced
+        self.assertLess(agents.index("**The hello:**"), agents.index("## Every window"))
+        out = self.sphere("init", "--git").out
+        self.assertIn("Setup: carry on with core/init.md, from step 2. Read core/build.md first", out)
+        self.assertEqual(self.read("AGENTS.md").count("**Setup has started and isn't finished.**"), 1)
 
     def test_init_gives_the_sphere_its_id_once(self):
         self.sphere("init", "--git")

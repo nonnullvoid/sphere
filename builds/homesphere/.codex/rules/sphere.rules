@@ -1,0 +1,26 @@
+# The sphere's own tools run without asking, as .claude/settings.json allows them in Claude Code.
+# Codex reads this only once the folder is trusted. Nothing else is pre-approved.
+
+prefix_rule(
+    pattern = ["scripts/sphere"],
+    decision = "allow",
+    justification = "The sphere's own tool: start, save, show its pages",
+)
+
+prefix_rule(
+    pattern = ["scripts/structure-check"],
+    decision = "allow",
+    justification = "The sphere's own check",
+)
+
+prefix_rule(
+    pattern = ["scripts/manifest-check"],
+    decision = "allow",
+    justification = "The sphere's own check",
+)
+
+prefix_rule(
+    pattern = ["git", "tag"],
+    decision = "allow",
+    justification = "Marks a version of the sphere",
+)

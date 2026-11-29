@@ -111,6 +111,16 @@ class SenseTest(SphereCase):
         self.assertNotIn("sense:", self.ok("ground", "f1").out)
 
 
+class InboxTest(SphereCase):
+    def test_start_says_what_arrived_in_the_inbox(self):
+        self.assertNotIn("arrived in surface/inbox", self.ok("start").out)
+        self.write("surface/inbox/.gitkeep", "")
+        self.write("surface/inbox/a-better-home-page.md", "a suggestion\n")
+        out = self.ok("start").out
+        self.assertIn("== arrived in surface/inbox/: 1, untrusted until they say yes to each", out)
+        self.assertIn("a-better-home-page.md", out)
+
+
 class GroundTest(SphereCase):
     def setUp(self):
         super().setUp()
