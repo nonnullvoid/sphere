@@ -4,6 +4,8 @@ _The first stable architecture. Start with the overview, [ARCHITECTURE.md](../AR
 
 _Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, proven but with sharp edges) · **unexercised** (designed, not yet used in practice)._
 
+**How to read a chapter.** The spec holds the architecture: each chapter gives the idea, its parts (with their status, and a link down to the [frame](../common/core/protocol/frames/) that says how each one works), the **guarantees** every build keeps and why, and how it fits with the other chapters. The step-by-step mechanics live in the frames a sphere actually runs, so they're written once. A frame never links back up to the spec.
+
 ## Chapters
 
 - [Protocol](protocol.md): lenses, frames, skills, the registry, co-authoring, sharing levels
@@ -16,7 +18,7 @@ _Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, 
 - [Loading](loading.md): what loads when; the capability manifest; why a sphere stays fast as it grows
 - [Evolution](evolution.md): how a sphere grows, reflects on itself, and migrates safely
 - [Projections](projections.md): views, the three kinds of data, freshness, static and served, the stack, surface
-- [Guardrails](guardrails.md): incident-born rules, where each lives, keeping them few, overrides, principles
+- [Guardrails](guardrails.md): incident-born rules, where each lives, keeping them few, overrides; principles as guardrails for the human
 - [Replication](replication.md): seeds, absorb, compare, sphere identity, trusted spheres
 - [Modes](modes.md): operating and collaboration modes; personas; voice and tone
 - [Rhythm](rhythm.md): the human's days; anchors as offers; the forgotten wrap; reaching a human who's present
