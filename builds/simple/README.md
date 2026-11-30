@@ -9,8 +9,6 @@ Base, for someone who has never used a tool like this. Everything in base, with 
 - **Two pages:** **Home** (what's waiting on you, what's on the go, what you've done lately) and **My things** (everything you're looking after, and where each stands).
 - **No permission prompts for the sphere's own tools,** in Claude Code and Codex: its scripts, and edits inside the sphere's folder, are pre-approved once the folder is trusted. Nothing else is.
 
-Still being tested in daily use; expect it to change.
-
 ## Start a sphere from it
 
 ```
