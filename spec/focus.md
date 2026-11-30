@@ -138,7 +138,7 @@ layers/focus/
 
 **Folders never nest.** The tree lives in `parent:`, as with work. **Focus lives with the other trees,** in `layers/focus/` beside work and knowledge, because it's the human's focus, not something internal to the sphere.
 
-**Closed nodes move to `layers/focus/archived/`,** folder and all, so the top level holds only what's open and listing it stays cheap. Archived nodes are still found by number or name when something refers to them. See [finished things move out of the way](registries.md#conventions-and-swappable-parts).
+**Closed nodes move to `layers/focus/archived/`,** folder and all, so the top level holds only what's open and listing it stays cheap. Archived nodes are still found by number or name when something refers to them. See [finished things move out of the way](registries.md#guarantees).
 
 ### Names: a number and a memorable name
 
@@ -305,7 +305,7 @@ That pattern is two writers on one current-state file, a problem of which way wr
 The state contracts behind these verbs are in [state](state.md).
 
 - **Other words people use:** *start a session* means open focus; *park* means detach; *checkpoint* is a named ground; *history* is peek's longer form.
-- **The words belong to the build and the human,** as in [state](state.md#the-words-are-the-humans--decided-not-yet-exercised). People say focus references short: *"attach to f21"*, *"close focus"*.
+- **The words belong to the build and the human,** as in [state](state.md#guarantees). People say focus references short: *"attach to f21"*, *"close focus"*.
 
 ### Attaching runs the whole briefing — **proven**
 
@@ -412,9 +412,9 @@ Three kinds of truth, each with exactly one home:
 - **An unattended run grounds only under a standing approval,** given when it's delegated (*"ground your own work as you go"*), and **scoped to what it holds.** Its reference proposals still wait for the human, and anything it would offer to another node waits on that node.
 - **Commits name their node:** `ground [f21-plumbing-quotes] — summary`, `undo [f21-plumbing-quotes] — …` and `revert [f21-plumbing-quotes] — …`. A reversal names what it reverses in a `Reverses:` line, so a second undo walks one step further back.
 - **Outside branches stay outside.** A code repo's branches, worktrees and pull requests belong to the code. A focus node only points at them (`points-at:`), and grounding the sphere never commits to the code repo. — **proven**
-- **Devices still merge.** Each device has its own copy. Ground pulls before committing and pushes after, and the [conflict rules](state.md#conflicts--decided-not-yet-exercised) apply. Holds keep current-state files apart, so they merge cleanly. **A node can be in the foreground on two devices;** its hold keeps their writes on the same files, so it's the one case where a device merge can still conflict.
+- **Devices still merge.** Each device has its own copy. Ground pulls before committing and pushes after, and the [conflict rules](state.md#guarantees) apply. Holds keep current-state files apart, so they merge cleanly. **A node can be in the foreground on two devices;** its hold keeps their writes on the same files, so it's the one case where a device merge can still conflict.
 - **History merges by union.** When two devices both append to one history file, git would report a conflict. History files are marked for git's built-in union merge (one `.gitattributes` line), which keeps both sides. Entries are never re-sorted afterwards: that would rewrite an append-only file. Each is dated, so readers order them.
-- **Without git,** only one focus can be in the foreground at a time. See [state](state.md#without-git--fallback-only).
+- **Without git,** only one focus can be in the foreground at a time. See [state](state.md#guarantees).
 
 ---
 

@@ -14,7 +14,7 @@ A sphere is never finished. It grows by **crystallizing** patterns from use into
 use → notice → reflect → propose → (human decides) → crystallize or migrate → announce → use
 ```
 
-Everything in this loop is **co-authored** (see [protocol](protocol.md#co-authoring-the-method--proven)). The stance, in full: the [evolution](../common/core/protocol/lenses/evolution.md) lens.
+Everything in this loop is **co-authored** (see [protocol](protocol.md#guarantees)). The stance, in full: the [evolution](../common/core/protocol/lenses/evolution.md) lens.
 
 ## The parts
 
@@ -29,7 +29,7 @@ Everything in this loop is **co-authored** (see [protocol](protocol.md#co-author
 ## Guarantees
 
 1. **Nothing changes on the sphere's own initiative.** The sphere notices and proposes, in the human's terms; it makes a structural change only on a clear yes.
-2. **Size before structure.** Most requests aren't structural. Mechanics alone justify a new frame, never a new lens; a lens needs a *why* no existing lens holds. **A new layer is a separate decision:** a home for data that fits no existing layer, never a unit of understanding (see [registries](registries.md#layer-contracts--proven)).
+2. **Size before structure.** Most requests aren't structural. Mechanics alone justify a new frame, never a new lens; a lens needs a *why* no existing lens holds. **A new layer is a separate decision:** a home for data that fits no existing layer, never a unit of understanding (see [registries](registries.md#the-registry-pattern--proven)).
 3. **The checks change with the sphere.** A new tree, layer, kind of file or changed shape updates `core/shapes` and the structure check in the same step, and the check stays cheap.
 4. **Every change is announced, never kept silent.** The announcement is the change's record, and the sphere's main way of teaching its own vocabulary: lens, frame and commands, seen in the human's own sphere. A non-technical human hears it in plain words, without the labels.
 5. **Reflection balances growth.** The bloat test: *would a more capable model make this rule unnecessary?* If yes, it's scaffolding and a candidate to cut. Guards, hard-won gotchas and exact tool recipes survive it.

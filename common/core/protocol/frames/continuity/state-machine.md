@@ -42,6 +42,7 @@ Each operation acts on one focus node and is a move with a contract. The focus v
 - **Read-only operations write nothing.** `peek` reports and stops. Its long form, *"what happened today?"*, lists recent grounds.
 - **Composite operations declare their parts.** `detach` = ground + background. `close` = ground + end. A composite's contract is the union of its parts'. If a part fails, stop and say which.
 - **There's no separate sync.** Ground is the one way state reaches the sphere. With several devices, ground pulls before it commits and pushes after.
+- **Only words that clearly mean ground, and that the human has confirmed, trigger one.** The build sets the default word (*ground* in a technical build, *save* in a plain one); the human can add their own (*"lock it in"*), kept as a command on their yes. *"Save this idea"* is idea capture, not a ground. An ambiguous phrase gets a question, never a guess; every ground reports in one line, so a mistaken one shows on the next turn.
 - **Undo and revert never destroy.** They add a commit that reverses an earlier one. History stays whole, which is what makes trying things cheap.
 
 ## Ground, step by step

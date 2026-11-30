@@ -20,7 +20,7 @@ They move independently. A build can get a bug-fix release without the architect
 
 ## Architecture versions — _decided, not yet exercised_
 
-A published architecture version is a **reference point**: something a sphere can say it was born from, and something [compare](replication.md#compare--unexercised) can measure a sphere against. **It is never a contract.** A sphere that has grown away from its architecture isn't out of compliance; it's simply further from that reference point, and compare can say how.
+A published architecture version is a **reference point**: something a sphere can say it was born from, and something [compare](replication.md#guarantees) can measure a sphere against. **It is never a contract.** A sphere that has grown away from its architecture isn't out of compliance; it's simply further from that reference point, and compare can say how.
 
 - **Major** (`1.0` → `2.0`): a structural change, where something an older sphere relies on works differently. Examples: files move, a core concept is redefined, a layout changes.
 - **Minor** (`1.0` → `1.1`): additive. New chapters, new optional mechanics, new frames. Nothing an existing sphere relies on changes meaning.
@@ -63,7 +63,7 @@ Every release of the architecture or a build ships an **upgrade note**. A living
 - None.
 ```
 
-**A sphere is never upgraded by overwriting.** Taking in a new version is [absorb](replication.md#absorb-learning-from-another-sphere--unexercised) applied to the sphere's own lineage. The sphere reads the upgrade note, proposes each change against how it actually is now, and the human decides item by item. A sphere that has grown its own way keeps it.
+**A sphere is never upgraded by overwriting.** Taking in a new version is [absorb](replication.md#guarantees) applied to the sphere's own lineage. The sphere reads the upgrade note, proposes each change against how it actually is now, and the human decides item by item. A sphere that has grown its own way keeps it.
 
 ---
 

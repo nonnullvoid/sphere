@@ -1,6 +1,6 @@
 # Agent trust
 
-How an agent earns the right to do more of the work on its own, how that trust is measured and withdrawn, and how agents are put to work. This is about trust in agents. Trust between spheres is in [replication](replication.md#trusted-spheres--decided-not-yet-exercised).
+How an agent earns the right to do more of the work on its own, how that trust is measured and withdrawn, and how agents are put to work. This is about trust in agents. Trust between spheres is in [replication](replication.md#trusted-spheres--unexercised).
 
 _Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, proven but with sharp edges) · **unexercised** (designed, not yet used in practice). This chapter holds the architecture: what's guaranteed, how the parts fit and why. The mechanics live in the frames it links to._
 
@@ -39,12 +39,12 @@ _Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, 
 
 - **[Modes](modes.md#the-parts):** the rungs are the collaboration modes.
 - **[Focus](focus.md):** each run works a [focus node](focus.md), usually a child of the one that delegated it, and its memory of the work is that node's history. *Delegate* (supervised, the human can attach) and *dispatch* (unattended, reports back) are the two ways to start one.
-- **[Registries](registries.md#where-a-registry-lives--decided-not-yet-exercised):** every agent has a file in `core/ai/agents/`, at least a reference when its definition lives with what it's for; a generated index lists them.
+- **[Registries](registries.md#guarantees):** every agent has a file in `core/ai/agents/`, at least a reference when its definition lives with what it's for; a generated index lists them.
 - **[Evolution](evolution.md):** an agent corrected again and again for the same reason is a reflection finding about its definition, not its fault.
 - **[Projections](projections.md):** outcomes can feed a view of how each agent is doing.
 
 ## Senses and commands — _unexercised_
 
-**Senses:** `trust-candidate` and `circuit-breaker-tripped`. A run's outcome and a trust change are records in the agent's history, not senses (see [reactions](protocol.md#senses-and-reactions--decided-not-yet-exercised)).
+**Senses:** `trust-candidate` and `circuit-breaker-tripped`. A run's outcome and a trust change are records in the agent's history, not senses (see [reactions](protocol.md#guarantees)).
 
 **Commands** (natural phrasing works too): *"let [agent] run [kind of work] unattended"* (or *supervised*), *"take [agent] back to together for [kind of work]"*, *"how is [agent] doing?"*

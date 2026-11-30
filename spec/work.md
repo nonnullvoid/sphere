@@ -435,7 +435,7 @@ A model that tries to be all three goes stale on all three.
 
 ## The interface
 
-What any replacement for this work model has to honor, so that projections, focus nodes, plans and other spheres keep working (see [registries](registries.md#conventions-and-swappable-parts)):
+What any replacement for this work model has to honor, so that projections, focus nodes, plans and other spheres keep working (see [registries](registries.md#guarantees)):
 
 - Each node has a stable name, a `title`, an optional `kind`, a `parent`, a `state`, an optional `focus`, and a one-line `summary`.
 - A generated index lists every node with those fields.

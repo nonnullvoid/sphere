@@ -10,7 +10,7 @@ _Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, 
 
 Most of what a sphere learns comes from things going right. Guardrails come from things almost going wrong: a message nearly sent before it was checked, a branch that was out of date, a claim stated more strongly than the evidence allowed. Each near-miss is a chance to make sure it doesn't happen twice.
 
-A guardrail lives in a **guard frame**: a frame marked `always: true`, so it applies to every action in scope rather than loading when a task needs it (see [every skill is a frame](protocol.md#every-skill-is-a-frame-not-every-frame-is-a-skill)). It derives from a lens, usually [human-is-highest](../common/core/protocol/lenses/human-is-highest.md) or one of the human's own [principles](#principles), which holds the *why*.
+A guardrail lives in a **guard frame**: a frame marked `always: true`, so it applies to every action in scope rather than loading when a task needs it (see [every skill is a frame](protocol.md#guarantees)). It derives from a lens, usually [human-is-highest](../common/core/protocol/lenses/human-is-highest.md) or one of the human's own [principles](#principles), which holds the *why*.
 
 **In practice, this is where a long-lived sphere keeps growing after its structure settles.** New lenses and frames become rare; guardrails keep arriving, one incident at a time. — **proven**
 
@@ -58,7 +58,7 @@ A guardrail derived from a principle names it, so the rule can be reconsidered i
 
 ## How it fits
 
-- **[Protocol](protocol.md):** guard frames are frames with `always: true`; merging before adding is the general [governance](protocol.md#governance--proven) rule.
+- **[Protocol](protocol.md):** guard frames are frames with `always: true`; merging before adding is the general [governance](protocol.md#guarantees) rule.
 - **[Evolution](evolution.md):** rules are reviewed alongside the `sphere` ideas, at reflection.
 - **[Modes](modes.md):** a rule is changed only in sphere authoring.
 - **[Agent trust](agent-trust.md):** breaking a guardrail, or trying to, trips a circuit breaker.
