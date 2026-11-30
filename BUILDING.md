@@ -30,7 +30,7 @@ The most valuable thing in a sphere is understanding only you could have supplie
 
 **When not to bother:** a one-off procedure you'll never revisit doesn't need a lens. A lens earns its place when the same understanding drives several behaviors, or keeps changing.
 
-**Already have skills?** Say *"learn this skill"* and the sphere frames it: copies it in, registers it, and offers to attach a lens. See [framing a skill](spec/protocol.md#framing-a-skill).
+**Already have skills?** Say *"learn this skill"* and the sphere frames it: copies it in, registers it, and offers to attach a lens. See [framing a skill](spec/protocol.md#the-parts).
 
 ---
 
@@ -44,7 +44,7 @@ _What goes wrong otherwise:_ an index kept by hand looks fine while the things i
 
 ## 4. Update before you add
 
-Before creating a new lens, frame, command or layer, ask whether an existing one should grow instead. A sphere that adds freely becomes hard to read and starts contradicting itself. Adding a lens is the heaviest step of all, because everything else derives from it. See [governance](spec/protocol.md#governance--proven).
+Before creating a new lens, frame, command or layer, ask whether an existing one should grow instead. A sphere that adds freely becomes hard to read and starts contradicting itself. Adding a lens is the heaviest step of all, because everything else derives from it. See [governance](spec/protocol.md#guarantees).
 
 ---
 
