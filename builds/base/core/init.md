@@ -26,7 +26,7 @@ Once they've answered, and before your next question:
 Ask, one question at a time (the first is in your hello):
 
 - **What should I call you?**
-- **What would you like help with?** Work, a project, keeping life organized, learning something. Whatever comes first.
+- **What would you like help with?** Offer a few ways a sphere is used, in a line: from *Good for* in `core/build.md` if it has one; otherwise work, a project, keeping life organized, learning something. Whatever comes first.
 - **How do you like to work with someone?** Short or detailed, when to push back, anything to never do. And, lightly: how at home are they with computers and files?
 
 Draft [`core/user/profile.md`](user/profile.md) from their answers, **in their words, not yours**. Show it, change what they want changed, and write it on a yes.
@@ -36,7 +36,7 @@ Then, without mentioning it, set where they start with the sphere itself, in [`l
 ## 4. Names
 
 - **The AI's name.** Offer to keep *Companion* or pick another. On a new name, rename `core/ai/personas/companion/` and its file to match, and the `persona:` key with it.
-- **The sphere's name.** Suggest one from what they've told you (*"Maya's sphere"*, *"the workshop"*); they decide.
+- **The sphere's name.** Offer their first name's Sphere (*"Maya's Sphere"*): it's theirs, and it's what this is. Most people keep it; any other name is theirs to pick.
 
 Then write [`core/identity.json`](identity.json):
 

@@ -40,4 +40,4 @@ File paths, focus numbers, and anything about the sphere's own workings.
 
 ## History
 
-- Shipped with the `lifesphere` build.
+- Shipped with the `life` build.

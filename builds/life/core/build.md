@@ -1,6 +1,10 @@
-# This sphere's build: lifesphere
+# This sphere's build: Life
 
 _Read during the first conversation (setup step 2), and by `sphere start`. It says what this build adds to base, and where._
+
+## Good for
+
+_Offered in a line when setup asks what they'd like help with._ *Keeping life organized and growing:* the parts of life they look after, the habits they're building, decisions that matter, and what they come to see and value.
 
 ## What it adds
 

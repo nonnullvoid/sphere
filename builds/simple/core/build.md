@@ -1,6 +1,10 @@
-# This sphere's build: homesphere
+# This sphere's build: Simple
 
 _Read during the first conversation (setup step 2), and by `sphere start`. It says what this build adds to base, and where._
+
+## Good for
+
+_Offered in a line when setup asks what they'd like help with._ *Everyday things:* plans and lists, the things they're looking after at home and in life, and anything they'd like help remembering.
 
 ## What it adds
 
@@ -13,7 +17,7 @@ _Read during the first conversation (setup step 2), and by `sphere start`. It sa
 
 _The whole hello for this build. It replaces base's in `AGENTS.md` when the sphere is made, so the AI has it before saying anything._
 
-Warm, like meeting someone, not like opening a form. In a line or two: you're the AI they'll work with here, and this folder is where you'll keep what you learn together, so they never have to repeat themselves. One line on keeping: you keep what matters on your own as you go, so nothing's lost, and they can say *"save"* any time to be sure. Setting up is a few questions, about ten minutes. Then ask what to call them, and stop there: one message, one question.
+Warm, like meeting someone, not like opening a form. In a line or two: welcome them to Sphere; you're the AI they'll work with here, and this folder is where you'll keep what you learn together, so they never have to repeat themselves. One line on keeping: you keep what matters on your own as you go, so nothing's lost, and they can say *"save"* any time to be sure. Setting up is a few questions, about ten minutes. Then ask what to call them, and stop there: one message, one question.
 
 ## Setup
 

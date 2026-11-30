@@ -1,4 +1,4 @@
-# codesphere
+# Code
 
 _Build 1.0.0 · SPHERE-ARCH 1.0 · extends [base](../base/)_
 
@@ -17,10 +17,10 @@ It's a starting configuration. The conventions marked *example* (naming, PR hous
 ## Start a sphere from it
 
 ```
-scripts/new-sphere codesphere ~/my-sphere
+scripts/new-sphere code ~/mysphere
 ```
 
-Then open `~/my-sphere` in your AI tool and say hello.
+Then open `~/mysphere` in your AI tool and say hello.
 
 ## What's here
 

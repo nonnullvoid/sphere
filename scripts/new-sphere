@@ -101,6 +101,21 @@ def build_chain(name: str) -> list[tuple[str, dict[str, object]]]:
     return chain
 
 
+def record_born_from(target: str, manifest: dict[str, object]) -> None:
+    """Name the build this sphere starts from in core/identity.json: a build that extends base is not base."""
+    path = os.path.join(target, "core", "identity.json")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as handle:
+        identity: dict[str, object] = json.load(handle)
+    born = identity.get("born_from")
+    born_from: dict[str, object] = dict(cast(dict[str, object], born)) if isinstance(born, dict) else {}
+    born_from["build"] = f"{manifest.get('build', '')} {manifest.get('version', '')}".strip()
+    identity["born_from"] = born_from
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(json.dumps(identity, indent=2) + "\n")
+
+
 def main(argv: list[str]) -> int:
     builds = sorted(name for name in os.listdir(BUILDS) if os.path.isdir(os.path.join(BUILDS, name)))
     parser = argparse.ArgumentParser(
@@ -150,6 +165,7 @@ def main(argv: list[str]) -> int:
         copied += 1
 
     carry_the_builds_hello(target)
+    record_born_from(target, manifest)
 
     with open(os.path.join(target, MANIFEST), "w", encoding="utf-8") as handle:
         handle.write(build_manifest(os.path.join(target, "core", "protocol"), datetime.date.today().isoformat()))

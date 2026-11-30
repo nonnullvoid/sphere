@@ -317,10 +317,10 @@ class ExtendsBase(BuildCase):
         self.assertIn("== anchors this sphere keeps:", run(["sh", "-c", command], cwd=self.root, env=self.who).out)
 
 
-class LifesphereBuildTest(ExtendsBase):
-    """lifesphere extends base: base's files, then its own on top."""
+class LifeBuildTest(ExtendsBase):
+    """life extends base: base's files, then its own on top."""
 
-    build_name: str = "lifesphere"
+    build_name: str = "life"
 
     def test_assembles_over_base(self):
         for path in [
@@ -337,7 +337,7 @@ class LifesphereBuildTest(ExtendsBase):
             "surface/projections/me/today/index.html",  # from base
         ]:
             self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
-        self.assertIn('"build": "lifesphere"', self.read("core/build.json"))
+        self.assertIn('"build": "life"', self.read("core/build.json"))
         self.assertIn('name: "life"', self.read("surface/projections/assets/registry.js"))
         self.assertFalse(os.path.exists(os.path.join(self.root, "README.md")))
 
@@ -413,10 +413,10 @@ class UpdateSphereTest(BuildCase):
         self.assertEqual(run([UPDATE_SPHERE, self.base], cwd=self.base).code, 2)
 
 
-class CodesphereBuildTest(ExtendsBase):
-    """codesphere extends base: base's files, then its own on top."""
+class CodeBuildTest(ExtendsBase):
+    """code extends base: base's files, then its own on top."""
 
-    build_name: str = "codesphere"
+    build_name: str = "code"
 
     def test_assembles_over_base(self):
         for path in [
@@ -434,7 +434,7 @@ class CodesphereBuildTest(ExtendsBase):
             "surface/projections/me/today/index.html",  # from base
         ]:
             self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
-        self.assertIn('"build": "codesphere"', self.read("core/build.json"))
+        self.assertIn('"build": "code"', self.read("core/build.json"))
         self.assertFalse(os.path.exists(os.path.join(self.root, "README.md")))
 
     def test_ships_no_page_or_work_of_its_own(self):
@@ -443,10 +443,10 @@ class CodesphereBuildTest(ExtendsBase):
         self.assertNotIn("reviews", os.listdir(os.path.join(self.root, "layers/work")))
 
 
-class HomesphereBuildTest(ExtendsBase):
-    """homesphere extends base: plain words, saving that just happens, Home and My things over base's pages."""
+class SimpleBuildTest(ExtendsBase):
+    """simple extends base: plain words, saving that just happens, Home and My things over base's pages."""
 
-    build_name: str = "homesphere"
+    build_name: str = "simple"
 
     def test_assembles_over_base(self):
         for path in [
@@ -458,7 +458,8 @@ class HomesphereBuildTest(ExtendsBase):
             ".claude/settings.json",
         ]:
             self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
-        self.assertIn('"build": "homesphere"', self.read("core/build.json"))
+        self.assertIn('"build": "simple"', self.read("core/build.json"))
+        self.assertEqual(json.loads(self.read("core/identity.json"))["born_from"]["build"], "simple 1.0.0")
         self.assertIn("operating-mode: non-technical", self.read("core/ai/personas/companion/companion.md"))
         registry = self.read("surface/projections/assets/registry.js")
         self.assertIn('title: "Home"', registry)

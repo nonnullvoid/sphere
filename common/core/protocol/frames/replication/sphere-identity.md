@@ -25,18 +25,18 @@ Every sphere has a stable identity, so provenance always names spheres the same 
 | Field | Is | Example |
 |---|---|---|
 | **id** | A UUID v7, made once at init and never changed. Practically unique, and sortable by when the sphere was born | `01933b7e-8f2a-7c41-9d3e-5b6a2f0c1e88` |
-| **name** | A display name the human chooses. Unique where possible, never guaranteed | `ridgeline-worksphere` |
+| **name** | A display name the human chooses. Unique where possible, never guaranteed | `Maya's Sphere` |
 | **version** | A tag for the sphere's shape, which moves when its protocol changes | `2026.10.3` |
-| **born_from** | Where the sphere began: a published architecture and build, or a parent sphere | `{ "architecture": "1.0", "build": "base-sphere 1.0.0" }` |
+| **born_from** | Where the sphere began: a published architecture and build, or a parent sphere | `{ "architecture": "1.0", "build": "life 1.0.0" }` |
 
 It lives in its own small file, `core/identity.json`, so tooling can read it without parsing anything else, and provenance copies it exactly:
 
 ```json
 {
   "id": "01933b7e-8f2a-7c41-9d3e-5b6a2f0c1e88",
-  "name": "ridgeline-worksphere",
+  "name": "Maya's Sphere",
   "version": "2026.10.3",
-  "born_from": { "architecture": "1.0", "build": "base-sphere 1.0.0" }
+  "born_from": { "architecture": "1.0", "build": "life 1.0.0" }
 }
 ```
 
@@ -52,8 +52,8 @@ It lives in its own small file, `core/identity.json`, so tooling can read it wit
 
 ## The name
 
-- **The human chooses it.** The sphere can suggest one: two plain words and what the sphere is for (`ridgeline-worksphere`, `harbor-homesphere`).
-- **A name travels in every export,** so the sphere suggests names that don't include the human's own, and the leak scan checks it like anything else.
+- **The human chooses it.** The sphere offers their first name's Sphere first (*"Maya's Sphere"*): it says whose it is and what it is, so most people keep it. Any other name is theirs to pick.
+- **A name travels in every export,** so at export, when the name holds the human's own, the sphere says so in a line and asks whether to keep it or rename the sphere first. The leak scan checks it like anything else.
 - **Renaming changes the name only.** The id stays, so everything that came from the sphere can still be traced to it. A rename isn't a new version.
 
 ## Version

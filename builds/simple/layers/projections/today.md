@@ -39,4 +39,4 @@ Focus numbers, file paths, closed foci, archived work, and anything about the sp
 
 ## History
 
-- Shipped with the `homesphere` build, over base's Today.
+- Shipped with the `simple` build, over base's Today.

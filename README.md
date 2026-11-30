@@ -22,7 +22,7 @@ No re-explaining. It knows who you are, what you're working on, how you like to 
 
 ## How it works
 
-1. **Make a sphere** from a build: `scripts/new-sphere base ~/my-sphere`.
+1. **Make a sphere** from a build: `scripts/new-sphere base ~/mysphere`.
 2. **Open it in your AI tool and say hello.** The first conversation sets it up with you: who you are, what you'd like help with, one principle in your own words, what's on your plate. About ten minutes.
 3. **Work, and say *save*.** Each thing you're working on gets its own window. Saving keeps it, so any new window can pick up where you left off.
 
@@ -34,15 +34,15 @@ Everything is plain markdown and a few small scripts. No servers, no accounts. G
 
 ```bash
 git clone https://github.com/nonnullvoid/sphere.git
-sphere/scripts/new-sphere base ~/my-sphere
-cd ~/my-sphere && claude      # or open the folder in any AI tool that reads AGENTS.md
+sphere/scripts/new-sphere base ~/mysphere
+cd ~/mysphere && claude      # or open the folder in any AI tool that reads AGENTS.md
 ```
 
 Then say hello.
 
 Or open the cloned `sphere/` folder with your AI and ask it to set one up for you.
 
-**Keeping it current:** after a `git pull` here, `sphere/scripts/update-sphere ~/my-sphere` brings your sphere's tools up to date. It changes nothing you and your AI have written.
+**Keeping it current:** after a `git pull` here, `sphere/scripts/update-sphere ~/mysphere` brings your sphere's tools up to date. It changes nothing you and your AI have written.
 
 ---
 
@@ -50,12 +50,12 @@ Or open the cloned `sphere/` folder with your AI and ask it to set one up for yo
 
 | Build | What it is |
 |---|---|
-| [`base`](builds/base/) | Everything a sphere needs: focus, work, knowledge, ideas, literacy, a growth ledger, and two pages (Today and Work). Start here |
-| [`lifesphere`](builds/lifesphere/) | Base, for a whole life: life areas and habits, a Life page, the morning and weekly anchors, and a place for what you come to see and value |
-| [`codesphere`](builds/codesphere/) | Base, for software engineering with AI: an agentic-engineering stance, the PR runbook, gates for agents doing code work, worktree lanes, meetings, and a record of your codebases |
-| [`homesphere`](builds/homesphere/) | Base, for someone who's never used a tool like this: plain words only, saving that just happens, and two pages (Home and My things). _Still being tested in daily use_ |
+| [**Base**](builds/base/) · `base` | Everything a sphere needs: focus, work, knowledge, ideas, literacy, a growth ledger, and two pages (Today and Work). Start here |
+| [**Life**](builds/life/) · `life` | Base, for a whole life: life areas and habits, a Life page, the morning and weekly anchors, and a place for what you come to see and value |
+| [**Code**](builds/code/) · `code` | Base, for software engineering with AI: an agentic-engineering stance, the PR runbook, gates for agents doing code work, worktree lanes, meetings, and a record of your codebases |
+| [**Simple**](builds/simple/) · `simple` | Base, for someone who's never used a tool like this: plain words only, saving that just happens, and two pages (Home and My things). _Still being tested in daily use_ |
 
-Each build is assembled from [`common/`](common/) (and a build can extend another: lifesphere, codesphere and homesphere extend base): the lenses and frames that say how a sphere works, shared templates and pages, and the tools in [`scripts/`](scripts/).
+Each build is assembled from [`common/`](common/) (and a build can extend another: life, code and simple extend base): the lenses and frames that say how a sphere works, shared templates and pages, and the tools in [`scripts/`](scripts/).
 
 ---
 

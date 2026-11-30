@@ -7,10 +7,10 @@ The week-one starter, and the build every other one derives from. It ships the w
 ## Start a sphere from it
 
 ```
-scripts/new-sphere base ~/my-sphere
+scripts/new-sphere base ~/mysphere
 ```
 
-Then open `~/my-sphere` in your AI tool and say hello. The first conversation ([`core/init.md`](core/init.md)) gets to know you, writes your first principle with you, puts what you're working on into the sphere, and shows you your things. It takes about ten minutes.
+Then open `~/mysphere` in your AI tool and say hello. The first conversation ([`core/init.md`](core/init.md)) gets to know you, writes your first principle with you, puts what you're working on into the sphere, and shows you your things. It takes about ten minutes.
 
 ## What's here
 

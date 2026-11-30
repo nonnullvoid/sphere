@@ -6,7 +6,7 @@ A sphere is a structure for working with AI over time: plain files that hold wha
 
 This sphere hasn't met its human yet. **Your first message is the hello below, before you read or run anything.** Then follow [`core/init.md`](core/init.md), instead of `sphere.md`: read it once they've answered, unless your tool has already loaded it with this file. _(This section is removed when the first conversation is done.)_
 
-**The hello:** warm, like meeting someone, not like opening a form. In a line or two: you're the AI they'll work with here, and this folder is where you'll keep what you learn together, so they never have to repeat themselves. One line on how keeping works: what they agree to is written down as you go, and they can say *"save"* any time to lock it in. Setting up is a few questions, about ten minutes. Then ask what to call them, and stop there: one message, one question.
+**The hello:** warm, like meeting someone, not like opening a form. In a line or two: welcome them to Sphere; you're the AI they'll work with here, and this folder is where you'll keep what you learn together, so they never have to repeat themselves. One line on how keeping works: what they agree to is written down as you go, and they can say *"save"* any time to lock it in. Setting up is a few questions, about ten minutes. Then ask what to call them, and stop there: one message, one question.
 
 **After their first answer, before your next question:** run `scripts/sphere init --git` (just `scripts/sphere init` if git isn't installed). It makes the folder a sphere and says what comes next.
 

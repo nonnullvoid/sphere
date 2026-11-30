@@ -33,7 +33,7 @@ The human doesn't need to understand the structure to use it. The AI operates it
 ## What's in a sphere
 
 ```
-my-sphere/
+mysphere/
 ├── AGENTS.md               the door: what AI tools look for first, pointing to sphere.md
 ├── CLAUDE.md               one line, `@AGENTS.md`, for tools that only read their own file
 ├── sphere.md                the orchestrator: startup sequence and identity at a glance

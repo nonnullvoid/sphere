@@ -1,4 +1,4 @@
-# homesphere
+# Simple
 
 _Build 1.0.0 · SPHERE-ARCH 1.0 · extends [base](../base/)_
 
@@ -14,10 +14,10 @@ Still being tested in daily use; expect it to change.
 ## Start a sphere from it
 
 ```
-scripts/new-sphere homesphere ~/my-sphere
+scripts/new-sphere simple ~/mysphere
 ```
 
-Then open `~/my-sphere` in your AI tool and say hello. If you're setting it up for someone else, open it for them and answer the tool's one-time questions (trust this folder; in Codex, also approve the sphere's start hook), then let them say hello: the first conversation is theirs.
+Then open `~/mysphere` in your AI tool and say hello. If you're setting it up for someone else, open it for them and answer the tool's one-time questions (trust this folder; in Codex, also approve the sphere's start hook), then let them say hello: the first conversation is theirs.
 
 ## What's here
 

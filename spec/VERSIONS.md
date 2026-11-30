@@ -11,7 +11,7 @@ _Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, 
 | What's versioned | Scheme | Who sets it | Example |
 |---|---|---|---|
 | **The architecture**: this spec | `SPHERE-ARCH major.minor` | the published repository | `SPHERE-ARCH 1.0` |
-| **A build**: a ready-to-use sphere in the repository | semantic versioning, per build | the published repository | `base-sphere 1.0.0` |
+| **A build**: a ready-to-use sphere in the repository | semantic versioning, per build | the published repository | `base 1.0.0` |
 | **A sphere**: one person's living sphere | its own tag, by its own scheme | the sphere, through its [`sphere-identity`](../common/core/protocol/frames/replication/sphere-identity.md) frame | `2026.10.3` |
 
 They move independently. A build can get a bug-fix release without the architecture changing. A sphere's own version moves whenever its protocol changes, whatever happens upstream.
@@ -48,7 +48,7 @@ A sphere versions its own shape. How is up to its [`sphere-identity`](../common/
 Every release of the architecture or a build ships an **upgrade note**. A living sphere reads it to decide what to take in:
 
 ```markdown
-## base-sphere 1.1.0 — built from SPHERE-ARCH 1.0
+## base 1.1.0 — built from SPHERE-ARCH 1.0
 
 ### What changed
 - Work dashboard shows `waiting_on` for paused nodes.

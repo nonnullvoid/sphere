@@ -1,4 +1,4 @@
-# lifesphere
+# Life
 
 _Build 1.0.0 · SPHERE-ARCH 1.0 · extends [base](../base/)_
 
@@ -12,10 +12,10 @@ Base, for a whole life rather than one project. Everything in base, plus:
 ## Start a sphere from it
 
 ```
-scripts/new-sphere lifesphere ~/my-sphere
+scripts/new-sphere life ~/mysphere
 ```
 
-Then open `~/my-sphere` in your AI tool and say hello.
+Then open `~/mysphere` in your AI tool and say hello.
 
 ## What's here
 

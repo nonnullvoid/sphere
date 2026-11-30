@@ -1,5 +1,5 @@
 {
-  "build": "homesphere",
+  "build": "simple",
   "version": "1.0.0",
   "architecture": "SPHERE-ARCH 1.0",
   "extends": "base",

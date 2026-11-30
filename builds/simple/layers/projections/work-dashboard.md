@@ -41,5 +41,5 @@ Archived work, file paths, focus numbers, and plans' internals (link to a plan b
 
 ## History
 
-- Shipped with the `homesphere` build, over base's Work, as My things.
+- Shipped with the `simple` build, over base's Work, as My things.
 - Shipped with the `base` build.

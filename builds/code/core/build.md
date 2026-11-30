@@ -1,6 +1,10 @@
-# This sphere's build: codesphere
+# This sphere's build: Code
 
 _Read during the first conversation (setup step 2), and by `sphere start`. It says what this build adds to base, and where._
+
+## Good for
+
+_Offered in a line when setup asks what they'd like help with._ *Engineering with AI:* pull requests written and reviewed, agents doing code work inside gates they set, meetings, and what they learn about each codebase.
 
 ## What it adds
 
