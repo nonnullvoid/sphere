@@ -12,10 +12,10 @@ Base, for someone who has never used a tool like this. Everything in base, with 
 ## Start a sphere from it
 
 ```
-scripts/new-sphere simple ~/mysphere
+scripts/new-sphere simple ~/sphere
 ```
 
-Then open `~/mysphere` in your AI tool and say hello. If you're setting it up for someone else, open it for them and answer the tool's one-time questions (trust this folder; in Codex, also approve the sphere's start hook, which Codex doesn't ask about: in the desktop app it's under **Settings > Hooks**, or **Review hooks** in the chat box; in the CLI, `/hooks`. An updated hook needs approving again.), then let them say hello: the first conversation is theirs.
+Then open `~/sphere` in your AI tool and say hello. If you're setting it up for someone else, open it for them and answer the tool's one-time questions (trust this folder; in Codex, also approve the sphere's start hook, which Codex doesn't ask about: in the desktop app it's under **Settings > Hooks**, or **Review hooks** in the chat box; in the CLI, `/hooks`. An updated hook needs approving again.), then let them say hello: the first conversation is theirs.
 
 Without the hook the sphere still works: the AI runs `sphere start` itself, and just says a technical line first.
 

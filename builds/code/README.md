@@ -17,10 +17,10 @@ It's a starting configuration. The conventions marked *example* (naming, PR hous
 ## Start a sphere from it
 
 ```
-scripts/new-sphere code ~/mysphere
+scripts/new-sphere code ~/sphere
 ```
 
-Then open `~/mysphere` in your AI tool and say hello.
+Then open `~/sphere` in your AI tool and say hello.
 
 ## What's here
 

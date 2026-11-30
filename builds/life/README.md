@@ -12,10 +12,10 @@ Base, for a whole life rather than one project. Everything in base, plus:
 ## Start a sphere from it
 
 ```
-scripts/new-sphere life ~/mysphere
+scripts/new-sphere life ~/sphere
 ```
 
-Then open `~/mysphere` in your AI tool and say hello.
+Then open `~/sphere` in your AI tool and say hello.
 
 ## What's here
 

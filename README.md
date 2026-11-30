@@ -53,18 +53,18 @@ It's all plain files on your computer, so you can open the folder and read every
 **Sphere runs in an AI tool that can work with files on your computer,** such as [Claude Code](https://claude.com/claude-code) or Codex, rather than in a browser chat. If you've only used the chat apps, that's the one new step. The first conversation does the rest.
 
 ```bash
-git clone https://github.com/nonnullvoid/sphere.git
-sphere/scripts/new-sphere base ~/sphere
+git clone https://github.com/nonnullvoid/sphere.git ~/sphere-repo
+~/sphere-repo/scripts/new-sphere base ~/sphere
 cd ~/sphere && claude      # or open the folder in any AI tool that reads AGENTS.md
 ```
 
 Then say hello. In about ten minutes it sets itself up with you: who you are, what you'd like help with, one principle you live by, and what's on your plate. After that, give each thing you're working on its own window, say *save* when you stop, and ask *"where was I?"* when you come back.
 
-Or open the cloned `sphere/` folder with your AI and ask it to set one up for you.
+Or let your AI do it: open the cloned `sphere-repo` folder in your AI tool and ask it to set one up for you, or point it at [`assemble.md`](assemble.md). It asks what you'd like it for, picks a build with you, and tells you how to open it.
 
 **You'll need** an AI tool that can read files and run commands in a folder, Python 3.9 or later for the sphere's scripts, and git for undo and history (recommended).
 
-**Keeping it current:** after a `git pull` here, `sphere/scripts/update-sphere ~/sphere` brings your sphere's tools up to date. It changes nothing you and your AI have written.
+**Keeping it current:** after a `git pull` in `~/sphere-repo`, `~/sphere-repo/scripts/update-sphere ~/sphere` brings your sphere's tools up to date. It changes nothing you and your AI have written.
 
 ---
 
