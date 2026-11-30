@@ -56,7 +56,7 @@ Three things are easy to confuse:
 
 **A window is not the focus.** It's like a terminal multiplexer over a remote connection: the focus lives on, and windows attach and detach. A window whose context has degraded can be closed and a fresh one attached to the same focus, with nothing lost. That's also why a sphere is **independent of any one AI tool:** the focus is the sphere's, and any harness can attach to it. — **proven**
 
-**What separates a session from an agent is who chooses the next step.** In agentic systems, an agent is a model working in a loop: it picks its next action, uses tools, looks at the result, and goes again until it's done. In a chat, the human picks, turn by turn. In a sphere that difference already has a name, the [collaboration mode](modes.md#collaboration-modes--decided-not-yet-exercised):
+**What separates a session from an agent is who chooses the next step.** In agentic systems, an agent is a model working in a loop: it picks its next action, uses tools, looks at the result, and goes again until it's done. In a chat, the human picks, turn by turn. In a sphere that difference already has a name, the [collaboration mode](modes.md#the-parts):
 
 | | Who chooses each step | The intention | Collaboration mode |
 |---|---|---|---|
@@ -71,7 +71,7 @@ The first column is the definition. A fixed intention is common for agents, but 
 - **A delegated agent is a child focus node.** It starts with a fresh context, its `focus.md` as the task, and the tools its loadout and guardrails allow. It hands back one report: a history entry, and one line to the parent. That's how subagents in agentic tools work today, with one change: the report lands in the sphere, not only in the parent's context.
 - **To keep an agent going, hand it the next task on the same node.** When the work is done, close the node. Either way, what it learned stays with the focus.
 
-**Who, what, and how.** A [persona](modes.md#the-persona--proven-one-persona) is *who* the AI is. A focus is *what* the human is pursuing. A collaboration mode is *who chooses each step*. An agent's own definition, what it may do and how far it's trusted, is a fourth thing, kept in [agent-trust](agent-trust.md); a run of that agent is a window attached to a focus node. A character that only chats is a persona with no focus. A product agent that runs errands for days is a long-lived focus worked unattended, with its memory kept where the human can't read it. A sphere keeps these apart, and keeps the memory with the human.
+**Who, what, and how.** A [persona](modes.md#the-parts) is *who* the AI is. A focus is *what* the human is pursuing. A collaboration mode is *who chooses each step*. An agent's own definition, what it may do and how far it's trusted, is a fourth thing, kept in [agent-trust](agent-trust.md); a run of that agent is a window attached to a focus node. A character that only chats is a persona with no focus. A product agent that runs errands for days is a long-lived focus worked unattended, with its memory kept where the human can't read it. A sphere keeps these apart, and keeps the memory with the human.
 
 ### When to close, or open a child
 
@@ -232,7 +232,7 @@ Scope does three jobs:
 
 ## Several writers: four kinds of file
 
-What goes wrong with several writers is never really parent and child. It's **two writers on one file that gets rewritten in place.** Every file in a sphere is one of [four kinds](nodes.md#four-kinds-of-file--unexercised) (current state, history, reference, generated), each with one way of handling several writers. **The rule in one line: write only to what you hold; anything else is appended, offered, proposed or rebuilt.** Below is how that plays out with focus nodes.
+What goes wrong with several writers is never really parent and child. It's **two writers on one file that gets rewritten in place.** Every file in a sphere is one of [four kinds](nodes.md#guarantees) (current state, history, reference, generated), each with one way of handling several writers. **The rule in one line: write only to what you hold; anything else is appended, offered, proposed or rebuilt.** Below is how that plays out with focus nodes.
 
 ### Current state: carving the hold
 
@@ -250,7 +250,7 @@ What goes wrong with several writers is never really parent and child. It's **tw
 
 Knowledge can't follow the focus tree. It's arranged by how the world is (domain → topic → fact), not by who's working on what, so two sibling foci can both learn something about the same topic. It can't be carved finely either: a topic is one file.
 
-**It doesn't need to be carved, because reference is never written directly.** [Nothing is written into knowledge without the human's say](knowledge.md#how-knowledge-gets-in--proven), and lenses change only in [sphere authoring](modes.md#sphere-authoring-changing-the-sphere-itself--decided-not-yet-exercised). The confirmation step serializes writes:
+**It doesn't need to be carved, because reference is never written directly.** [Nothing is written into knowledge without the human's say](knowledge.md#the-parts), and lenses change only in [sphere authoring](modes.md#the-parts). The confirmation step serializes writes:
 
 1. **Each focus node keeps its proposals in its own folder.** Two children proposing facts about one topic never touch the same file.
 2. **At ground, under the ground lock,** confirmed changes are applied one at a time, each after re-reading the file.
@@ -282,7 +282,7 @@ That pattern is two writers on one current-state file, a problem of which way wr
 - **An offered change lives in the sender's history.** The sender adds an entry headed `## <date> — offer to f21`, naming the file and the change it offers, in words or as the new text. The heading is what lets the tooling count it as waiting. The holder sees it as *waiting for you* until it answers, by appending *accepted* or *declined* to its own history. Nothing is written into the holder's files until it accepts.
 - **Closing a child** ends it and asks, once, about what it held: *"f21 held plumbing. Give it back to f20, or release it?"* Giving it back is the default. The answer is written into the parent's `holds:` in the **close commit, which is the child's last ground**, so `undo` on the child reverses the whole close, holds included. The AI asks before closing and passes the answer to the tooling, which can't ask on its own. Nothing about holds is computed from archived children afterwards. Its history stays, and what it learned is already where it belongs: in work, in knowledge, in proposals to lenses.
 - **When children close with their parent,** the AI writes each child's real last entry first, then the parent's summary of the subtree; the tooling only adds a plain `closed with f20` entry where none was written. **Moving children up** edits each child's `parent:` inside the parent's close commit.
-- **Closing a focus that still has open children** follows [finishing a node](nodes.md#finishing-a-node--decided-not-yet-exercised): list each child's latest **Next** and whether it has unsaved work, and ask once: *"f20 has 2 open children: f21 (one quote left) and f22 (unsaved changes). Close them too, move them up, or keep f20 open?"* Closing them too goes deepest first, and f20's last entry sums up the subtree. A child with a window or run attached is never closed under it.
+- **Closing a focus that still has open children** follows [finishing a node](nodes.md#guarantees): list each child's latest **Next** and whether it has unsaved work, and ask once: *"f20 has 2 open children: f21 (one quote left) and f22 (unsaved changes). Close them too, move them up, or keep f20 open?"* Closing them too goes deepest first, and f20's last entry sums up the subtree. A child with a window or run attached is never closed under it.
 
 **Depth is a dial.** A sphere that never opens a child has a focus tree one level deep: one focus per thread of work, side by side, which is how one sphere has run daily. The tree only gets deeper when someone opens a child. Nothing changes shape when it does.
 

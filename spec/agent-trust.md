@@ -8,7 +8,7 @@ _Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, 
 
 ## The idea
 
-[Collaboration modes](modes.md#collaboration-modes--decided-not-yet-exercised) say who does a piece of work: the human only, together, supervised, or unattended. **Trust is what moves work along that line.** An agent that has done a kind of work well, many times, can be given more of it with less checking. **The ladder is the collaboration modes; there's no second scale.** The stance, in full: the [agent-trust](../common/core/protocol/lenses/agent-trust.md) lens.
+[Collaboration modes](modes.md#the-parts) say who does a piece of work: the human only, together, supervised, or unattended. **Trust is what moves work along that line.** An agent that has done a kind of work well, many times, can be given more of it with less checking. **The ladder is the collaboration modes; there's no second scale.** The stance, in full: the [agent-trust](../common/core/protocol/lenses/agent-trust.md) lens.
 
 ## The parts
 
@@ -37,7 +37,7 @@ _Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, 
 
 ## How it fits
 
-- **[Modes](modes.md#collaboration-modes--decided-not-yet-exercised):** the rungs are the collaboration modes.
+- **[Modes](modes.md#the-parts):** the rungs are the collaboration modes.
 - **[Focus](focus.md):** each run works a [focus node](focus.md), usually a child of the one that delegated it, and its memory of the work is that node's history. *Delegate* (supervised, the human can attach) and *dispatch* (unattended, reports back) are the two ways to start one.
 - **[Registries](registries.md#where-a-registry-lives--decided-not-yet-exercised):** every agent has a file in `core/ai/agents/`, at least a reference when its definition lives with what it's for; a generated index lists them.
 - **[Evolution](evolution.md):** an agent corrected again and again for the same reason is a reflection finding about its definition, not its fault.

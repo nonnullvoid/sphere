@@ -100,7 +100,7 @@ A structural change rebuilds its registry in the same ground; a swapped componen
 | **Layers** (`core/layers.md`) | every layer: what it holds, depends on, may share | generated | each layer's contract file | below |
 | **Surface** (`core/surface.md`) | every space in the surface: its kind, who can see it, how it's laid out | generated | each surface space's declaration | [below](#the-surface-registry--decided-not-yet-exercised) |
 | **Protocol** (`core/protocol/protocol.md`) | intents, abilities, commands, senses | AI-maintained | lens and frame files: every command maps to a frame that exists, every layer it names exists | [protocol](protocol.md) |
-| **Capability manifest** (`core/manifest.md`) | every lens and frame: its job, and when to load it | generated | lens and frame files, by content hash | [loading](loading.md#the-capability-manifest--decided-not-yet-exercised) |
+| **Capability manifest** (`core/manifest.md`) | every lens and frame: its job, and when to load it | generated | lens and frame files, by content hash | [loading](loading.md#the-parts) |
 | **Work index** (`layers/work/index.md`) | every work node as a tree, with one-line quick info | generated | each node's `work.md` frontmatter | [work](work.md) |
 | **Knowledge index** (`layers/knowledge/index.md`) | every domain and topic, by namespace, and how they relate | generated | topic frontmatter | [knowledge](knowledge.md) |
 | **Literacy index** (`layers/literacy/index.md`) | every tracked subject and library artifact, and what's stale | generated | subject and artifact frontmatter | [literacy](literacy.md) |
@@ -189,7 +189,7 @@ Files the sphere rebuilds (generated or AI-maintained) come in two kinds, and th
 
 The capability manifest is a human-facing view, so it's committed: a person can read it to see what their sphere knows how to do. See [loading](loading.md).
 
-**Views follow the files; they don't need rebuilding.** Adding, changing or removing a node never requires changing a view. Wherever it can, a view is computed from the files at the moment it's looked at: the sphere scans frontmatter, a projection reads its sources when it opens. A view's own definition changes only when the sphere's workings change, and only then is it rebuilt as a whole. The few views stored as lists (a committed index a person reads without running anything, or a large layer's [index](loading.md#an-index-once-a-layer-is-big--decided-not-yet-exercised)) are updated at ground, only for the lines whose nodes that ground touched. A sphere without git works the same way. — _decided, not yet exercised_
+**Views follow the files; they don't need rebuilding.** Adding, changing or removing a node never requires changing a view. Wherever it can, a view is computed from the files at the moment it's looked at: the sphere scans frontmatter, a projection reads its sources when it opens. A view's own definition changes only when the sphere's workings change, and only then is it rebuilt as a whole. The few views stored as lists (a committed index a person reads without running anything, or a large layer's [index](loading.md#guarantees)) are updated at ground, only for the lines whose nodes that ground touched. A sphere without git works the same way. — _decided, not yet exercised_
 
 **Conflicts in a committed view are never resolved by hand.** When two devices both change a view and their copies merge, it's rebuilt from the merged sources: by the tooling for a generated view, or by the AI for an AI-maintained one. Both versions were views of their sources, so the merged sources produce the right one.
 
@@ -215,7 +215,7 @@ Registries come with checks that run at ground:
 - **Structure check:** every layer folder has a contract, and every contract has a folder.
 - **Freshness check:** a view was rebuilt after its sources last changed. For a generated view, it also matches what its sources would produce now.
 - **Reference check:** every link in a registry points at something that exists. Examples: a `parent:` naming a node that was renamed, or a command whose frame or layer no longer exists.
-- **Shape check:** every node has its parts, and its frontmatter matches its tree's shape as declared in `core/shapes` (see [nodes](nodes.md#the-shape-check--decided-not-yet-exercised)). Finished nodes are in `archived/`. — _decided, not yet exercised_
+- **Shape check:** every node has its parts, and its frontmatter matches its tree's shape as declared in `core/shapes` (see [nodes](nodes.md#guarantees)). Finished nodes are in `archived/`. — _decided, not yet exercised_
 - **Manifest check:** the capability manifest matches the frames, each lens's `frames:` matches its frames' `lens:`, and no frame lags behind its lens's version (see [readable-substrate](../common/core/protocol/lenses/readable-substrate.md)). — _decided, not yet exercised_
 
 A failed check doesn't block the ground. It reports what's wrong and offers to fix it. A check that stops work gets disabled; a check that offers a fix gets used.

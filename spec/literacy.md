@@ -30,7 +30,7 @@ _Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, 
 4. **Tracking starts explicit.** A subject is tracked because the human asked or agreed when offered. When the sphere notices new territory it asks once, and doesn't ask again about that subject.
 5. **Records change at set moments, not ambiently:** at ground, for subjects the focus touched, and when the human says so. *Why:* in a sphere in daily use, a learning record the sphere was meant to keep up on its own never moved unless someone triggered it by hand. The same lesson shaped [work](work.md#the-boundary-contract--proven).
 6. **The perspective tag decides what may travel.** A *generic* explanation can be shared at any [sharing level](protocol.md#sharing--decided-not-yet-exercised) the human chooses; a *personalized* one carries their situation and never leaves the sphere.
-7. **The record is about the human, so it's theirs to see and correct,** like the AI's other [observations](modes.md#two-views-of-the-human).
+7. **The record is about the human, so it's theirs to see and correct,** like the AI's other [observations](modes.md#guarantees).
 8. **Teaching respects the rhythm.** It never interrupts focused work; it's offered at a natural pause or an [anchor](rhythm.md#the-parts), and the human can say no. **A non-technical human stays at *use*** unless they ask for more: their sphere never names its machinery.
 
 ## How it fits

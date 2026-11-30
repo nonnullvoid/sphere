@@ -223,7 +223,7 @@ What to do next comes from the plan's steps and the work's real progress. A focu
 
 ### Finishing a plan
 
-**A plan that's done or dropped is archived like a work node:** a last `history.md` entry saying how it ended, then its folder moves to `layers/work/plans/archived/<plan>/`. Before it moves, the sphere looks both ways and asks once ([finishing a node](nodes.md#finishing-a-node--decided-not-yet-exercised)): sub-plans still active, and live work whose `plan:` still points at it. When the last work in a plan's `for:` is archived, the sphere asks whether the plan is done too. Links name the plan, so they still resolve.
+**A plan that's done or dropped is archived like a work node:** a last `history.md` entry saying how it ended, then its folder moves to `layers/work/plans/archived/<plan>/`. Before it moves, the sphere looks both ways and asks once ([finishing a node](nodes.md#guarantees)): sub-plans still active, and live work whose `plan:` still points at it. When the last work in a plan's `for:` is archived, the sphere asks whether the plan is done too. Links name the plan, so they still resolve.
 
 ---
 
@@ -265,7 +265,7 @@ Children show their name relative to their parent (`.interview`). The folders on
 
 Archiving **moves** a node's folder to `layers/work/archived/<node>/`, so the active work folder stays readable. **Its row stays in the index,** collapsed under Archived, so old work can still be found, referenced or revived without digging through history.
 
-- **Subtrees archive together.** Archiving a node takes its finished children with it. Children still in progress **block** the archive until each is finished, moved under a new parent, or explicitly dropped (`state: dropped`, with why). This is [finishing a node](nodes.md#finishing-a-node--decided-not-yet-exercised) for work: the sphere lists them and asks once.
+- **Subtrees archive together.** Archiving a node takes its finished children with it. Children still in progress **block** the archive until each is finished, moved under a new parent, or explicitly dropped (`state: dropped`, with why). This is [finishing a node](nodes.md#guarantees) for work: the sphere lists them and asks once.
 - **A focus that still holds the work** is named before it's archived: *"f21 still holds this. Close f21 too, or let it keep going?"*
 - **Links are fixed by the tooling.** `parent:` fields use names, so they never break.
 - **The sphere can suggest archiving** work that has been done for a while. The human decides.
@@ -301,7 +301,7 @@ layers/ideas/
 ```
 
 - **An idea is a node kept in one file** ([nodes](nodes.md)): its current shape at the top, its history below. The name is the file's name: the capture date, compact, then a hyphenated slug. Folders never nest.
-- **Capture has no friction.** The sphere writes the file the moment the human names an idea, with no review. That's the deliberate opposite of [knowledge capture](knowledge.md#how-knowledge-gets-in--proven), where every fact is proposed first. **The capture is kept verbatim,** however vague or repetitive, **with the conversation around it:** the human's words where they fit, a short summary otherwise. An idea out of context is often unreadable a month later.
+- **Capture has no friction.** The sphere writes the file the moment the human names an idea, with no review. That's the deliberate opposite of [knowledge capture](knowledge.md#the-parts), where every fact is proposed first. **The capture is kept verbatim,** however vague or repetitive, **with the conversation around it:** the human's words where they fit, a short summary otherwise. An idea out of context is often unreadable a month later.
 - **Ideas are refined over time,** the way a lens is. Each time one is picked up, the AI proposes a clearer shape and the human decides what it says. The top of the file is rewritten; a dated refinement entry is added, newest first. Simple ideas stay a few lines; complex ones grow structure across a few sessions. **When it's ready to act on is the human's call.**
 - **A collection is every open idea that shares a topic.** An idea's frontmatter lists its `topics:`, so collections are computed, never kept: an idea can be in two, or none. *"Check my home ideas"* lists one collection.
 - **An idea can be investigated,** by the sphere or an agent, often without the human. The findings go in the idea's own file: what it would take, what it's up against, whether it holds up.
@@ -341,7 +341,7 @@ What changed, and why. Newest first.
 
 - **`stage`** is `raw` until the first refinement, `shaping` after, and `ready` only when the human says so.
 - **`refinements` and `refined`** are the count and latest date of the refinement entries, kept in frontmatter so a list never reads bodies.
-- **Refining rewrites the top, so only a focus that holds the idea does it** (`holds: [idea:<name>]`); capture is a new file, so any focus can do it. See [nodes](nodes.md#four-kinds-of-file--unexercised).
+- **Refining rewrites the top, so only a focus that holds the idea does it** (`holds: [idea:<name>]`); capture is a new file, so any focus can do it. See [nodes](nodes.md#guarantees).
 
 ---
 

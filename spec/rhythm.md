@@ -29,7 +29,7 @@ Whatever a build ships, these hold:
 
 1. **The human wins ties.** When the sphere's picture and real time disagree, the human is right; the sphere says what it had and updates. It never acts on stale state as if it were current.
 2. **Anchors are offers.** Any anchor can be taken, skipped or never used, and a skipped one is never mentioned. The sphere hands back candidates; **it never picks the work.**
-3. **Attaching a window is not a morning.** A window greets in a line and loads its [handshake slice](loading.md#at-startup-the-handshake-slice); the full orientation waits for the morning signal. *Why:* windows attach many times a day, and a briefing on each becomes noise.
+3. **Attaching a window is not a morning.** A window greets in a line and loads its [handshake slice](loading.md#guarantees); the full orientation waits for the morning signal. *Why:* windows attach many times a day, and a briefing on each becomes noise.
 4. **The clock is the device's.** Never inferred from the conversation. *Why:* a conversation outlives its day, and a model's sense of "now" can be months off. Travel needs nothing special.
 5. **Only the wrap writes, and only through [ground](state.md#ground--proven).** The end-of-day safety net saves what was left open; it never closes a focus and never touches one still in use.
 6. **The pattern is soft and kept only on a yes.** It enters [knowledge](knowledge.md) as an *inferred* read, and only ever sets when the forgotten wrap fires and what counts as after hours.
@@ -41,7 +41,7 @@ Whatever a build ships, these hold:
 - **[State](state.md):** the wrap and the safety net are grounds; a scheduled wrap is a standing approval, the only ground the human didn't ask for in the moment.
 - **[Focus](focus.md):** what's waiting is read from each focus's history; liveness decides what the safety net may touch.
 - **[Knowledge](knowledge.md):** the pattern is an *inferred* read like any other.
-- **[Modes](modes.md#collaboration-modes--decided-not-yet-exercised):** supervised and unattended work is what needs reaching the human.
+- **[Modes](modes.md#the-parts):** supervised and unattended work is what needs reaching the human.
 - **[Work](work.md#witness-optional):** the anchors are where growth becomes visible. A witness layer listens at the wrap and the weekly look; rhythm itself scores nothing.
 
 ## Senses and commands — _unexercised_

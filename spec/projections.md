@@ -240,7 +240,7 @@ surface/
 
 **Projections are grouped in meaningful namespaces, not a flat dump.** One level, by content type, is enough for most spheres. — **proven**
 
-**Everything is private by default.** Each projection declares its sharing level, using the same three levels as [lenses](protocol.md#sharing--decided-not-yet-exercised): `private` (only the human), `protected` (named people), or `public`. Opening a projection up is an outbound act: it passes the outbound guard, and the human approves it. Facts about other people never appear in a protected or public projection unless the human explicitly includes them. See [knowledge](knowledge.md#facts-about-other-people).
+**Everything is private by default.** Each projection declares its sharing level, using the same three levels as [lenses](protocol.md#sharing--decided-not-yet-exercised): `private` (only the human), `protected` (named people), or `public`. Opening a projection up is an outbound act: it passes the outbound guard, and the human approves it. Facts about other people never appear in a protected or public projection unless the human explicitly includes them. See [knowledge](knowledge.md#guarantees).
 
 ---
 

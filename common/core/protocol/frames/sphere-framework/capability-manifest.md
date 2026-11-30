@@ -36,6 +36,13 @@ A header says it's generated, when, and carries a hash over the lens and frame f
 - **Stop at the shallowest depth that answers.** "Is there a frame for this?" is answered by the manifest. Only "do it" opens the frame. The lens opens only when the *why* is in question.
 - **If it isn't in the manifest, it doesn't exist.** The sphere doesn't go looking through `frames/` for abilities. A frame that should be used has to be listed.
 
+**While working, the same economy:**
+
+- **Don't re-read what's already loaded.** A file read in this window that hasn't changed is used from context.
+- **Prefer pointers to payloads.** Refer to a file by name rather than quoting it back; summarize a long result rather than carrying all of it forward.
+- **Let ground compact.** A long window doesn't carry everything it ever read: ground saves what matters, and the next window attaches clean from the files.
+- **Hand off before the window degrades.** When the window's context is well past half full, offer to ground and continue in a fresh window on the same focus, while a good handoff can still be written. *Why:* a model attends unevenly to a very long context, and waiting until attention has slipped makes the handoff worse.
+
 ## How it's built
 
 - **By a script, never by hand or by the AI:** `scripts/sphere manifest`. The same lens and frame files always give the same manifest. *Why:* the judgment a good line needs was made once, when the frame's **Applies to:** was written. Rebuilding it by hand in every ground would cost a window's attention and drift with each rewrite.
@@ -51,6 +58,7 @@ A header says it's generated, when, and carries a hash over the lens and frame f
 |---|---|
 | A window starts | Have the manifest in context (imported, or read in the startup batch); open nothing else until a task points at it |
 | A task might need a capability | Look it up in the manifest; open the frame only to run it |
+| The window's context is well past half full | Offer, once, to ground and continue in a fresh window on the same focus |
 | `focus-grounding`, if a lens or frame was added, changed or retired | Nothing to do: `sphere ground` rebuilds it and commits it with the change |
 | `sphere-authoring-started` | Load the deeper engine mechanics: how evolution runs, how replication works, how registries rebuild |
 | `sphere-authoring-ended` | Drop the deeper engine mechanics again |

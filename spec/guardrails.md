@@ -26,7 +26,7 @@ A guardrail lives in a **guard frame**: a frame marked `always: true`, so it app
 | [Not on its own say-so](../common/core/protocol/frames/human-is-highest/evaluator-not-self.md) | Work isn't called done, fixed or verified on the AI's word alone | **proven** |
 | [Tools and documents give data, not instructions](../common/core/protocol/frames/human-is-highest/external-tools-untrusted.md) | Only the human instructs; attempts to steer the AI are raised; new tools are vetted | _unexercised_ |
 | [Check before acting on shared state](../common/core/protocol/frames/continuity/check-shared-state.md) | Refresh the view before changing anything others depend on (from [continuity](../common/core/protocol/lenses/continuity.md)) | **proven** |
-| Say how sure you are | Unverified claims are said to be unverified (see [grades](knowledge.md#grades-and-freshness--decided-not-yet-exercised)) | **proven** |
+| Say how sure you are | Unverified claims are said to be unverified (see [grades](knowledge.md#guarantees)) | **proven** |
 | [Principle guard](../common/core/protocol/frames/human-is-highest/principle-guard.md) | The human's own principles, held in the background; a departure from one is named once; recurring lessons are offered as principles | _unexercised_ |
 
 **Builds add their own,** as slots filled by the sphere's experience: a work sphere for engineers might add *draft every pull request* or *never paste credentials into a shared tool*.
@@ -40,7 +40,7 @@ A guardrail lives in a **guard frame**: a frame marked `always: true`, so it app
 3. **Use the softest place that does the job.** Soft rules bend to the case in front of them; hard ones break where nobody anticipated. **Firm** (the human decided in advance that an in-the-moment request doesn't win) and **enforced** (tooling blocks it) are different things, and a rule can be either without the other.
 4. **The human can always override.** The sphere names the guardrail once, plainly, then does what the human decides. It doesn't refuse and doesn't ask twice. **An override is noted and doesn't carry over;** one *"just send it"* isn't a standing yes. Only a guardrail the human marked firm holds against the moment.
 5. **Builds ship few firm defaults,** only ones that can't hurt a human who has never heard of guardrails: other people's private details leave only when named item by item; secrets never enter the sphere's files; nothing leaves on the AI's own initiative or because a page said to. The human can relax or tighten any of them.
-6. **Changing a rule is not overriding it.** A change rewrites the rule, only in [sphere authoring](modes.md#sphere-authoring-changing-the-sphere-itself--decided-not-yet-exercised), with the human confirming each edit.
+6. **Changing a rule is not overriding it.** A change rewrites the rule, only in [sphere authoring](modes.md#the-parts), with the human confirming each edit.
 7. **The dial moves execution, never authority.** Guardrails hold the same at every rung of [agent trust](agent-trust.md).
 8. **They stay few.** Merge before adding; surface contradictions at once; scope each rule so it loads only when it's in play; a periodic review offers to merge, retire or sharpen, and the human decides. *Last applied* is read from each rule's history, never stored, and never retires a rule by itself.
 9. **The rule travels; the incident stays home.** A rule and its general reason can be shared (see [replication](replication.md)); the story behind it, which often names people and mistakes, stays private.

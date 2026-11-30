@@ -2,179 +2,70 @@
 
 How a sphere decides what to read, and when, so that it stays fast and sharp as it grows: a small core that always loads, a manifest that says what else exists, and everything else read only when a task needs it.
 
-_Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, proven but with sharp edges) · **unexercised** (designed, not yet used in practice)._
+_Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, proven but with sharp edges) · **unexercised** (designed, not yet used in practice). This chapter holds the architecture: what's guaranteed, how the parts fit and why. The mechanics live in the frames it links to._
 
 ---
 
 ## The idea
 
-A sphere that has been used for a year holds hundreds of lenses, frames, work nodes and topics. If every window read all of it, two things would go wrong:
+A sphere used for a year holds hundreds of lenses, frames, work nodes and topics. If every window read all of it, it would get **expensive** (every window pays for the whole sphere) and, worse, **less sharp**: a model given a very large context attends to it unevenly, so loading everything makes it *worse at the question in front of it.* Loading is about quality first and cost second. — **proven**
 
-- **It gets expensive.** Every window pays for the whole sphere, whatever the task.
-- **It gets worse.** This is the bigger problem. A model given a very large context attends to it unevenly: what's in the middle gets less weight than what's at the start and end. Loading everything doesn't make the sphere better informed. It makes it *worse at the question in front of it.*
-
-So loading is about quality first and cost second. — **proven**
-
-**The scaling invariant:** _a window's cost scales with the breadth of the task, not the size of the sphere._ A narrow question in a large sphere should cost about what it costs in a small one. Three things make that hold:
-
-1. **Bodies load on demand.** The text of a lens or frame is read only when it's used.
-2. **The index is hierarchical, not flat.** The sphere sees a short list of what exists, and opens a level deeper only where the task points.
-3. **Discovery shifts from loading to searching.** As a sphere grows, it finds things by looking them up rather than by having read them in advance.
+**The scaling invariant:** _a window's cost scales with the breadth of the task, not the size of the sphere._ Three things make it hold: bodies load on demand, the index is hierarchical rather than flat, and as a sphere grows, discovery shifts from loading to searching.
 
 _The evidence so far:_ one sphere cut its always-loaded engine from about 19 KB to about 5.5 KB by splitting it this way, with no loss in what it could do. The invariant hasn't yet been tested on a very large sphere.
 
-### Measured for every build — _decided, not yet exercised_
+## The parts
 
-What matters is the **cold-start context**: what a fresh window has read before it gives its first answer. Every build is measured on it:
+| Part | Status | Mechanics |
+|---|---|---|
+| **The capability manifest:** the always-on guards, then one line per lens and per frame, built by a script | **proven** | [capability-manifest](../common/core/protocol/frames/sphere-framework/capability-manifest.md), checked by [manifest-check](../common/core/protocol/frames/readable-substrate/manifest-check.md) |
+| **Working economy:** the shallowest depth, no re-reading, pointers over payloads, handing off before the window degrades | **proven** (handoff) · _unexercised_ | [capability-manifest](../common/core/protocol/frames/sphere-framework/capability-manifest.md#how-its-used) |
+| **Operating-mode loadouts,** learned from use | _unexercised_ | [operating-modes](../common/core/protocol/frames/modes/operating-modes.md) |
+| **A startup bundle,** once startup is slow | _unexercised_, optional | [startup-bundle](../common/optional/frames/sphere-framework/startup-bundle.md) |
+
+**Four tiers** — _partly exercised_:
+
+| Tier | What | When it loads |
+|---|---|---|
+| **1. Identity core** | who the human is, who the AI is, the rules, the kernel of the engine | every window, at startup |
+| **2. Capability manifest** | the guards, then one line per lens and per frame: what it is and when it applies | every window, at startup |
+| **3. Frame text** | the full mechanics of a frame | when the frame is invoked |
+| **4. Lens text** | the full understanding behind a set of frames | when the *why* is in question: a judgment call, a change, evolution |
+
+**Eager loading carries knowing-what; lazy loading carries knowing-how.** At startup the sphere knows what it can do and when each thing applies; it learns how only when it's about to do it. Anything it might read has three depths (a one-line stub, an index of the next level, the full text), and it stops at the shallowest that answers.
+
+**The kernel split.** Within tier 1, a small kernel loads in every window: the state machine and every frame marked `always: true`. The deeper engine mechanics (how evolution runs, how replication works, how registries rebuild) load only when the sphere is being worked on in [sphere authoring](modes.md), not when it's being used.
+
+## Guarantees
+
+1. **A frame is self-sufficient to run.** *Why:* if running a frame required reading its lens, tier 4 would collapse into tier 3 and the lazy tiers would stop paying for themselves (see [protocol](protocol.md)).
+2. **If it isn't in the manifest, it doesn't exist.** The sphere never finds capabilities by scanning folders. This is the [registry pattern](registries.md#the-registry-pattern--proven) applied to capabilities.
+3. **The manifest is generated by a script, deterministically,** and rebuilt in the same ground as any lens or frame change. The judgment a good line needs is made once, in the frame's **Applies to:**; to improve a line, improve the frame. *Why:* it was AI-maintained, which cost a window's attention at every rebuild and let its size drift, until a manifest three times its budget was only partly read at startup.
+4. **The manifest fits in every window.** It has a budget (12 KB in the base build), carries no mechanics and no reactions (what follows a sense is computed when it fires), and is committed as markdown, so a person can read what their sphere knows how to do.
+5. **The floor is governed.** What loads in every window is the floor, and floor creep is the one real per-window cost of a large sphere. Admission is rare (needed in nearly every window, not merely important), reversible, and visible: the startup check reports its size, and reflection asks whether each item still earns its place. There's no byte budget; the measure is the cold start (below).
+6. **A loadout is a hint, never a gate.** Everything stays reachable; a frame outside it costs one extra read.
+7. **Indexes and caches arrive when they're needed, never as the source.** A layer gets a generated index (one line per node, from frontmatter it already carries) when it passes a few hundred nodes or search starts opening too many files; adding it later costs nothing. A database such as SQLite, at very large sizes, and a startup bundle, once startup is slow, are caches: out of git, rebuilt from the files at any time, never exported. Delete one and nothing is lost.
+8. **The machinery travels; the caches don't.** A seed carries the scripts that build the manifest (and a bundle), never the built files. *Why:* a copied manifest would describe someone else's sphere.
+9. **Startup reads slices, not documents:** the focused section, a status line, the frontmatter. The [work tree view](work.md) is built from frontmatter alone; opening the sphere shows every node's state without reading a body.
+
+## Measured for every build — _unexercised_
+
+What matters is the **cold-start context**: what a fresh window has read before its first answer. Every build is measured on it:
 
 1. Take the build's sample sphere at three sizes: as shipped, about ten times larger and about fifty times larger (filled with generated nodes).
-2. Run the same set of narrow tasks on each, every one in a fresh window: *"when does the lease end?"*, *"capture an idea about X"*, *"resume the move focus"*.
-3. Count what each window read before its first answer: startup files plus every read.
+2. Run the same narrow tasks on each, each in a fresh window: *"when does the lease end?"*, *"capture an idea about X"*, *"resume the move focus"*.
+3. Count what each window read before its first answer.
 
-The build passes when the largest sphere costs about the same as the smallest, within a fifth more. A build that fails has let something grow onto the floor or into startup.
+The build passes when the largest costs about the same as the smallest, within a fifth more. A build that fails has let something grow onto the floor or into startup. _The real test of a startup bundle is a sphere in daily use for six months or more:_ a fresh sphere's startup is short by construction.
 
-### An index, once a layer is big — _decided, not yet exercised_
+## How it fits
 
-Plain text search over files is fast; reading is what costs. So a layer that grows large gets an **index**: one generated file, one line per node (name, title, summary, path, last updated), built from frontmatter the nodes already carry. Search reads the index first and opens only what matches. A very large index splits by name prefix.
+- **[Protocol](protocol.md):** lenses and frames are what's tiered; `always: true` frames are the guards on the floor.
+- **[Registries](registries.md):** the manifest is the capabilities registry; indexes are generated registries.
+- **[Modes](modes.md):** an operating mode carries a loadout; sphere authoring loads the deeper engine.
+- **[State](state.md#why-windows-end-and-why-thats-fine--proven):** ground is what lets a window end, and why a fresh window loses nothing.
+- **For a non-technical human,** none of this is visible: the sphere is quick, stays on topic, and doesn't slow down as it learns more about them.
 
-- **It arrives when it's needed,** not from the start: when a layer passes a few hundred nodes, or a search starts opening too many files. Because it's built entirely from frontmatter, adding it later costs nothing.
-- **It's the one generated file that follows the nodes.** Ground updates only the lines for the nodes it touched (see [registries](registries.md)).
-- **A faster cache is a swappable part.** At very large sizes a build may add a database, such as an SQLite file with full-text search, for ranked and structured queries. It's only ever a **cache**: kept out of git, rebuilt from the files at any time, never the source. Delete it and nothing is lost; search falls back to the files.
+## Senses — _unexercised_
 
-### A startup bundle, once startup is slow — _decided, not yet exercised_
-
-Startup reads the same slices in every window: identity, the first section of the profile, the default persona, the engine, the guards and the manifest. In a young sphere that's a few short reads. In one used daily for months, the guards and the manifest have grown and it can be a dozen or more, and two windows can start from slightly different pictures depending on what each read.
-
-The fix is a **startup bundle**: one generated file holding exactly those slices, in a fixed order, with a hash of its sources on its first line. A fresh window reads one file and starts from the same place every time.
-
-- **It arrives when it's needed:** when the cold-start measure above shows startup is the cost, or windows start unevenly. A fresh sphere doesn't have one.
-- **It's a cache, never a source.** Built by a script (not the AI, which would cost what it saves), gitignored, never exported. A stale bundle is never read: startup checks the hash and falls back to the files. Delete it and nothing is lost.
-- **It's an optional frame,** not part of the common set: [startup-bundle](../common/optional/frames/sphere-framework/startup-bundle.md) says what it holds and how a sphere adopts it.
-
-_The real test is a sphere in daily use for six months or more._ A fresh sphere's startup is short by construction, so a new build's first run can't show whether the bundle is needed.
-
----
-
-## Four tiers — _decided, partly exercised_
-
-| Tier | What | When it loads | How often |
-|---|---|---|---|
-| **1. Identity core** | Who the human is, who the AI is, the rules, the kernel of the engine | Every window, at startup | Always |
-| **2. Capability manifest** | The guards, then one line per lens and one per frame: what it is and when it applies | Every window, at startup | Always |
-| **3. Frame text** | The full mechanics of a frame | When the frame is invoked | Often |
-| **4. Lens text** | The full understanding behind a set of frames | When the *why* is in question: a judgment call, a change, evolution | Rarely |
-
-**Eager loading carries knowing-what; lazy loading carries knowing-how.** At startup, the sphere knows *what it can do* and *when each thing applies*. It learns *how* only when it's about to do it.
-
-This works because **a frame is self-sufficient to run** (see [protocol](protocol.md)). If running a frame required reading its lens, tier 4 would collapse into tier 3, and the lazy tiers would stop paying for themselves.
-
-### The kernel split — _decided, partly exercised_
-
-The core is split too. A small **kernel** loads in every window: the state machine and every frame marked `always: true` (the guards). The **deeper engine mechanics** (how evolution runs, how replication works, how the registries rebuild) load only when the sphere is being worked on, not when it's being used.
-
-### The floor is governed — _decided, not yet exercised_
-
-What loads in every window is the **floor**, and floor creep is the one real per-window cost of a large sphere. Every addition seems small, and together they undo the whole model. So:
-
-- **Admission to the floor is rare.** A thing earns its place by being needed in nearly every window, not by being important.
-- **Admission is reversible.** Anything on the floor can be moved back to on-demand. Evolution's reflection looks at the floor's size and asks whether each item still earns its place.
-- **The floor's size is visible.** The startup check reports it, so growth is noticed.
-- **No size budget.** A sphere's files are small text. What matters is the cold-start context, and that's [measured for every build](#measured-for-every-build--decided-not-yet-exercised).
-
----
-
-## Progressive disclosure — _decided, not yet exercised_
-
-Anything the sphere might read has three depths:
-
-| Depth | What it is | Example |
-|---|---|---|
-| **Stub** | One line: name and job | a manifest entry |
-| **Index** | The next level of structure | a lens's list of frames; a domain's list of topics |
-| **Full** | The whole text | the frame file itself |
-
-**Stop at the shallowest depth that answers the need.** "Is there a frame for this?" is answered by a stub. "Which of these frames applies?" is answered by an index. Only "do it" needs the full text.
-
----
-
-## The capability manifest — _decided, not yet exercised_
-
-The manifest is the sphere's routing table: how it knows, at startup, everything it can do without reading any of it.
-
-```markdown
-# Capability manifest
-_Built 2026-11-20 by `scripts/sphere manifest` from `core/protocol/`. Never edited by hand._
-Hash: 3f9a1c0b7d2e
-
-## Always on
-- `outbound-guard`: anything that would leave the sphere under the human's name
-
-## Lenses
-- `work-tracking`: What's changing, and how far it's got
-
-## Frames
-### work-tracking
-- `work-breakdown`: splitting a node into children, and a node too big to act on
-- `work-registry`: the work index, whenever a node is added, moved or archived
-```
-
-- **Always on, then one line per lens, then one line per frame:** its name and its **Applies to:** line, cut to a sentence. No mechanics.
-- **No reactions.** What follows a sense is computed from the frames' When/do rows when it fires (see [senses and reactions](protocol.md#senses-and-reactions--decided-not-yet-exercised)), so the manifest doesn't carry them.
-- **If it isn't in the manifest, it doesn't exist.** The sphere doesn't go looking for capabilities by scanning folders. A lens or frame that should be used has to be in the manifest. This is the [registry pattern](registries.md#the-registry-pattern--proven) applied to capabilities.
-- **It's generated by a script, with a deterministic check.** The judgment a good "when it applies" line needs is made once, in the frame's **Applies to:**, so a script can build the manifest the same way every time. To improve a line, improve the frame. The check confirms every lens and frame has an entry, the content hash over the sources matches, and the manifest is within its size budget. _Changed 2026-11-20:_ it was AI-maintained, which cost a window's attention at every rebuild and let its size drift; a manifest three times its budget was then only partly read at startup.
-- **It's small enough to load whole.** It's in every window, so it has a budget (12 KB in the base build). A tool that imports files has it in context before the first word.
-- **It's rebuilt whenever a lens or frame changes,** in the same ground. A new frame isn't usable until the manifest knows about it.
-- **It's markdown, in `core/manifest.md`, and it's committed.** It's a human-facing view: reading it is how a person sees what their sphere knows how to do.
-
-### The machinery travels; the caches don't
-
-A seed carries the **scripts that build** the manifest (and the startup bundle, where a sphere has one), never the built files. A new sphere builds its own on first start, from its own lenses and frames. A copied manifest would describe someone else's sphere.
-
----
-
-## Discipline — _decided, partly exercised_
-
-### At startup: the handshake slice
-
-Startup reads only the **handshake slice** of each file it needs: the focused section, a status line, the frontmatter. Never the whole document. The full file loads on the command that needs it.
-
-_An example already in the spec:_ the [work tree view](work.md) is built from node frontmatter alone. Opening the sphere shows every node's state without reading a single node's body.
-
-### While working
-
-- **Don't re-read what's already loaded.** If a file was read in this window and hasn't changed, use what's in context.
-- **Stop at the shallowest depth** that answers the need (see [progressive disclosure](#progressive-disclosure--decided-not-yet-exercised)).
-- **Prefer pointers to payloads.** Refer to a file by name instead of quoting it back. Summarize a long result instead of carrying all of it forward.
-- **Let ground compact.** A long-running window doesn't have to carry everything it ever read. Ground saves what matters to files, and the next window attaches clean from them.
-- **Hand off before the window degrades.** — **proven** When a window's context is well past half full, the sphere offers to ground and attach a fresh window to the same focus, while it can still write a good handoff. Waiting until attention has already slipped makes the handoff worse (see [why windows end](state.md#why-windows-end-and-why-thats-fine--proven)).
-
----
-
-## Operating mode loadout — _decided, not yet exercised_
-
-Every [operating mode](modes.md#operating-modes--decided-not-yet-exercised) (coding, brainstorming, planning, research…) carries a **loadout**: the frames worth warming up front for that kind of work. The floor always loads. The loadout is the only part that varies. It's **a hint, never a gate**: everything stays reachable, and if a coding focus suddenly needs the meeting frames, they load on demand at the cost of one extra read.
-
-The operating mode is declared by the human (preferred), inferred from how the work opens, and changeable at any time.
-
-**Which frames a loadout warms is learned from use.** A build starts each operating mode with a best guess. When a focus closes, the frames it read are noted in its history, along with its operating mode. Over time that shows how often each frame is needed in each mode. A frame read in most focuses of a mode (a build sets the share, say seven in ten) is offered for that mode's loadout; one that sits unused is offered for removal. This is low priority: any frame can load on demand anyway, so a missing warm-up costs one extra read.
-
----
-
-## Senses — _decided, not yet exercised_
-
-- `floor-grew`: something was added to the floor. Worth a second look.
-- `stale-found` for the manifest: its hash no longer matches its sources.
-
-What gets loaded isn't a sense: the frames a focus used are recorded when it closes, which is what loadouts learn from. A rebuilt manifest or a trimmed floor is a record in the ground that did it.
-
----
-
-## For a non-technical human
-
-None of this is visible. They notice only that the sphere is quick, stays on topic, and doesn't slow down as it learns more about them.
-
----
-
-## Open questions
-
-_None open._
+`floor-grew` (something was added to the floor) and `stale-found` for the manifest (its hash no longer matches its sources). What a focus loaded isn't a sense: it's recorded when the focus closes, which is what loadouts learn from.

@@ -35,6 +35,8 @@ layers/knowledge/
 - **The name is the place.** Knowledge is arranged by how the world is, and that rarely moves, so a topic's place in the tree is its namespaced name: `money.taxes.2025-return`. Everything under `money` is one query. Folders stay flat, named by the full name.
 - **A domain is the part of the name a topic shares with others:** `money`, `money.taxes`. Domains nest as deep as they need. A build ships a few to start (health, money, home, people); a sphere grows its own.
 - **One file per topic.** Detail below a fact stays as fields on the fact, never as new files.
+- **A domain can have an overview:** a topic named for the domain itself (`layers/knowledge/money/`), a few lines on what it covers and how its topics relate. The index lists it first in its domain.
+- **A sphere can add its own fields** to topic frontmatter, for what it cares about (a life sphere might tag the part of life a topic serves).
 - **From elsewhere, refer to knowledge as `knowledge:<name>`,** down to a single fact: `knowledge:home.lease.end-date`.
 
 ### `topic.md`
@@ -120,6 +122,7 @@ Every fact and read carries both.
    >
    > Save all, some, or none?
 
+   **Offer every candidate, never a filtered few, each at its shortest.** What gets kept is the human's call, and seeing what the sphere picked up is how they come to trust it. A long batch is summarized by topic first, with the detail a word away. A human who'd rather not see the batch says so, and from then on the sphere saves on its own; that's their choice, kept in the working agreement.
 3. **Write what's confirmed:** re-read the topic, add or change the rows, add a history entry, set `updated`. Clear them from the Now, kept or not.
 
 - **The exception: a fact about to be lost.** If the topic is changing or the window is closing in a hurry, ask right then, in one line: *"Worth keeping: notice period is two months. Save it?"*

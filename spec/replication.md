@@ -32,7 +32,7 @@ Private by definition. No export, mirror, broadcast or published view includes t
 | Layer data: work, knowledge, everything in `layers/` | `layers/` |
 | Rendered views | `surface/` |
 | **Private lenses**, and frames that inherit their level | `core/protocol/` (`sharing: private`). See [sharing](protocol.md#sharing--decided-not-yet-exercised) |
-| Facts about other people | anywhere. See [knowledge](knowledge.md#facts-about-other-people) |
+| Facts about other people | anywhere. See [knowledge](knowledge.md#guarantees) |
 | The incidents behind guardrails | guardrail records. See [guardrails](guardrails.md#guarantees) |
 
 ## What can travel
