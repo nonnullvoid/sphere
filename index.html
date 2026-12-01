@@ -1,706 +1,1010 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sphere — Give your AI a persistent home</title>
-  <style>
-    :root {
-      --bg: #080c14;
-      --bg2: #0d1420;
-      --surface: #111827;
-      --border: rgba(255,255,255,0.07);
-      --text: #e8eaf0;
-      --muted: #8b9ab8;
-      --accent: #6ba3ff;
-      --glow: rgba(79,142,247,0.25);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sphere: shape AI into your second self</title>
+<meta name="description" content="Sphere is a structured space you share with AI. It learns and grows by capturing your decisions, thought process and habits, so every conversation picks up where the last one ended. Works with Claude Code, Codex and any AI tool that reads AGENTS.md.">
+<style>
+  :root {
+    --bg: #0a0e14;
+    --bg2: #0e131b;
+    --panel: #121822;
+    --line: rgba(236,230,216,0.10);
+    --line2: rgba(236,230,216,0.18);
+    --text: #ece6d8;
+    --muted: #a39e92;
+    --dim: #6f6b62;
+    --gold: #c9a227;
+    --gold-soft: rgba(201,162,39,0.16);
+    --teal: #3aa8a0;
+    --teal-soft: rgba(58,168,160,0.16);
+    /* one palette for every animation: you (warm white), the AI (teal), structure (gold), understanding (violet) */
+    --human: #f4efe4;
+    --ai: #17706b;
+    --ai-glow: #3aa8a0;
+    --violet: #a38be6;
+    --violet-soft: rgba(163,139,230,0.16);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 17px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  a { color: inherit; }
+  em { font-style: italic; }
+  code { font-family: var(--mono); font-size: 0.88em; color: #d9cfae; }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+  /* nav */
+  nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(10,14,20,0.82); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; font-family: var(--serif); font-size: 1.2rem; letter-spacing: .02em; }
+  .brand-dot { width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6d6, var(--gold)); box-shadow: 0 0 10px rgba(201,162,39,.6); animation: breathe 6s ease-in-out infinite; }
+  .nav-links { display: flex; gap: 1.8rem; font-size: .9rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-gh { font-size: .85rem; text-decoration: none; padding: .45rem 1rem; border: 1px solid var(--line2); border-radius: 999px; color: var(--text); transition: border-color .2s, color .2s; }
+  .nav-gh:hover { border-color: var(--gold); color: var(--gold); }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 80px;
-    }
+  /* hero */
+  .hero { position: relative; min-height: 100vh; display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 3rem; max-width: 1180px; margin: 0 auto; padding: 7rem 2rem 10rem; }
+  .hero h1 { text-wrap: balance; font-family: var(--serif); font-weight: 500; font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 1.5rem; }
+  .hero h1 span { color: var(--gold); }
+  .kicker { font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: #d8d1c2; margin-bottom: 1rem; }
+  .beats { list-style: none; margin: 0 0 1.4rem; }
+  .beats li { font-family: var(--serif); font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.5; padding-left: 1.4rem; position: relative; opacity: 0; animation: beat .8s ease forwards; }
+  .beats li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); opacity: .8; }
+  .beats li:nth-child(1) { animation-delay: .3s; } .beats li:nth-child(2) { animation-delay: .6s; } .beats li:nth-child(3) { animation-delay: .9s; }
+  @keyframes beat { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+  .hero .lede { font-size: 1.1rem; color: var(--muted); max-width: 34rem; margin-bottom: 1.25rem; }
+  .hero .lede strong { color: var(--text); font-weight: 500; }
+  .hero .fine { font-size: .9rem; color: var(--dim); margin-bottom: 2.2rem; }
+  .actions { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.5rem; border-radius: 999px; font-size: .95rem; text-decoration: none; transition: transform .2s, background .2s, border-color .2s, box-shadow .2s; }
+  .btn-gold { background: var(--gold); color: #17130a; font-weight: 600; box-shadow: 0 0 24px rgba(201,162,39,.25); }
+  .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 0 34px rgba(201,162,39,.4); }
+  .btn-line { border: 1px solid var(--line2); color: var(--text); }
+  .btn-line:hover { border-color: var(--text); transform: translateY(-1px); }
+  .hero-art { width: 100%; max-width: 520px; justify-self: center; aspect-ratio: 1; }
+  .hero-art svg { width: 100%; height: 100%; overflow: visible; }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
+  /* sphere art */
+  .spin { transform-origin: 200px 200px; animation: spin 90s linear infinite; }
+  .spin-rev { transform-origin: 200px 200px; animation: spin 140s linear infinite reverse; }
+  .core-glow { transform-origin: 200px 200px; animation: breathe 6s ease-in-out infinite; }
+  .orbit { transform-origin: 200px 200px; animation: spin 14s linear infinite; }
+  .mote { animation: twinkle 7s ease-in-out infinite; }
+  .thread { stroke-dasharray: 3 7; animation: flow 3.5s linear infinite; }
+  .lens { transform-origin: 292px 108px; animation: lensbob 9s ease-in-out infinite; }
+  .bloom { animation: bloom 8s ease-in-out infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes breathe { 0%,100% { opacity: .85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+  @keyframes twinkle { 0%,100% { opacity: .15; } 50% { opacity: .7; } }
+  @keyframes flow { to { stroke-dashoffset: -40; } }
+  @keyframes lensbob { 0%,100% { transform: translateY(0) rotate(-18deg); } 50% { transform: translateY(-5px) rotate(-14deg); } }
+  @keyframes bloom { 0%,100% { opacity: .25; } 50% { opacity: .85; } }
 
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      padding: 1.25rem 2rem;
-      display: flex; justify-content: space-between; align-items: center;
-      background: rgba(8,12,20,0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-logo {
-      font-size: 1.1rem; font-weight: 600; letter-spacing: 0.02em;
-      color: var(--text);
-      display: flex; align-items: center; gap: 0.5rem;
-      text-decoration: none;
-    }
-    .nav-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #8ab8ff, #4f8ef7);
-      box-shadow: 0 0 8px var(--glow);
-      animation: pulse 3s ease-in-out infinite;
-      flex-shrink: 0;
-    }
-    .nav-links { display: flex; gap: 2rem; }
-    .nav-links a {
-      color: var(--muted); text-decoration: none; font-size: 0.9rem;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta {
-      padding: 0.5rem 1.25rem;
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--text); text-decoration: none; font-size: 0.875rem;
-      transition: all 0.2s;
-    }
-    .nav-cta:hover { border-color: var(--accent); color: var(--accent); }
+  /* scroll cue */
+  .cue { position: absolute; left: 50%; bottom: 2rem; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .8rem; width: max-content; max-width: 100%; }
+  .cue-btn { animation: halo 3s ease-in-out infinite; }
+  .cue-btn svg { animation: nudge 1.8s ease-in-out infinite; }
+  @keyframes halo { 0%,100% { box-shadow: 0 0 0 0 rgba(201,162,39,.0); } 50% { box-shadow: 0 0 0 8px rgba(201,162,39,.12); } }
+  @keyframes nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+  .cue-peek { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem .5rem; font-size: .8rem; }
+  .cue-peek a { color: var(--muted); text-decoration: none; padding: .2rem .65rem; border: 1px solid var(--line); border-radius: 999px; transition: color .2s, border-color .2s; }
+  .cue-peek a:hover { color: var(--text); border-color: var(--line2); }
 
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      display: flex; align-items: center; justify-content: center;
-      flex-direction: column;
-      text-align: center;
-      padding: 8rem 2rem 4rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-bg {
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(79,142,247,0.08) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 30% at 80% 80%, rgba(124,92,191,0.06) 0%, transparent 60%);
-      pointer-events: none;
-    }
+  /* section rail */
+  .rail { position: fixed; right: 1.4rem; top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column; gap: 1.1rem; padding: .4rem 0; opacity: 0; transition: opacity .5s; }
+  .rail.show { opacity: 1; }
+  .rail-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); background: var(--line2); }
+  .rail-fill { width: 100%; height: 0; background: var(--gold); }
+  .rail a { position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--dim); transition: all .3s; }
+  .rail a.on { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 10px rgba(201,162,39,.6); }
+  .rail a::after { content: attr(data-label); position: absolute; right: 1.3rem; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: .78rem; color: var(--muted); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .rail a:hover::after { opacity: 1; }
+  @media (min-width: 1360px) { .rail a.on::after { opacity: 1; } }
+  .rail a.on::after { color: var(--gold); }
+  .topbar { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: var(--gold); z-index: 60; display: none; }
 
-    /* ── SPHERE ── */
-    .sphere-container {
-      position: relative;
-      width: 160px; height: 160px;
-      margin: 0 auto 3rem;
-    }
-    .sphere-orb {
-      width: 160px; height: 160px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 38% 35%,
-        rgba(180,210,255,0.95) 0%,
-        rgba(100,160,255,0.9) 18%,
-        rgba(60,110,240,0.85) 40%,
-        rgba(30,60,180,0.8) 65%,
-        rgba(10,20,80,0.9) 100%
-      );
-      box-shadow:
-        0 0 60px rgba(79,142,247,0.4),
-        0 0 120px rgba(79,142,247,0.15),
-        inset 0 0 30px rgba(0,0,40,0.4);
-      animation: spherePulse 4s ease-in-out infinite, sphereFloat 6s ease-in-out infinite;
-      position: relative; z-index: 2;
-    }
-    .sphere-ring {
-      position: absolute; border-radius: 50%;
-      border: 1px solid rgba(79,142,247,0.2);
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      animation: ringPulse 4s ease-in-out infinite;
-    }
-    .sphere-ring:nth-child(1) { width: 210px; height: 210px; animation-delay: 0.3s; border-color: rgba(79,142,247,0.12); }
-    .sphere-ring:nth-child(2) { width: 265px; height: 265px; animation-delay: 0.6s; border-color: rgba(79,142,247,0.07); }
-    .sphere-ring:nth-child(3) { width: 320px; height: 320px; animation-delay: 0.9s; border-color: rgba(79,142,247,0.04); }
+  /* sections */
+  section { padding: 7rem 2rem; border-top: 1px solid var(--line); }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: center; }
+  .split.flip > :first-child { order: 2; }
+  .eyebrow { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.15; margin-bottom: 1.4rem; }
+  .copy p { color: var(--muted); margin-bottom: 1.1rem; max-width: 33rem; }
+  .copy p strong { color: var(--text); font-weight: 500; }
 
-    @keyframes spherePulse {
-      0%, 100% { box-shadow: 0 0 60px rgba(79,142,247,0.4), 0 0 120px rgba(79,142,247,0.15), inset 0 0 30px rgba(0,0,40,0.4); }
-      50%       { box-shadow: 0 0 80px rgba(79,142,247,0.6), 0 0 160px rgba(79,142,247,0.25), inset 0 0 30px rgba(0,0,40,0.4); }
-    }
-    @keyframes sphereFloat {
-      0%, 100% { transform: translateY(0); }
-      50%       { transform: translateY(-8px); }
-    }
-    @keyframes ringPulse {
-      0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-      50%       { opacity: 0.6; transform: translate(-50%, -50%) scale(1.02); }
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0.5; }
-    }
+  /* terminal / chat window */
+  .window { background: var(--panel); border: 1px solid var(--line2); border-radius: 12px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  .window-bar { display: flex; align-items: center; gap: .45rem; padding: .7rem 1rem; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: .75rem; color: var(--dim); }
+  .window-bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a313d; display: inline-block; }
+  .window-bar span { margin-left: .6rem; }
+  .window-body { padding: 1.4rem 1.5rem 1.6rem; font-family: var(--mono); font-size: .86rem; line-height: 1.7; min-height: 17rem; }
+  .prompt { color: var(--gold); }
+  .you { color: var(--text); }
+  .reply { color: #cfc8b8; white-space: pre-wrap; margin-top: .9rem; }
+  .caret { display: inline-block; width: .55em; height: 1.1em; vertical-align: -0.2em; background: var(--gold); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
 
-    .hero-tag {
-      display: inline-block;
-      padding: 0.35rem 0.9rem;
-      background: rgba(107,163,255,0.12);
-      border: 1px solid rgba(107,163,255,0.3);
-      border-radius: 20px;
-      font-size: 0.8rem; color: #a8caff;
-      letter-spacing: 0.05em; text-transform: uppercase;
-      margin-bottom: 1.5rem;
-    }
-    .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      font-weight: 700; letter-spacing: -0.02em; line-height: 1.1;
-      margin-bottom: 1.25rem;
-      background: linear-gradient(135deg, #ffffff 0%, #a0b8e8 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero-sub {
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      color: var(--muted); max-width: 540px;
-      margin: 0 auto 2.5rem;
-    }
-    .hero-sub span {
-      color: rgba(160,184,232,0.75); font-size: 0.85em;
-    }
-    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .btn-primary {
-      padding: 0.75rem 1.75rem;
-      background: #4f8ef7; color: #fff;
-      text-decoration: none; border-radius: 8px;
-      font-size: 0.95rem; font-weight: 500;
-      transition: all 0.2s;
-      box-shadow: 0 0 20px rgba(79,142,247,0.3);
-    }
-    .btn-primary:hover {
-      background: #6ba3ff;
-      box-shadow: 0 0 30px rgba(79,142,247,0.5);
-      transform: translateY(-1px);
-    }
-    .btn-secondary {
-      padding: 0.75rem 1.75rem;
-      background: transparent; color: var(--text);
-      text-decoration: none;
-      border: 1px solid var(--border);
-      border-radius: 8px; font-size: 0.95rem;
-      transition: all 0.2s;
-    }
-    .btn-secondary:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
+  /* tags */
+  .tag { display: inline-flex; align-items: center; gap: .45rem; font-size: .78rem; color: var(--violet); border: 1px dashed rgba(163,139,230,.5); border-radius: 999px; padding: .3rem .8rem; margin-top: .4rem; }
+  .tag.dir { color: var(--teal); border-color: rgba(58,168,160,.55); }
+  .tag b { font-weight: 600; }
 
-    /* ── SECTIONS ── */
-    section { padding: 6rem 2rem; }
-    .section-inner { max-width: 960px; margin: 0 auto; }
-    .section-label {
-      font-size: 0.75rem; text-transform: uppercase;
-      letter-spacing: 0.12em; color: var(--accent); margin-bottom: 1rem;
-    }
-    .section-title {
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1rem;
-    }
-    .section-body {
-      color: var(--muted); font-size: 1.05rem;
-      max-width: 620px; margin-bottom: 3rem;
-      line-height: 1.7;
-    }
+  /* 2. two directions */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .duo figure { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.2rem 1.4rem; }
+  .duo svg { width: 100%; height: auto; display: block; }
+  .duo figcaption { font-size: .9rem; color: var(--muted); margin-top: .8rem; }
+  .duo figcaption strong { display: block; color: var(--text); font-weight: 500; margin-bottom: .2rem; }
+  .gear { animation: spin 2.4s linear infinite; }
+  .handoff { stroke-dasharray: 3 4; animation: flow 1.6s linear infinite; }
+  .hexglow { transform-origin: 110px 105px; animation: hexglow 2.4s ease-in-out infinite; }
+  @keyframes hexglow { 0%,100% { opacity: .15; } 50% { opacity: .4; } }
+  .aship { animation: aship 4s linear infinite; }
+  @keyframes aship { 0% { transform: translate(0,0); opacity: 0; } 10%,85% { opacity: 1; } 100% { transform: translate(var(--tx),var(--ty)); opacity: 0; } }
+  .afill { transform-origin: 250px 75px; animation: afill 10s ease-in-out infinite; }
+  @keyframes afill { 0% { transform: scaleX(0); } 78%,92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  .agoal { fill: rgba(244,239,228,.04); stroke: rgba(244,239,228,.45); animation: agoal 10s ease-in-out infinite; }
+  @keyframes agoal { 0%,76% { fill: rgba(244,239,228,.04); stroke: rgba(244,239,228,.45); } 80%,92% { fill: rgba(23,112,107,.45); stroke: #3aa8a0; } 100% { fill: rgba(244,239,228,.04); stroke: rgba(244,239,228,.45); } }
 
-    /* ── HOW IT WORKS ── */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 3.5rem;
-    }
-    .step {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px; padding: 1.75rem;
-    }
-    .step-num {
-      font-size: 0.75rem; font-weight: 700;
-      color: var(--accent); letter-spacing: 0.08em; margin-bottom: 0.75rem;
-    }
-    .step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
-    .step p { color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+  /* what's inside */
+  .zones { display: grid; gap: .7rem; margin-top: 1.6rem; }
+  .zone { display: grid; grid-template-columns: 5.5rem 1fr; column-gap: 1rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 10px; animation: zrow 9s ease-in-out infinite; }
+  .zone b { font-family: var(--serif); font-weight: 500; font-size: 1.1rem; }
+  .zone code { grid-column: 1; font-size: .75rem; color: var(--dim); }
+  .zone span { grid-column: 2; grid-row: 1 / span 2; font-size: .9rem; color: var(--muted); }
+  .z2 { animation-delay: 3s; } .z3 { animation-delay: 6s; }
+  @keyframes zrow { 0%,30% { border-color: rgba(201,162,39,.55); background: rgba(201,162,39,.06); } 36%,100% { border-color: var(--line); background: transparent; } }
+  .inside-art svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
+  .zr1 { fill: rgba(243,217,138,.08); stroke: #e9c75a; animation: zr 9s ease-in-out infinite; }
+  .zr2 { stroke: #c9a227; animation: zr 9s ease-in-out infinite 3s; }
+  .zr3 { stroke: #ece6d8; animation: zr 9s ease-in-out infinite 6s; }
+  @keyframes zr { 0%,30% { stroke-opacity: .95; } 36%,100% { stroke-opacity: .22; } }
 
-    /* ── COMPARISON ── */
-    .comparison {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-    @media (max-width: 640px) { .comparison { grid-template-columns: 1fr; } }
+  /* 3. teach it once */
+  .teach { position: relative; }
+  .lens-card { border: 1px solid var(--violet); background: var(--violet-soft); border-radius: 12px; padding: 1rem 1.2rem; font-family: var(--serif); font-size: 1.12rem; color: #e6dcff; box-shadow: 0 0 30px rgba(163,139,230,.15); }
+  .lens-card small { display: block; font-family: var(--sans); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--violet); margin-bottom: .35rem; }
+  .lens-card .edit { color: #fff; background: rgba(163,139,230,.28); border-radius: 3px; }
+  .branches { list-style: none; margin: 0 0 0 1.4rem; padding: .6rem 0 0 1.6rem; border-left: 1px solid rgba(163,139,230,.4); position: relative; }
+  .branches::after { content: ""; position: absolute; left: -2px; top: 0; width: 3px; height: 40px; border-radius: 2px; background: linear-gradient(transparent, #d6c8ff, transparent); opacity: 0; }
+  .teach.ripple .branches::after { animation: ripple 1.4s ease-in; }
+  @keyframes ripple { 0% { top: 0; opacity: 1; } 100% { top: 100%; opacity: 0; } }
+  .branches li { position: relative; margin: .7rem 0; }
+  .branches li::before { content: ""; position: absolute; left: -1.6rem; top: 50%; width: 1.4rem; border-top: 1px solid rgba(163,139,230,.4); }
+  .chip { display: inline-block; font-size: .9rem; padding: .45rem .9rem; border-radius: 8px; border: 1px solid var(--line2); color: var(--dim); background: transparent; transition: all .6s ease; }
+  .chip.on { color: #f3e3a6; border-color: rgba(201,162,39,.6); background: var(--gold-soft); }
+  .chip.flash { box-shadow: 0 0 0 4px rgba(163,139,230,.25); }
+  .branches li.new { max-height: 0; opacity: 0; overflow: hidden; margin: 0; transition: all .7s ease; }
+  .branches li.new.show { max-height: 3rem; opacity: 1; margin: .7rem 0; overflow: visible; }
 
-    .compare-col {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px; overflow: hidden;
-    }
-    .compare-col.after { border-color: rgba(107,163,255,0.2); }
+  /* 4. asks before it learns */
+  .ask-stage { position: relative; display: grid; gap: 1rem; }
+  .toast { background: var(--panel); border: 1px solid var(--line2); border-radius: 12px; padding: 1rem 1.2rem; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+  .toast p { font-size: .95rem; color: var(--text); margin-bottom: .8rem; }
+  .toast .btns { display: flex; gap: .6rem; }
+  .toast .btns span { font-size: .85rem; padding: .35rem .9rem; border-radius: 999px; border: 1px solid var(--line2); color: var(--muted); }
+  .toast .btns .yes { border-color: rgba(201,162,39,.6); color: var(--gold); }
+  .play .toast { animation: toast 11s ease-in-out infinite; }
+  .play .toast .yes { animation: press 11s ease-in-out infinite; }
+  @keyframes toast { 0% { opacity: 0; transform: translateY(10px); } 6%,34% { opacity: 1; transform: none; } 42%,100% { opacity: .25; transform: scale(.97); } }
+  @keyframes press { 0%,26% { background: transparent; color: var(--gold); } 30%,100% { background: var(--gold); color: #17130a; } }
+  .changed { font-family: var(--mono); font-size: .8rem; color: var(--muted); border-left: 2px solid var(--gold); padding: .5rem .9rem; background: var(--gold-soft); border-radius: 0 8px 8px 0; opacity: 0; }
+  .changed b { color: var(--gold); font-weight: 500; }
+  .play .changed { animation: changed 11s ease-in-out infinite; }
+  @keyframes changed { 0%,38% { opacity: 0; transform: translateY(-8px); } 46%,100% { opacity: 1; transform: none; } }
+  .files { font-family: var(--mono); font-size: .8rem; color: var(--dim); background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.2rem; line-height: 1.9; }
+  .files .hl { color: var(--text); border-radius: 4px; padding: 0 .3rem; margin-left: -.3rem; }
+  .play .files .hl { animation: hl 11s ease-in-out infinite; }
+  @keyframes hl { 0%,50% { background: transparent; } 58%,100% { background: rgba(201,162,39,.2); } }
 
-    .compare-head {
-      padding: 0.6rem 1.25rem;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.72rem; font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
-    .compare-col.before .compare-head { color: var(--muted); }
-    .compare-col.after  .compare-head { color: var(--accent); background: rgba(107,163,255,0.04); }
+  /* 5. never lose the thread */
+  .breath { display: grid; gap: 1rem; justify-items: center; }
+  .breath svg { width: 100%; max-width: 360px; height: auto; }
+  .bm { transform: translate(var(--x), var(--y)); animation: gather 12s ease-in-out infinite; }
+  @keyframes gather { 0%,22% { transform: translate(var(--x),var(--y)); opacity: .9; } 36%,62% { transform: translate(0,0); opacity: 0; } 76%,100% { transform: translate(var(--x),var(--y)); opacity: .9; } }
+  .crystal { transform-origin: 180px 180px; animation: crystal 12s ease-in-out infinite; }
+  @keyframes crystal { 0%,28% { opacity: 0; transform: scale(.4); } 38%,62% { opacity: 1; transform: scale(1); } 72%,100% { opacity: .5; transform: scale(.8); } }
+  .pearls { transform-origin: 180px 180px; animation: spin 60s linear infinite; }
+  .dimmer { animation: dimmer 12s ease-in-out infinite; }
+  @keyframes dimmer { 0%,38% { opacity: 1; } 46%,58% { opacity: .35; } 66%,100% { opacity: 1; } }
+  .phases { position: relative; height: 1.6rem; width: 100%; text-align: center; font-family: var(--mono); font-size: .85rem; }
+  .phases span { position: absolute; inset: 0; opacity: 0; animation: phase 12s infinite; }
+  .phases span:nth-child(1) { animation-delay: 0s; color: var(--text); }
+  .phases span:nth-child(2) { animation-delay: 3s; color: var(--gold); }
+  .phases span:nth-child(3) { animation-delay: 6s; color: var(--dim); }
+  .phases span:nth-child(4) { animation-delay: 9s; color: var(--teal); }
+  @keyframes phase { 0%,22% { opacity: 1; } 25%,100% { opacity: 0; } }
 
-    .compare-body { padding: 1.25rem; }
-    .chat-line { display: flex; gap: 0.75rem; margin-bottom: 1rem; align-items: flex-start; }
-    .chat-line:last-child { margin-bottom: 0; }
-    .chat-who {
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
-      text-transform: uppercase; padding-top: 0.15rem;
-      min-width: 28px; flex-shrink: 0;
-    }
-    .chat-who.you  { color: var(--muted); }
-    .chat-who.ai   { color: var(--accent); }
-    .chat-text { font-size: 0.85rem; line-height: 1.55; color: var(--text); }
-    .chat-text.dim { color: var(--muted); }
+  /* 6. pages */
+  .page-mock { background: #f4efe3; color: #2a2620; border-radius: 12px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .page-mock .bar { background: #e6dfcf; padding: .55rem 1rem; font-family: var(--mono); font-size: .72rem; color: #7a7160; display: flex; gap: .4rem; align-items: center; }
+  .page-mock .bar i { width: 9px; height: 9px; border-radius: 50%; background: #cfc6b3; display: inline-block; }
+  .page-mock .bar span { margin-left: .6rem; }
+  .page-in { padding: 1.3rem 1.4rem 1.5rem; }
+  .page-in h3 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; }
+  .page-in .sub { font-size: .8rem; color: #8a8170; margin-bottom: 1rem; }
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .panel { background: #fffaf0; border: 1px solid #e3dccb; border-radius: 9px; padding: .75rem .85rem; }
+  .panel h4 { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: #9a8f78; margin-bottom: .45rem; font-weight: 600; }
+  .panel p { font-size: .84rem; line-height: 1.45; margin-bottom: .35rem; }
+  .panel p small { color: #8a8170; display: block; }
+  .panel .stat { display: flex; gap: 1.4rem; }
+  .panel .stat b { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; display: block; line-height: 1.1; }
+  .panel .stat span { font-size: .72rem; color: #8a8170; }
+  .panel.wait { border-color: #d9b75a; background: #fff6dc; }
+  .fresh { animation: fresh 6s ease-in-out infinite; }
+  @keyframes fresh { 0%,70%,100% { box-shadow: none; } 80% { box-shadow: 0 0 0 3px rgba(58,168,160,.35); } }
 
-    /* ── ANATOMY ── */
-    .anatomy {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px; padding: 2.5rem;
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 2rem; align-items: center;
-    }
-    @media (max-width: 640px) { .anatomy { grid-template-columns: 1fr; } }
+  /* 7. spheres within spheres */
+  .net svg { width: 100%; height: auto; }
+  .sprout { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: sprout 13s ease-in-out infinite; }
+  @keyframes sprout { 0%,6% { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: .9; } 30% { stroke-dashoffset: 0; opacity: .9; } 34% { stroke-dashoffset: 0; opacity: .9; } 40%,100% { stroke-dashoffset: 0; opacity: 0; } }
+  .seedtip { transform-box: fill-box; transform-origin: center; animation: seedtip 13s ease-in-out infinite; }
+  @keyframes seedtip { 0%,6% { transform: translateX(0); opacity: 0; } 8% { opacity: 1; } 30% { transform: translateX(230px); opacity: 1; } 35%,100% { transform: translateX(230px); opacity: 0; } }
+  .h1, .h2, .h3, .h4 { transform-origin: 380px 150px; }
+  .h1 { animation: h1 13s ease-in-out infinite; }
+  .h2 { animation: h2 13s ease-in-out infinite; }
+  .h3 { animation: h3 13s ease-in-out infinite; }
+  .h4 { animation: h4 13s ease-in-out infinite; }
+  @keyframes h1 { 0%,30% { opacity: 0; transform: scale(.3); } 36%,92% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+  @keyframes h2 { 0%,42% { opacity: 0; transform: scale(.25); } 50%,92% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+  @keyframes h3 { 0%,54% { opacity: 0; transform: scale(.6); } 62%,92% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+  @keyframes h4 { 0%,66% { opacity: 0; } 76%,92% { opacity: .9; } 100% { opacity: 0; } }
 
-    .anatomy-visual {
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 1.25rem;
-    }
-    .diagram-wrap {
-      position: relative; width: 200px; height: 200px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .diagram-ring-outer {
-      position: absolute; width: 190px; height: 190px;
-      border-radius: 50%;
-      border: 1px dashed rgba(79,142,247,0.2);
-    }
-    .diagram-ring-mid {
-      position: absolute; width: 130px; height: 130px;
-      border-radius: 50%;
-      border: 1px dashed rgba(79,142,247,0.35);
-    }
-    .diagram-sphere {
-      width: 80px; height: 80px; border-radius: 50%;
-      background: radial-gradient(circle at 38% 35%,
-        rgba(150,190,255,0.95), rgba(60,110,230,0.9) 50%, rgba(15,30,100,0.95)
-      );
-      box-shadow: 0 0 20px rgba(79,142,247,0.35);
-      position: relative; z-index: 2;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .diagram-core {
-      width: 28px; height: 28px; border-radius: 50%;
-      background: radial-gradient(circle at 40% 40%, #fff, rgba(160,210,255,0.8));
-      box-shadow: 0 0 10px rgba(255,255,255,0.6);
-    }
-    .diagram-legend {
-      display: flex; gap: 1.25rem; align-items: center;
-    }
-    .legend-item {
-      display: flex; align-items: center; gap: 0.4rem;
-      font-size: 0.72rem; color: var(--muted);
-      font-family: 'SF Mono', 'Fira Code', monospace;
-      letter-spacing: 0.02em;
-    }
-    .legend-dot {
-      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
-    }
-    .legend-dot.core   { background: #a0c8ff; box-shadow: 0 0 4px rgba(160,200,255,0.5); }
-    .legend-dot.layers { background: transparent; border: 1.5px dashed rgba(79,142,247,0.5); }
-    .legend-dot.surface{ background: transparent; border: 1.5px dashed rgba(79,142,247,0.25); }
+  /* 8. who / builds / start */
+  .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2.5rem 0 1.5rem; }
+  .who div { border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; background: var(--bg2); }
+  .who h3 { font-family: var(--serif); font-weight: 500; font-size: 1.08rem; margin-bottom: .4rem; line-height: 1.3; }
+  .who p { font-size: .9rem; color: var(--muted); }
+  .who a { color: var(--gold); text-decoration: none; font-size: .85rem; }
+  .notfor { color: var(--muted); font-size: .95rem; max-width: 46rem; }
+  .notfor strong { color: var(--text); font-weight: 500; }
+  .builds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2.5rem; }
+  .build { border: 1px solid var(--line2); border-radius: 14px; padding: 1.3rem 1.2rem; text-decoration: none; display: block; transition: border-color .25s, transform .25s; background: var(--bg2); }
+  .build:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .build .orb { width: 34px; height: 34px; border-radius: 50%; margin-bottom: .9rem; }
+  .build h3 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; margin-bottom: .15rem; }
+  .build .for { font-size: .8rem; color: var(--gold); margin-bottom: .7rem; }
+  .build p { font-size: .88rem; color: var(--muted); }
+  .build .talks { font-size: .78rem; color: var(--dim); margin-top: .7rem; }
+  .start { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; margin-top: 1rem; align-items: start; }
+  .code { background: var(--panel); border: 1px solid var(--line2); border-radius: 12px; padding: 1.2rem 1.4rem; font-family: var(--mono); font-size: .84rem; line-height: 1.85; overflow-x: auto; white-space: pre; color: #d9d2c2; }
+  .code .c { color: var(--dim); }
+  .start > *, .split > *, .hero > * { min-width: 0; }
+  .start h3 { font-family: var(--serif); font-weight: 500; font-size: 1.25rem; margin-bottom: .6rem; }
+  .start p { color: var(--muted); font-size: .95rem; margin-bottom: .9rem; }
+  .start p strong { color: var(--text); font-weight: 500; }
+  .closing { text-align: center; }
+  .closing h2 { margin-bottom: 1rem; }
+  .closing p { color: var(--muted); max-width: 36rem; margin: 0 auto 2rem; }
+  .closing .actions { justify-content: center; }
 
-    .anatomy-text h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 1.5rem; }
-    .anatomy-row { display: flex; gap: 0.75rem; margin-bottom: 1.25rem; align-items: flex-start; }
-    .anatomy-icon {
-      width: 32px; height: 32px; border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.85rem; flex-shrink: 0;
-    }
-    .anatomy-icon.core    { background: rgba(79,142,247,0.15); }
-    .anatomy-icon.layers  { background: rgba(124,92,191,0.15); }
-    .anatomy-icon.surface { background: rgba(61,191,154,0.15); }
-    .anatomy-label { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.2rem; }
-    .anatomy-desc  { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
-    code {
-      font-family: 'SF Mono', 'Fira Code', monospace;
-      font-size: 0.85em; color: #a8caff;
-    }
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
 
-    /* ── TEMPLATES ── */
-    .templates {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
-    }
-    .template-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.75rem;
-      position: relative; overflow: hidden;
-    }
-    .template-card.featured {
-      border-color: rgba(107,163,255,0.25);
-      background: linear-gradient(135deg, rgba(79,142,247,0.04) 0%, var(--surface) 60%);
-    }
-    .template-badge {
-      position: absolute; top: 1rem; right: 1rem;
-      padding: 0.2rem 0.6rem;
-      background: rgba(107,163,255,0.12); border: 1px solid rgba(107,163,255,0.25);
-      border-radius: 20px; font-size: 0.68rem; color: var(--accent);
-      letter-spacing: 0.05em; text-transform: uppercase;
-    }
-    .template-icon { width: 52px; height: 52px; margin-bottom: 1rem; }
-    .template-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
-    .template-card .template-desc { color: var(--muted); font-size: 0.88rem; margin-bottom: 1rem; line-height: 1.5; }
-    .template-features { list-style: none; }
-    .template-features li {
-      font-size: 0.83rem; color: var(--muted);
-      padding: 0.3rem 0; border-bottom: 1px solid var(--border);
-      display: flex; gap: 0.5rem; align-items: flex-start;
-    }
-    .template-features li:last-child { border-bottom: none; }
-    .template-features li::before { content: '·'; color: var(--accent); flex-shrink: 0; }
+  /* footer */
+  footer { border-top: 1px solid var(--line); padding: 3rem 2rem 4rem; text-align: center; color: var(--dim); font-size: .9rem; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
 
-    /* ── CODE BLOCK ── */
-    .code-block {
-      background: #0a0e18; border: 1px solid var(--border);
-      border-radius: 10px; padding: 1.5rem;
-      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
-      font-size: 0.85rem; line-height: 1.7; overflow-x: auto;
-    }
-    .code-comment { color: #5a6a8a; }
-    .code-cmd     { color: #7ac8f5; }
-    .code-str     { color: #98d982; }
-
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 3rem 2rem; text-align: center;
-      color: var(--muted); font-size: 0.875rem;
-    }
-    footer a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
-    footer a:hover { color: var(--text); }
-    .footer-inner { max-width: 960px; margin: 0 auto; }
-    .footer-logo {
-      display: flex; align-items: center; justify-content: center;
-      gap: 0.5rem; margin-bottom: 1rem;
-      font-weight: 600; font-size: 1rem; color: var(--text);
-    }
-    .footer-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #8ab8ff, #4f8ef7);
-      box-shadow: 0 0 8px var(--glow);
-    }
-
-    /* ── DIVIDER ── */
-    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 640px) {
-      nav { padding: 1rem; }
-      .nav-links { display: none; }
-      .sphere-container { width: 120px; height: 120px; }
-      .sphere-orb { width: 120px; height: 120px; }
-    }
-  </style>
+  @media (max-width: 960px) {
+    .builds { grid-template-columns: 1fr 1fr; }
+    .who { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 860px) {
+    .duo, .who, .builds, .start, .panels { grid-template-columns: 1fr; }
+    .duo svg { max-height: 220px; }
+    .nav-links { display: none; }
+    .rail { display: none; }
+    .code { font-size: .74rem; padding: 1rem; }
+    .hero { padding-bottom: 3rem; }
+    .cue { position: static; transform: none; justify-self: center; width: auto; }
+    .topbar { display: block; }
+    .hero { grid-template-columns: 1fr; padding-top: 6rem; text-align: left; }
+    .hero-art { order: -1; max-width: 340px; }
+    .split, .split.flip { grid-template-columns: 1fr; gap: 2.5rem; }
+    .split.flip > :first-child { order: 0; }
+    section { padding: 5rem 1.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    .changed { opacity: 1; }
+    .files .hl { background: rgba(201,162,39,.2); }
+    .phases span:nth-child(4) { opacity: 1; }
+    .zone { animation: none; } .seedtip, .aship { opacity: 0; } .sprout { stroke-dashoffset: 0; opacity: .5; }
+  }
+</style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo">
-    <div class="nav-dot"></div>
-    Sphere
-  </a>
+  <a class="brand" href="#"><span class="brand-dot"></span>Sphere</a>
   <div class="nav-links">
-    <a href="#how">How it works</a>
-    <a href="#anatomy">Architecture</a>
+    <a href="#where">What it looks like</a>
+    <a href="#builds">Builds</a>
     <a href="#start">Get started</a>
   </div>
-  <a href="https://github.com/nonnullvoid/sphere" class="nav-cta" target="_blank">GitHub →</a>
+  <a class="nav-gh" href="https://github.com/nonnullvoid/sphere">★ GitHub</a>
 </nav>
 
+<aside class="rail" aria-label="Sections">
+  <div class="rail-line"><div class="rail-fill" id="railFill"></div></div>
+  <a href="#where" data-label="Where was I?"></a>
+  <a href="#different" data-label="You and your AI"></a>
+  <a href="#inside" data-label="What's inside"></a>
+  <a href="#teach" data-label="Teach it once"></a>
+  <a href="#asks" data-label="It asks first"></a>
+  <a href="#thread" data-label="Never lose the thread"></a>
+  <a href="#pages" data-label="Pages"></a>
+  <a href="#seeds" data-label="Spheres make spheres"></a>
+  <a href="#builds" data-label="Builds"></a>
+  <a href="#start" data-label="Get started"></a>
+</aside>
+<div class="topbar" id="topbar"></div>
+
 <!-- HERO -->
-<div class="hero">
-  <div class="hero-bg"></div>
-
-  <div class="sphere-container">
-    <div class="sphere-ring"></div>
-    <div class="sphere-ring"></div>
-    <div class="sphere-ring"></div>
-    <div class="sphere-orb"></div>
-  </div>
-
-  <span class="hero-tag">Persistent context layer for AI</span>
-  <h1>Give your AI a<br>persistent home.</h1>
-  <p class="hero-sub">
-    Sphere is a folder of markdown files your AI reads at startup — so every session begins oriented, not blank. Your context, your projects, your principles. Always there.
-    <br><br>
-    <span>Built for Claude Code. Works with any AI that reads files.</span>
-  </p>
-  <div class="hero-actions">
-    <a href="#start" class="btn-primary">Get started</a>
-    <a href="#how" class="btn-secondary">See how it works</a>
-  </div>
-</div>
-
-<hr class="divider">
-
-<!-- HOW IT WORKS -->
-<section id="how">
-  <div class="section-inner">
-    <div class="section-label">How it works</div>
-    <h2 class="section-title">Your AI reads your files.<br>Every session starts oriented.</h2>
-    <p class="section-body">
-      Sphere is a folder of markdown files. A single <code>CLAUDE.md</code> tells your AI to read them at startup — your profile, your principles, your active projects. The AI arrives already knowing the context. No re-explaining. No blank slates.
-    </p>
-
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">01</div>
-        <h3>Fill in your context once</h3>
-        <p>Open your sphere and the AI walks you through setup — profile, principles, working style. It writes the files. You just talk.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <h3>Every session starts ready</h3>
-        <p><code>CLAUDE.md</code> instructs your AI to read the sphere at startup. No configuration, no plugins — it reads files and arrives oriented.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">03</div>
-        <h3>Ground your work, pick it up</h3>
-        <p>Say <code>ground</code> before you close. Say <code>resume</code> when you return. The AI knows exactly where things stand.</p>
-      </div>
+<header class="hero">
+  <div>
+    <div class="kicker">Let AI grow beyond the chat</div>
+    <h1>Shape AI into <span>your second self.</span></h1>
+    <ul class="beats">
+      <li>Learns how you work, when you say so.</li>
+      <li>Remembers your work and life.</li>
+      <li>Grows with how you think.</li>
+    </ul>
+    <p class="lede">Sphere is a structured space you share with AI. It learns and grows by capturing your decisions, thought process and habits.</p>
+    <p class="fine">Works with Claude Code, Codex or any AI tool that reads <code>AGENTS.md</code>. Open source, MIT.</p>
+    <div class="actions">
+      <a class="btn btn-gold cue-btn" href="#where">See it in action <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+      <a class="btn btn-line" href="https://github.com/nonnullvoid/sphere">★ Star on GitHub</a>
+      <a class="btn btn-line" href="#start">Get started</a>
     </div>
-
-    <!-- Before / After comparison -->
-    <div class="comparison">
-      <div class="compare-col before">
-        <div class="compare-head">Without Sphere</div>
-        <div class="compare-body">
-          <div class="chat-line">
-            <div class="chat-who you">You</div>
-            <div class="chat-text">Where did we leave off on the product launch?</div>
-          </div>
-          <div class="chat-line">
-            <div class="chat-who ai">AI</div>
-            <div class="chat-text dim">I don't have context from our previous sessions. Could you catch me up on what's been done and what's still needed?</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="compare-col after">
-        <div class="compare-head">With a sphere</div>
-        <div class="compare-body">
-          <div class="chat-line">
-            <div class="chat-who you">You</div>
-            <div class="chat-text">Where was I?</div>
-          </div>
-          <div class="chat-line">
-            <div class="chat-who ai">AI</div>
-            <div class="chat-text">You're on the product launch. The landing page copy is approved; the release notes are next, and you'd left off at the "what's new" section. Hiring is waiting on the recruiter. Carry on with the release notes?</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
   </div>
-</section>
+  <div class="cue">
+    <div class="cue-peek"><a href="#where">“where was I?”</a><a href="#teach">teach it once</a><a href="#asks">it asks first</a><a href="#pages">pages</a><a href="#seeds">spheres make spheres</a></div>
+  </div>
 
-<hr class="divider">
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <defs>
+        <radialGradient id="g-core" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#fffaf0"/>
+          <stop offset=".35" stop-color="#f3d98a"/>
+          <stop offset="1" stop-color="#c9a227" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="g-skin" cx="42%" cy="38%" r="62%">
+          <stop offset="0" stop-color="#ece6d8" stop-opacity=".07"/>
+          <stop offset=".75" stop-color="#ece6d8" stop-opacity=".02"/>
+          <stop offset="1" stop-color="#ece6d8" stop-opacity=".10"/>
+        </radialGradient>
+        <radialGradient id="g-lens" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#e6dcff"/>
+          <stop offset=".5" stop-color="#a38be6" stop-opacity=".8"/>
+          <stop offset="1" stop-color="#a38be6" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="g-bloom" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#7fe0d8" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#3aa8a0" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
 
-<!-- ANATOMY -->
-<section id="anatomy">
-  <div class="section-inner">
-    <div class="section-label">Architecture</div>
-    <h2 class="section-title">A sphere has structure.</h2>
-    <p class="section-body">Three zones. The AI reads <code>core/</code> at startup, loads layers on demand, and writes outputs to <code>surface/</code>.</p>
+      <!-- skin -->
+      <circle cx="200" cy="200" r="172" fill="url(#g-skin)" stroke="rgba(236,230,216,.16)" stroke-width="1"/>
 
-    <div class="anatomy">
-      <div class="anatomy-visual">
-        <div class="diagram-wrap">
-          <div class="diagram-ring-outer"></div>
-          <div class="diagram-ring-mid"></div>
-          <div class="diagram-sphere">
-            <div class="diagram-core"></div>
-          </div>
-        </div>
-        <div class="diagram-legend">
-          <div class="legend-item">
-            <div class="legend-dot core"></div>
-            core/
-          </div>
-          <div class="legend-item">
-            <div class="legend-dot layers"></div>
-            layers/
-          </div>
-          <div class="legend-item">
-            <div class="legend-dot surface"></div>
-            surface/
-          </div>
-        </div>
-      </div>
+      <!-- lattice -->
+      <g class="spin" fill="none" stroke="rgba(201,162,39,.38)" stroke-width=".9">
+        <ellipse cx="200" cy="200" rx="150" ry="52"/>
+        <ellipse cx="200" cy="200" rx="150" ry="52" transform="rotate(60 200 200)"/>
+        <ellipse cx="200" cy="200" rx="150" ry="52" transform="rotate(120 200 200)"/>
+      </g>
+      <g class="spin-rev" fill="none" stroke="rgba(201,162,39,.22)" stroke-width=".8">
+        <ellipse cx="200" cy="200" rx="56" ry="150"/>
+        <ellipse cx="200" cy="200" rx="150" ry="150"/>
+        <ellipse cx="200" cy="200" rx="110" ry="150" transform="rotate(30 200 200)"/>
+      </g>
+      <g class="spin" fill="#e9c75a">
+        <circle cx="350" cy="200" r="2.2"/><circle cx="125" cy="70" r="2"/><circle cx="125" cy="330" r="2"/>
+        <circle cx="275" cy="330" r="1.8"/><circle cx="50" cy="200" r="1.8"/><circle cx="275" cy="70" r="2"/>
+      </g>
 
-      <div class="anatomy-text">
-        <h3>Inside every sphere</h3>
+      <!-- motes (matter) -->
+      <g fill="#ece6d8">
+        <circle class="mote" cx="150" cy="150" r="1.2" style="animation-delay:-1s"/>
+        <circle class="mote" cx="240" cy="260" r="1.1" style="animation-delay:-3s"/>
+        <circle class="mote" cx="270" cy="170" r="1" style="animation-delay:-5s"/>
+        <circle class="mote" cx="130" cy="240" r="1.3" style="animation-delay:-2s"/>
+        <circle class="mote" cx="205" cy="120" r="1" style="animation-delay:-4s"/>
+        <circle class="mote" cx="180" cy="285" r="1.1" style="animation-delay:-6s"/>
+        <circle class="mote" cx="300" cy="230" r="1" style="animation-delay:-1.5s"/>
+        <circle class="mote" cx="100" cy="190" r="1" style="animation-delay:-3.5s"/>
+        <circle class="mote" cx="225" cy="215" r=".9" style="animation-delay:-2.5s"/>
+        <circle class="mote" cx="160" cy="205" r=".9" style="animation-delay:-4.5s"/>
+      </g>
 
-        <div class="anatomy-row">
-          <div class="anatomy-icon core">⬤</div>
-          <div>
-            <div class="anatomy-label">core/</div>
-            <div class="anatomy-desc">Loaded at every startup. Your identity (<code>user/</code>), AI persona (<code>ai/</code>), and three runtime files: <code>engine.md</code> (how it works), <code>protocol.md</code> (what it can do), <code>init.md</code> (how to set up).</div>
-          </div>
-        </div>
+      <!-- surface blooms (pages) -->
+      <circle class="bloom" cx="78" cy="300" r="16" fill="url(#g-bloom)"/>
+      <circle class="bloom" cx="350" cy="292" r="13" fill="url(#g-bloom)" style="animation-delay:-3s"/>
+      <circle class="bloom" cx="70" cy="110" r="11" fill="url(#g-bloom)" style="animation-delay:-5.5s"/>
 
-        <div class="anatomy-row">
-          <div class="anatomy-icon layers">◎</div>
-          <div>
-            <div class="anatomy-label">layers/</div>
-            <div class="anatomy-desc">Domain extensions loaded on-demand — projects, domain expertise, planning, philosophy, wellness. Each layer is self-describing: the AI reads its identity block and knows what to do.</div>
-          </div>
-        </div>
+      <!-- threads from the lens into the lattice -->
+      <g fill="none" stroke="rgba(163,139,230,.55)" stroke-width="1">
+        <path class="thread" d="M292 116 C 270 150, 240 170, 214 194"/>
+        <path class="thread" d="M286 118 C 250 120, 180 100, 125 70" style="animation-delay:-1.2s"/>
+        <path class="thread" d="M298 120 C 330 160, 352 180, 350 200" style="animation-delay:-2.1s"/>
+      </g>
 
-        <div class="anatomy-row">
-          <div class="anatomy-icon surface">◯</div>
-          <div>
-            <div class="anatomy-label">surface/</div>
-            <div class="anatomy-desc">Projected artifacts — documents, drafts, research. What the sphere produces, kept separate from what it is. Changes here are intentional and visible.</div>
-          </div>
-        </div>
+      <!-- core -->
+      <circle class="core-glow" cx="200" cy="200" r="34" fill="url(#g-core)"/>
+      <circle cx="200" cy="200" r="5" fill="#fffaf0"/>
+      <g class="orbit" fill="#fff3c8">
+        <circle cx="214" cy="200" r="1.8"/><circle cx="193" cy="188" r="1.6"/><circle cx="193" cy="212" r="1.6"/>
+      </g>
+
+      <!-- the lens -->
+      <g class="lens">
+        <ellipse cx="292" cy="108" rx="26" ry="16" fill="url(#g-lens)" opacity=".7"/>
+        <ellipse cx="292" cy="108" rx="15" ry="6.5" fill="rgba(163,139,230,.25)" stroke="#c9b8ff" stroke-width="1"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<!-- 1. WHERE WAS I -->
+<section id="where">
+  <div class="wrap split">
+    <div class="copy reveal">
+      <div class="eyebrow">What it looks like</div>
+      <h2>Ask <em>“where was I?”</em> and get a real answer.</h2>
+      <p>Say Sherlock Holmes keeps his sphere at 221B. He opens a new window and asks where he was.</p>
+      <p>No re-explaining, and no hunting for the right chat. It knows who he is, everything he has on the go, how he likes to work and what he decided last time, <strong>because all of it is in the folder.</strong></p>
+    </div>
+    <div class="window reveal" aria-label="A sphere answering “where was I?”">
+      <div class="window-bar"><i></i><i></i><i></i><span>~/sphere</span></div>
+      <div class="window-body">
+        <div><span class="prompt">›</span> <span class="you">where was I?</span></div>
+        <div class="reply" id="reply" data-text="Good morning, Holmes. The Baskerville case: you'd ruled out the supernatural and were looking at who gains from the estate. Next: the convict on the moor. Your monograph on tobacco ash is waiting on a final read, and Watson's account of the case is due with his publisher Friday."></div>
       </div>
     </div>
   </div>
 </section>
 
-<hr class="divider">
+<!-- 2. A DIFFERENT TAKE -->
+<section id="different">
+  <div class="wrap">
+    <div class="copy reveal">
+      <div class="eyebrow">A different take</div>
+      <h2>You and your AI are the unit.</h2>
+      <p>Sphere didn't start from second brains or life OSes. It started from one idea, a folder where an AI keeps what it needs to remember, and grew from there through daily use. Today its shape supports what those are used for (your projects, what you know, your routines, a record of how you're growing) and just as well, coding with AI all day, or learning something new.</p>
+      <p><strong>Not an assistant that studies you in the background and nudges you toward a goal,</strong> but a shared space where both of you work: the AI does the remembering and the legwork; you bring the judgment and stay the author. It proposes; you decide. It forecasts your day and never dictates it.</p>
+    </div>
+    <div class="duo reveal" aria-hidden="true">
+      <figure>
+        <svg viewBox="0 0 300 210">
+          <!-- the person, outside, handing over a goal -->
+          <circle cx="30" cy="92" r="7" fill="#f4efe4"/>
+          <path d="M18 120 Q30 100 42 120 Z" fill="#f4efe4"/>
+          <path class="handoff" d="M48 105 L74 105" stroke="rgba(244,239,228,.55)" stroke-width="1.2" fill="none"/>
+          <path d="M74 105 l-5 -3 M74 105 l-5 3" stroke="rgba(244,239,228,.55)" stroke-width="1.2"/>
+          <!-- the tool -->
+          <polygon class="hexglow" points="141,105 125.5,131.8 94.5,131.8 79,105 94.5,78.2 125.5,78.2" fill="none" stroke="#3aa8a0" stroke-width="5" opacity=".25"/>
+          <polygon points="138,105 124,129.2 96,129.2 82,105 96,80.8 124,80.8" fill="rgba(23,112,107,.28)" stroke="#3aa8a0" stroke-width="1.2"/>
+          <g transform="translate(110 105)"><g class="gear" fill="none" stroke="#7fe0d8" stroke-width="2" stroke-dasharray="3 3"><circle r="12"/></g><circle r="3.5" fill="#7fe0d8"/></g>
+          <!-- out to two goals -->
+          <line x1="138" y1="96" x2="250" y2="56" stroke="rgba(244,239,228,.22)"/>
+          <line x1="138" y1="114" x2="250" y2="154" stroke="rgba(244,239,228,.22)"/>
+          <g fill="#f4efe4">
+            <rect class="aship" x="134.5" y="92.5" width="7" height="7" rx="1.5" style="--tx:112px;--ty:-40px"/>
+            <rect class="aship" x="134.5" y="92.5" width="7" height="7" rx="1.5" style="--tx:112px;--ty:-40px;animation-delay:-2s"/>
+            <rect class="aship" x="134.5" y="110.5" width="7" height="7" rx="1.5" style="--tx:112px;--ty:40px;animation-delay:-1s"/>
+            <rect class="aship" x="134.5" y="110.5" width="7" height="7" rx="1.5" style="--tx:112px;--ty:40px;animation-delay:-3s"/>
+          </g>
+          <rect class="agoal" x="250" y="44" width="34" height="24" rx="4" stroke-width="1"/>
+          <rect x="250" y="73" width="34" height="4" rx="2" fill="rgba(244,239,228,.12)"/>
+          <rect class="afill" x="250" y="73" width="34" height="4" rx="2" fill="#3aa8a0"/>
+          <rect class="agoal" x="250" y="142" width="34" height="24" rx="4" stroke-width="1" style="animation-delay:-5s"/>
+          <rect x="250" y="171" width="34" height="4" rx="2" fill="rgba(244,239,228,.12)"/>
+          <rect class="afill" x="250" y="171" width="34" height="4" rx="2" fill="#3aa8a0" style="animation-delay:-5s;transform-origin:250px 173px"/>
+        </svg>
+        <figcaption><strong>Most AI tools: automation first</strong>You hand over a goal. The tool works on its own and ships until each goal is reached. Very good for errands and routines.</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 300 210" id="unitDemo">
+          <defs>
+            <radialGradient id="g-unit" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#3aa8a0" stop-opacity=".3"/>
+              <stop offset="1" stop-color="#3aa8a0" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- lines out to the systems the work is for -->
+          <line x1="185" y1="56" x2="250" y2="56" stroke="rgba(236,230,216,.22)"/>
+          <line x1="185" y1="154" x2="250" y2="154" stroke="rgba(236,230,216,.22)"/>
+          <g id="tg0"><rect x="250" y="44" width="34" height="24" rx="4" fill="rgba(236,230,216,.04)" stroke="rgba(236,230,216,.45)"/><rect x="250" y="73" width="34" height="4" rx="2" fill="rgba(236,230,216,.12)"/><rect class="tbar" x="250" y="73" width="34" height="4" rx="2" fill="#3aa8a0" transform="scale(0 1)"/></g>
+          <g id="tg1"><rect x="250" y="142" width="34" height="24" rx="4" fill="rgba(236,230,216,.04)" stroke="rgba(236,230,216,.45)"/><rect x="250" y="171" width="34" height="4" rx="2" fill="rgba(236,230,216,.12)"/><rect class="tbar" x="250" y="171" width="34" height="4" rx="2" fill="#3aa8a0" transform="scale(0 1)"/></g>
+          <!-- the sphere: surface, two layers, the shared core -->
+          <circle cx="122" cy="105" r="80" fill="rgba(236,230,216,.03)" stroke="rgba(236,230,216,.26)"/>
+          <circle cx="122" cy="105" r="50" fill="url(#g-unit)"/>
+          <circle id="ring1" cx="122" cy="105" r="64" fill="none" stroke="#c9a227" stroke-opacity=".28"/>
+          <circle id="ring0" cx="122" cy="105" r="47" fill="none" stroke="#c9a227" stroke-opacity=".28"/>
+          <g id="arts" fill="#f4efe4"></g>
+          <g transform="translate(122 105)">
+            <g id="yyRot">
+              <path d="M0,-32 A32,32 0 0,1 0,32 A16,16 0 0,1 0,0 A16,16 0 0,0 0,-32 Z" fill="#f4efe4"/>
+              <path d="M0,-32 A32,32 0 0,0 0,32 A16,16 0 0,1 0,0 A16,16 0 0,0 0,-32 Z" fill="#17706b"/>
+              <line x1="0" y1="16" x2="0" y2="-16" stroke="rgba(10,14,20,.5)" stroke-width="1" stroke-dasharray="1.5 2"/>
+              <circle cx="0" cy="16" r="9" fill="#0d1418" stroke="#f4efe4" stroke-width="1"/>
+              <circle cx="0" cy="-16" r="9" fill="#0d1418" stroke="#3aa8a0" stroke-width="1"/>
+              <g id="gH"><circle cx="0" cy="-2.4" r="2.3" fill="#f4efe4"/><path d="M-4.4 5 Q0 -0.8 4.4 5 Z" fill="#f4efe4"/></g>
+              <g id="gA"><path d="M0,-5 L1.3,-1.3 L5,0 L1.3,1.3 L0,5 L-1.3,1.3 L-5,0 L-1.3,-1.3Z" fill="#3aa8a0"/></g>
+              <circle id="msgDot" r="2.2" fill="#fff" opacity="0"/>
+            </g>
+          </g>
+          <g id="items" fill="#f4efe4"></g>
+        </svg>
+        <figcaption><strong>Sphere</strong>All your sessions share one workspace, with you at the centre, so each one starts informed and works better. As it works, it updates what it knows, keeps what you make together, and ships finished work out.</figcaption>
+      </figure>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section id="inside">
+  <div class="wrap split">
+    <div class="copy reveal">
+      <div class="eyebrow">What's inside</div>
+      <h2>A folder, carefully structured.</h2>
+      <p>Under the hood, a sphere is a set of plain files, laid out so the AI knows where everything belongs and how to keep it current. <strong>All of its data and all of its workings are within reach:</strong> open the folder and read it.</p>
+      <div class="zones">
+        <div class="zone z1"><b>Core</b><code>core/</code><span>Who you are, who the AI is, and the understanding and rules it works by. Read at the start of every conversation.</span></div>
+        <div class="zone z2"><b>Layers</b><code>layers/</code><span>Work, what you know, ideas, what you're learning, wins. Opened when the work needs them.</span></div>
+        <div class="zone z3"><b>Surface</b><code>surface/</code><span>Pages, drafts and whatever goes out. Always drawn from the layers, never the other way round.</span></div>
+      </div>
+    </div>
+    <div class="inside-art reveal" aria-hidden="true">
+      <svg viewBox="0 0 360 360">
+        <circle class="zr3" cx="180" cy="180" r="160" fill="rgba(236,230,216,.02)" stroke-width="1.2"/>
+        <circle class="bloom" cx="58" cy="86" r="12" fill="url(#g-bloom)"/>
+        <circle class="bloom" cx="318" cy="236" r="11" fill="url(#g-bloom)" style="animation-delay:-3s"/>
+        <circle class="bloom" cx="132" cy="330" r="10" fill="url(#g-bloom)" style="animation-delay:-5s"/>
+        <g class="zr2" fill="none" stroke-width="1.2">
+          <circle cx="180" cy="180" r="118"/><circle cx="180" cy="180" r="86"/>
+        </g>
+        <g fill="#e9c75a" opacity=".8">
+          <circle cx="298" cy="180" r="2.4"/><circle cx="96" cy="120" r="2.2"/><circle cx="150" cy="297" r="2.2"/>
+          <circle cx="245" cy="110" r="2"/><circle cx="110" cy="230" r="2"/><circle cx="252" cy="248" r="2"/>
+        </g>
+        <circle class="zr1" cx="180" cy="180" r="48"/>
+        <circle cx="180" cy="180" r="30" fill="url(#g-core)"/>
+        <circle cx="180" cy="180" r="6" fill="#fffaf0"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 3. TEACH IT ONCE -->
+<section id="teach">
+  <div class="wrap split">
+    <div class="copy reveal">
+      <div class="eyebrow">Teach it once</div>
+      <h2>Change its understanding, and its behavior changes.</h2>
+      <p>Tell the sphere something true about how you work, once: <em>“Anything that goes out under my name, I want to see first.”</em> It becomes part of what the sphere understands, written down with you.</p>
+      <p>Behavior follows from it: messages are drafted and shown to you before they go, nothing is sent without your yes, an agent working for you drafts but never sends, and every send leaves a receipt. <strong>Sharpen that understanding later, and the sphere re-checks everything built on it.</strong></p>
+      <p>Skills tell an AI what to do. This tells it why, and the why carries over to everything else.</p>
+    </div>
+    <div class="teach reveal" id="teachDemo" aria-label="Illustration: one piece of understanding and the behavior that follows from it">
+      <div class="lens-card"><small>What it understands</small>“Anything that goes out under my name, I want to see first.<span class="edit" id="lensEdit"></span>”</div>
+      <ul class="branches">
+        <li><span class="chip">drafted and shown to you before it goes</span></li>
+        <li><span class="chip" id="chipSend">nothing is sent without your yes</span></li>
+        <li><span class="chip">an agent drafts, never sends</span></li>
+        <li><span class="chip">every send leaves a receipt</span></li>
+        <li class="new" id="chipNew"><span class="chip">notes to yourself go straight out</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. IT ASKS BEFORE IT LEARNS -->
+<section id="asks">
+  <div class="wrap split flip">
+    <div class="copy reveal">
+      <div class="eyebrow">It asks before it learns</div>
+      <h2>Nothing about you changes without you.</h2>
+      <p>A sphere notices things: a pattern you repeat, a correction you keep making. It doesn't quietly rewrite its picture of you. It asks.</p>
+      <p>Say yes and you'll see exactly what changed; say no and nothing did. <strong>It's all plain files on your computer,</strong> so you can open the folder and read every word it holds about you. Git keeps every change, and any save can be undone.</p>
+    </div>
+    <div class="ask-stage reveal" id="askDemo" aria-label="A proposal, accepted, and the file it changed">
+      <div class="toast">
+        <p>You've checked the thread before replying three times now. Want me to always do that?</p>
+        <div class="btns"><span class="yes">Yes</span><span>Not now</span></div>
+      </div>
+      <div class="changed"><b>changed</b> · how you reply · “check the thread before replying”</div>
+      <div class="files">~/sphere/<br>
+&nbsp;&nbsp;core/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;user/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl">profile.md</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;voice.md<br>
+&nbsp;&nbsp;&nbsp;&nbsp;protocol/lenses/principles.md<br>
+&nbsp;&nbsp;layers/work/ · knowledge/ · ideas/</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. NEVER LOSE THE THREAD -->
+<section id="thread">
+  <div class="wrap split">
+    <div class="copy reveal">
+      <div class="eyebrow">Never lose the thread</div>
+      <h2>Close the window. Come back tomorrow. It's all there.</h2>
+      <p>Give each thing you're working on its own window. When you stop, say <em>save</em>: the sphere writes down what happened, what was decided and what's next.</p>
+      <p>Tomorrow, ask <em>“where was I?”</em> A brand-new window, with no memory of the last one, <strong>picks up exactly where you left off,</strong> because the thread lives in the folder, not in the chat.</p>
+    </div>
+    <div class="breath reveal" aria-hidden="true">
+      <svg viewBox="0 0 360 360">
+        <circle cx="180" cy="180" r="150" fill="rgba(236,230,216,.03)" stroke="rgba(236,230,216,.16)"/>
+        <g class="dimmer" fill="none" stroke="rgba(201,162,39,.28)">
+          <ellipse cx="180" cy="180" rx="130" ry="44"/>
+          <ellipse cx="180" cy="180" rx="44" ry="130"/>
+        </g>
+        <g class="pearls" fill="rgba(243,217,138,.7)">
+          <circle cx="180" cy="148" r="3"/><circle cx="208" cy="166" r="2.6"/><circle cx="206" cy="198" r="2.4"/><circle cx="152" cy="164" r="2.2"/>
+        </g>
+        <circle cx="180" cy="180" r="6" fill="#fffaf0"/>
+        <polygon class="crystal" points="180,168 188,180 180,192 172,180" fill="rgba(243,217,138,.9)" stroke="#fff3c8"/>
+        <g fill="#ece6d8">
+          <circle class="bm" cx="180" cy="180" r="2.2" style="--x:-90px;--y:-40px"/>
+          <circle class="bm" cx="180" cy="180" r="1.8" style="--x:70px;--y:-80px"/>
+          <circle class="bm" cx="180" cy="180" r="2" style="--x:100px;--y:30px"/>
+          <circle class="bm" cx="180" cy="180" r="1.6" style="--x:-50px;--y:95px"/>
+          <circle class="bm" cx="180" cy="180" r="2.2" style="--x:30px;--y:100px"/>
+          <circle class="bm" cx="180" cy="180" r="1.7" style="--x:-110px;--y:20px"/>
+          <circle class="bm" cx="180" cy="180" r="1.9" style="--x:-30px;--y:-105px"/>
+          <circle class="bm" cx="180" cy="180" r="1.6" style="--x:85px;--y:85px"/>
+          <circle class="bm" cx="180" cy="180" r="1.5" style="--x:115px;--y:-35px"/>
+          <circle class="bm" cx="180" cy="180" r="1.8" style="--x:-80px;--y:-95px"/>
+        </g>
+      </svg>
+      <div class="phases"><span>working</span><span>“save”</span><span>window closed</span><span>“where was I?”</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PAGES -->
+<section id="pages">
+  <div class="wrap split flip">
+    <div class="copy reveal">
+      <div class="eyebrow">See where things stand</div>
+      <h2>Pages that keep themselves current.</h2>
+      <p>Each build comes with a few <strong>pages:</strong> small dashboards the sphere opens in a browser, showing what's on the go, what's waiting on you and what you've finished.</p>
+      <p>They're drawn from the same files, so they're always current.</p>
+      <p><strong>And they grow with the sphere.</strong> Change what a page shows as needs change, or ask for a new one (a page for the move, a reading list, a client tracker) and the sphere builds it, in the same look, from what it already holds.</p>
+    </div>
+    <div class="page-mock reveal" aria-label="Holmes's Today page">
+      <div class="bar"><i></i><i></i><i></i><span>Today</span></div>
+      <div class="page-in">
+        <h3>Today</h3>
+        <div class="sub">What's waiting, what you're in the middle of, and what's next.</div>
+        <div class="panels">
+          <div class="panel wait"><h4>Waiting on you</h4><p>Monograph on tobacco ash<small>a final read before it goes out</small></p></div>
+          <div class="panel"><h4>In the middle of</h4><p>The Baskerville case<small>next: the convict on the moor</small></p></div>
+          <div class="panel fresh"><h4>Next up</h4><p>Watson's account of the case<small>due with his publisher Friday</small></p><p>Beekeeping notes<small>the Sussex hives, before spring</small></p></div>
+          <div class="panel"><h4>Ideas</h4><div class="stat"><div><b>6</b><span>Open</span></div><div><b>2</b><span>Ready</span></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. SPHERES MAKE SPHERES -->
+<section id="seeds">
+  <div class="wrap split">
+    <div class="copy reveal">
+      <div class="eyebrow">Spheres make spheres</div>
+      <h2>Share how it works. Never what it knows.</h2>
+      <p>A sphere keeps its <strong>shape</strong> (how it works: what it understands about working well, its routines, its pages) apart from its <strong>substance</strong> (your life).</p>
+      <p>So the shape can travel. Package it as a <strong>seed</strong> and start a new sphere from it, for a partner, a new job or a team, which grows a life of its own on structure that already works. A seed is built from an allowlist and scanned for anything personal before it leaves. <strong>Your data stays home.</strong></p>
+    </div>
+    <div class="net reveal" aria-hidden="true">
+      <svg viewBox="0 0 520 300">
+        <!-- the grown sphere: surface, layers, life, core -->
+        <circle cx="150" cy="150" r="78" fill="rgba(236,230,216,.03)" stroke="rgba(236,230,216,.3)"/>
+        <g fill="none" stroke="rgba(201,162,39,.4)"><circle cx="150" cy="150" r="58"/><circle cx="150" cy="150" r="40"/></g>
+        <g fill="#ece6d8">
+          <circle class="mote" cx="104" cy="122" r="1.6"/><circle class="mote" cx="196" cy="176" r="1.4" style="animation-delay:-2s"/>
+          <circle class="mote" cx="120" cy="196" r="1.5" style="animation-delay:-4s"/><circle class="mote" cx="190" cy="112" r="1.3" style="animation-delay:-5s"/>
+          <circle class="mote" cx="96" cy="164" r="1.3" style="animation-delay:-3s"/><circle class="mote" cx="160" cy="88" r="1.2" style="animation-delay:-1s"/>
+        </g>
+        <!-- the seed leaves from the center, along a line -->
+        <line class="sprout" x1="150" y1="150" x2="380" y2="150" pathLength="1" stroke="#e9c75a" stroke-width="1.2"/>
+        <circle class="seedtip" cx="150" cy="150" r="5" fill="#fff3c8"/>
+        <circle cx="150" cy="150" r="18" fill="rgba(243,217,138,.25)"/><circle cx="150" cy="150" r="6" fill="#fffaf0"/>
+        <!-- the new sphere hydrates: core, then its surface, then layers, then its own life -->
+        <g class="h1"><circle cx="380" cy="150" r="18" fill="rgba(58,168,160,.3)"/><circle cx="380" cy="150" r="6" fill="#e6fffb"/></g>
+        <circle class="h2" cx="380" cy="150" r="78" fill="rgba(58,168,160,.03)" stroke="rgba(236,230,216,.3)"/>
+        <g class="h3" fill="none" stroke="rgba(201,162,39,.4)"><circle cx="380" cy="150" r="58"/><circle cx="380" cy="150" r="40"/></g>
+        <g class="h4" fill="#7fe0d8">
+          <circle cx="336" cy="124" r="1.8"/><circle cx="424" cy="172" r="1.6"/><circle cx="350" cy="194" r="1.7"/>
+          <circle cx="420" cy="116" r="1.5"/><circle cx="328" cy="160" r="1.5"/><circle cx="396" cy="90" r="1.4"/><circle cx="404" cy="206" r="1.4"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 8. WHO IT'S FOR, BUILDS, START -->
+<section id="builds">
+  <div class="wrap">
+    <div class="copy reveal">
+      <div class="eyebrow">Who it's for</div>
+      <h2>Start from the build that fits.</h2>
+    </div>
+    <div class="who reveal">
+      <div><h3>You code with AI all day.</h3><p>It knows the codebases, the conventions and the threads you have open, so a new session picks up mid-task. <a href="https://github.com/nonnullvoid/sphere/tree/main/builds/code">Code →</a></p></div>
+      <div><h3>You use AI at work, and keep re-explaining things.</h3><p>Projects, the people involved and what was decided stay put between chats. <a href="https://github.com/nonnullvoid/sphere/tree/main/builds/base">Base →</a></p></div>
+      <div><h3>You want one command center for your life.</h3><p>The move, the taxes, the side project, the health goal: one place, instead of a chat for each. <a href="https://github.com/nonnullvoid/sphere/tree/main/builds/life">Life →</a></p></div>
+      <div><h3>You're learning with AI.</h3><p>It keeps track of what you understand, explains at your level, and keeps the explanations worth keeping. <a href="https://github.com/nonnullvoid/sphere/tree/main/builds/base">Base →</a></p></div>
+      <div><h3>You use ChatGPT or Claude in the browser.</h3><p>And suspect there's a better way. There is: an AI that works from a folder that's yours. <a href="#start">The one new step →</a></p></div>
+      <div><h3>You know second brains and life OSes.</h3><p>This is a different take on one, built around your understanding rather than around automating you. <a href="#different">A different take →</a></p></div>
+    </div>
+    <p class="notfor reveal"><strong>Probably not for you if</strong> you mainly want an AI to run errands and automate your day. Agent platforms and automation-first life OSes do that very well.</p>
+
+    <div class="builds reveal">
+      <a class="build" href="https://github.com/nonnullvoid/sphere/tree/main/builds/base">
+        <div class="orb" style="background:radial-gradient(circle at 35% 35%,#fffaf0,#c9bfa6 60%,#5e584a)"></div>
+        <h3>Base</h3><div class="for">Anyone; start here</div>
+        <p>All projects in one place, plus what's true in your world, ideas, what you're learning, and a record of wins.</p>
+        <div class="talks">Pages: Today, Work</div>
+      </a>
+      <a class="build" href="https://github.com/nonnullvoid/sphere/tree/main/builds/life">
+        <div class="orb" style="background:radial-gradient(circle at 35% 35%,#fff0cc,#e0a33a 55%,#7a3f12)"></div>
+        <h3>Life</h3><div class="for">A whole life, from one place</div>
+        <p>Base, plus life areas and habits, morning and weekly check-ins, and a place for what you come to value.</p>
+        <div class="talks">Pages: Today, Work, Life</div>
+      </a>
+      <a class="build" href="https://github.com/nonnullvoid/sphere/tree/main/builds/code">
+        <div class="orb" style="background:radial-gradient(circle at 35% 35%,#d8fffb,#3aa8a0 55%,#1d3a52)"></div>
+        <h3>Code</h3><div class="for">Software engineering with AI</div>
+        <p>Base, plus a record of codebases, a pull-request runbook, gates for agents doing code work, worktree lanes and meetings.</p>
+        <div class="talks">Pages: Today, Work · talks technical</div>
+      </a>
+      <a class="build" href="https://github.com/nonnullvoid/sphere/tree/main/builds/simple">
+        <div class="orb" style="background:radial-gradient(circle at 35% 35%,#fff4ef,#e3a99a 55%,#7a4a52)"></div>
+        <h3>Simple</h3><div class="for">Never used a tool like this</div>
+        <p>Base, with plain words only, saving that just happens, and no permission prompts for its own tools.</p>
+        <div class="talks">Pages: Home, My things</div>
+      </a>
+    </div>
+  </div>
+</section>
 
 <!-- GET STARTED -->
 <section id="start">
-  <div class="section-inner">
-    <div class="section-label">Get started</div>
-    <h2 class="section-title">Start from a build. The AI<br>sets it up with you.</h2>
-    <p class="section-body">
-      The AI walks you through setup in the first conversation: who you are, what you'd like help with, one principle in your own words. You talk; it writes, and shows you first.
-    </p>
-
-    <div class="templates">
-
-      <!-- BASE -->
-      <div class="template-card featured">
-        <svg class="template-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="26" cy="26" r="22" stroke="rgba(107,163,255,0.3)" stroke-width="1.5"/>
-          <circle cx="26" cy="26" r="5" fill="rgba(107,163,255,0.6)"/>
-        </svg>
-        <h3>Base</h3>
-        <div class="template-desc">Everything a sphere needs, ready to grow into whatever you use it for. Start here.</div>
-        <ul class="template-features">
-          <li>A window per thing you're working on; pick up any of them cold</li>
-          <li>Work, knowledge, ideas, and what you're learning</li>
-          <li>Today and Work pages that keep themselves current</li>
-          <li>Every save undoable; nothing changes without your yes</li>
-        </ul>
-      </div>
-
-      <!-- CODE -->
-      <div class="template-card">
-        <svg class="template-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="26" cy="26" r="22" stroke="rgba(107,163,255,0.3)" stroke-width="1.5"/>
-          <circle cx="26" cy="26" r="13" stroke="rgba(107,163,255,0.55)" stroke-width="1.5"/>
-          <circle cx="26" cy="26" r="5" fill="rgba(107,163,255,0.85)"/>
-        </svg>
-        <h3>Code</h3>
-        <div class="template-desc">For engineering with AI: understand first, architect explicitly, and let agents scale the execution, inside guardrails you set.</div>
-        <ul class="template-features">
-          <li>The PR runbook: draft, review quickly, or walk through to understand</li>
-          <li>Gates for agents at each trust rung; never merge, never send unasked</li>
-          <li>Worktree lanes, meetings, and codebase knowledge</li>
-          <li>A record of your codebases, and cleanup once a branch merges</li>
-        </ul>
-      </div>
-
-      <!-- LIFE -->
-      <div class="template-card">
-        <svg class="template-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="26" cy="26" r="22" stroke="rgba(107,163,255,0.3)" stroke-width="1.5"/>
-          <circle cx="26" cy="26" r="13" stroke="rgba(124,92,191,0.45)" stroke-width="1.5" stroke-dasharray="3 3"/>
-          <circle cx="26" cy="26" r="5" fill="rgba(124,92,191,0.7)"/>
-        </svg>
-        <h3>Life</h3>
-        <div class="template-desc">For a whole life, not one project: your values, your habits, and the thinking beneath your decisions.</div>
-        <ul class="template-features">
-          <li>Life areas and the habits you're building</li>
-          <li>A Life page, kept current with every save</li>
-          <li>What you come to see, kept in your words</li>
-          <li>The morning and the weekly look</li>
-        </ul>
-      </div>
-
+  <div class="wrap">
+    <div class="copy reveal">
+      <div class="eyebrow">Get started</div>
+      <h2>Make your sphere.</h2>
     </div>
-
-    <!-- Code block -->
-    <div style="margin-top: 3rem;">
-      <h3 style="font-size: 1rem; margin-bottom: 1rem; color: var(--muted);">Clone and make one</h3>
-      <div class="code-block">
-        <span class="code-comment"># Clone the repo</span><br>
-        <span class="code-cmd">git clone</span> <span class="code-str">https://github.com/nonnullvoid/sphere.git</span><br>
-        <br>
-        <span class="code-comment"># Make a sphere from the base build</span><br>
-        <span class="code-cmd">sphere/scripts/new-sphere</span> base ~/mysphere<br>
-        <span class="code-comment"># or, for a whole life: sphere/scripts/new-sphere life ~/mysphere</span><br>
-        <span class="code-comment"># or, for engineering with AI: sphere/scripts/new-sphere code ~/mysphere</span><br>
-        <br>
-        <span class="code-comment"># Open it in your AI tool and say hello: the first conversation sets it up</span><br>
-        <span class="code-cmd">cd</span> ~/mysphere &amp;&amp; <span class="code-cmd">claude</span>
+    <div class="start reveal">
+      <div>
+        <h3>Do it yourself</h3>
+        <p><strong>Sphere runs in an AI tool that can work with files on your computer,</strong> such as Claude Code or Codex, rather than in a browser chat. If you've only used the chat apps, that's the one new step.</p>
+<div class="code">git clone https://github.com/nonnullvoid/sphere.git ~/sphere-repo
+~/sphere-repo/scripts/new-sphere base ~/sphere
+cd ~/sphere &amp;&amp; claude   <span class="c"># or any AI tool that reads AGENTS.md</span></div>
+        <p style="margin-top:1rem">Swap <code>base</code> for <code>life</code>, <code>code</code> or <code>simple</code>. Then say hello: in about ten minutes it sets itself up with you.</p>
+      </div>
+      <div>
+        <h3>Or let the AI do it</h3>
+        <p>Open the cloned <code>sphere-repo</code> folder in an AI tool and ask it to set one up for you, or point it at <a href="https://github.com/nonnullvoid/sphere/blob/main/assemble.md"><code>assemble.md</code></a>. It asks what you'd like it for, picks a build with you, and tells you how to open it.</p>
+        <p><strong>You'll need</strong> an AI tool that can read files and run commands in a folder, Python 3.9 or later, and git for undo and history (recommended).</p>
       </div>
     </div>
   </div>
 </section>
 
-<hr class="divider">
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-logo">
-      <div class="footer-dot"></div>
-      Sphere
+<section class="closing">
+  <div class="wrap reveal">
+    <h2>Let AI grow beyond the chat.</h2>
+    <p>Not an app, not a model, not automatic. Plain files and a few small scripts, open source, grown from daily use.</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="https://github.com/nonnullvoid/sphere">★ Star on GitHub</a>
+      <a class="btn btn-line" href="https://github.com/nonnullvoid/sphere/blob/main/ARCHITECTURE.md">Read the architecture</a>
     </div>
-    <p style="margin-bottom: 0.5rem;">
-      A persistent context layer for AI. Open source, file-based, yours.
-    </p>
-    <p>
-      <a href="https://github.com/nonnullvoid/sphere" target="_blank">GitHub</a>
-      &nbsp;·&nbsp;
-      MIT License
-    </p>
-    <p style="margin-top: 1rem; font-size: 0.8rem; color: #4a5a7a;">
-      Made with ♥ by Rutvij Shah
-    </p>
   </div>
+</section>
+
+<footer>
+  <p><a href="https://github.com/nonnullvoid/sphere">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/nonnullvoid/sphere/blob/main/ARCHITECTURE.md">Architecture</a> &nbsp;·&nbsp; MIT License</p>
 </footer>
 
 <script>
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        const offset = 80;
-        const top = target.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    });
-  });
-</script>
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // fade sections in as they arrive
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.2 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // run fn once the element is on screen
+  const whenSeen = (el, fn, threshold = 0.4) => {
+    const o = new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { o.disconnect(); fn(); }
+    }, { threshold });
+    o.observe(el);
+  };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  // section rail and progress
+  const rail = document.querySelector('.rail');
+  const dots = [...rail.querySelectorAll('a')];
+  const secs = dots.map(d => document.querySelector(d.getAttribute('href')));
+  const fill = document.getElementById('railFill'), top = document.getElementById('topbar');
+  const onScroll = () => {
+    const y = scrollY, vh = innerHeight;
+    const max = document.documentElement.scrollHeight - vh;
+    const p = max > 0 ? Math.min(1, y / max) : 0;
+    top.style.width = (p * 100) + '%';
+    rail.classList.toggle('show', y > vh * 0.5);
+    let i = -1;
+    secs.forEach((s, k) => { if (s.getBoundingClientRect().top < vh * 0.45) i = k; });
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    fill.style.height = i < 0 ? '0' : (i / (dots.length - 1) * 100) + '%';
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // 1. type the reply
+  const reply = document.getElementById('reply');
+  const text = reply.dataset.text;
+  if (still) reply.textContent = text;
+  else {
+    const caret = document.createElement('span'); caret.className = 'caret';
+    reply.append(caret);
+    whenSeen(reply, () => {
+      let i = 0;
+      setTimeout(function tick() {
+        i += 2;
+        reply.textContent = text.slice(0, i); reply.append(caret);
+        if (i < text.length) setTimeout(tick, 18);
+      }, 700);
+    }, 0.5);
+  }
+
+  // 2. the shared core: you and your AI talk, the core turns, work flows out
+  (() => {
+    const svg = document.getElementById('unitDemo'), NS = 'http://www.w3.org/2000/svg';
+    const rot = svg.querySelector('#yyRot'), gH = svg.querySelector('#gH'), gA = svg.querySelector('#gA');
+    const dot = svg.querySelector('#msgDot'), arts = svg.querySelector('#arts'), items = svg.querySelector('#items');
+    const C = [122, 105];
+    const onCircle = (r, deg) => [C[0] + r * Math.cos(deg * Math.PI / 180), C[1] - r * Math.sin(deg * Math.PI / 180)];
+    const slots = [150, 205, 250, 110, 300].map(d => onCircle(80, d));
+    const mk = (p, parent, o = 0) => { const r = document.createElementNS(NS, 'rect'); r.setAttribute('width', 6); r.setAttribute('height', 6); r.setAttribute('rx', 1.3); r.setAttribute('x', p[0] - 3); r.setAttribute('y', p[1] - 3); r.setAttribute('opacity', o); parent.append(r); return r; };
+    const artEls = slots.map(p => { const r = mk(p, arts); r.style.filter = 'drop-shadow(0 0 3px #3aa8a0)'; return r; });
+    const rings = [0, 1].map(i => ({ el: svg.querySelector('#ring' + i), r: i ? 64 : 47, glow: 0 }));
+    const tgs = [0, 1].map(i => ({ bar: svg.querySelector('#tg' + i + ' .tbar'), box: svg.querySelector('#tg' + i + ' rect'), n: 0, lit: 0 }));
+    const routes = [[[185, 56], [267, 56]], [[185, 154], [267, 154]]];
+    // one cycle = one full turn; packets leave the core all through it
+    const plan = [[0.35, 'ring', 0, 35], [0.6, 'goal', 0], [0.85, 'art'], [1.1, 'goal', 1], [1.35, 'ring', 1, 200],
+                  [1.6, 'goal', 0], [1.85, 'art'], [2.1, 'goal', 1], [2.35, 'ring', 0, 130], [2.6, 'goal', 0], [2.85, 'ring', 1, 300], [3.1, 'goal', 1]];
+    const pool = plan.map(() => mk(C, items));
+    const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+    const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    const place = (el, p, o) => { el.setAttribute('x', p[0] - 3); el.setAttribute('y', p[1] - 3); el.setAttribute('opacity', o); };
+    const setRot = a => {
+      rot.setAttribute('transform', `rotate(${a})`);
+      gH.setAttribute('transform', `translate(0 16) rotate(${-a})`);
+      gA.setAttribute('transform', `translate(0 -16) rotate(${-a})`);
+    };
+    const showTarget = t => {
+      t.bar.setAttribute('transform', `translate(${250 * (1 - t.n / 3)} 0) scale(${t.n / 3} 1)`);
+      t.box.setAttribute('fill', t.lit > 0 ? 'rgba(23,112,107,.5)' : 'rgba(236,230,216,.04)');
+      t.box.setAttribute('stroke', t.lit > 0 ? '#3aa8a0' : 'rgba(236,230,216,.45)');
+    };
+    const showRing = g => { g.el.setAttribute('stroke-opacity', .28 + .7 * g.glow); g.el.setAttribute('stroke-width', 1 + 1.4 * g.glow); };
+    if (still) { setRot(0); artEls.forEach(r => r.setAttribute('opacity', 1)); tgs.forEach(t => { t.n = 3; showTarget(t); }); return; }
+
+    const CYCLE = 4, TURN = 3.3, FLY = 0.75;
+    let time = 0, cycle = -1, running = false, last = 0, artN = 0;
+    let done = [];
+    new IntersectionObserver(es => { running = es[0].isIntersecting; }, { threshold: 0.2 }).observe(svg);
+    setRot(0);
+    const frame = now => {
+      const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+      if (running) {
+        time += dt;
+        const c = Math.floor(time / CYCLE), t = time - c * CYCLE;
+        if (c !== cycle) { cycle = c; done = plan.map(() => false); }
+        // one smooth full turn, then a short rest
+        setRot(c * 360 + 360 * (t < TURN ? (1 - Math.cos(Math.PI * t / TURN)) / 2 : 1));
+        // the conversation runs while it turns
+        if (t < TURN) {
+          const ph = (t % 0.8) / 0.8, k = ease(ph < 0.5 ? ph / 0.5 : (ph - 0.5) / 0.5);
+          dot.setAttribute('cy', ph < 0.5 ? 16 - 32 * k : -16 + 32 * k);
+          dot.setAttribute('fill', ph < 0.5 ? '#f4efe4' : '#3aa8a0'); dot.setAttribute('opacity', 1);
+        } else dot.setAttribute('opacity', 0);
+        plan.forEach(([at, kind, which, deg], i) => {
+          const k = (t - at) / FLY, f = pool[i];
+          if (k < 0 || k >= 1) {
+            f.setAttribute('opacity', 0);
+            if (k >= 1 && !done[i]) {
+              done[i] = true;
+              if (kind === 'ring') rings[which].glow = 1;
+              if (kind === 'art') artEls[f.slot].setAttribute('opacity', 1);
+              if (kind === 'goal') { const tg = tgs[which]; if (tg.lit <= 0) { tg.n = Math.min(3, tg.n + 1); if (tg.n >= 3) tg.lit = 0.9; } }
+            }
+            return;
+          }
+          if (kind === 'ring') place(f, lerp(C, onCircle(rings[which].r, deg), ease(k)), 1);
+          if (kind === 'art') {
+            if (f.cycle !== c) { f.cycle = c; f.slot = artN++ % slots.length; artEls[f.slot].setAttribute('opacity', 0); }
+            place(f, lerp(C, slots[f.slot], ease(k)), 1);
+          }
+          if (kind === 'goal') { const [exit, goal] = routes[which]; place(f, k < 0.45 ? lerp(C, exit, ease(k / 0.45)) : lerp(exit, goal, ease((k - 0.45) / 0.55)), 1); }
+        });
+        rings.forEach(g => { g.glow = Math.max(0, g.glow - dt * 1.6); showRing(g); });
+        tgs.forEach(tg => { if (tg.lit > 0) { tg.lit -= dt; if (tg.lit <= 0) tg.n = 0; } showTarget(tg); });
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  })();
+
+  // 3. teach it once: behaviors light up, the understanding is sharpened, they follow
+  const teach = document.getElementById('teachDemo');
+  const chips = [...teach.querySelectorAll('.branches li:not(.new) .chip')];
+  const lensEdit = document.getElementById('lensEdit');
+  const chipSend = document.getElementById('chipSend');
+  const chipNew = document.getElementById('chipNew');
+  const edit = ' Except notes to myself.';
+  const finalState = () => {
+    chips.forEach(c => c.classList.add('on'));
+    lensEdit.textContent = edit;
+    chipSend.textContent = 'nothing goes to others without your yes';
+    chipNew.classList.add('show'); chipNew.querySelector('.chip').classList.add('on');
+  };
+  if (still) finalState();
+  else whenSeen(teach, async () => {
+    for (;;) {
+      chips.forEach(c => c.classList.remove('on', 'flash'));
+      lensEdit.textContent = ''; chipSend.textContent = 'nothing is sent without your yes';
+      chipNew.classList.remove('show'); chipNew.querySelector('.chip').classList.remove('on');
+      await wait(900);
+      for (const c of chips) { c.classList.add('on'); await wait(650); }
+      await wait(1800);
+      for (let i = 1; i <= edit.length; i++) { lensEdit.textContent = edit.slice(0, i); await wait(45); }
+      await wait(400);
+      teach.classList.remove('ripple'); void teach.offsetWidth; teach.classList.add('ripple');
+      for (const c of chips) { c.classList.add('flash'); await wait(220); }
+      chipSend.textContent = 'nothing goes to others without your yes';
+      chipNew.classList.add('show');
+      await wait(500); chipNew.querySelector('.chip').classList.add('on');
+      await wait(700); chips.forEach(c => c.classList.remove('flash'));
+      await wait(4200);
+    }
+  });
+
+  // 4. the proposal plays once it's on screen
+  const ask = document.getElementById('askDemo');
+  if (!still) whenSeen(ask, () => ask.classList.add('play'));
+})();
+</script>
 </body>
 </html>
