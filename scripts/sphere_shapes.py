@@ -106,8 +106,11 @@ class Shapes:
         ]
 
     def is_reference(self, path: str) -> bool:
-        """History wins: a history file inside a reference folder (a persona's journal) is history."""
-        return not self.is_history(path) and any(path.startswith(prefix) for prefix in self.reference_prefixes)
+        """History wins: a history file inside a reference folder (a persona's journal) is history.
+        A generated index isn't reference either: it's rebuilt from the nodes, not believed."""
+        if self.is_history(path) or any(path == tree.index_file for tree in self.trees):
+            return False
+        return any(path.startswith(prefix) for prefix in self.reference_prefixes)
 
 
 def read_shapes(path: str) -> Shapes:

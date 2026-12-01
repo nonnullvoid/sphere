@@ -122,6 +122,7 @@ keys agent does source trust tier
 format agent name
 values tier light standard deep
 skip index.md teams
+index core/ai/agents/index.md does tier
 
 tree operating-mode
 nodes file core/operating-modes
@@ -171,6 +172,7 @@ format related list ^([a-z]+:)?[a-z0-9-]+(\.[a-z0-9-]+)*$
 format fresh_for pattern ^(\d+[dwmy]|never)$
 format updated date
 skip history
+index layers/knowledge/index.md summary updated
 
 tree literacy
 nodes folder layers/literacy
@@ -183,6 +185,7 @@ format tracked date
 format updated date
 values level skimmed can-use can-teach
 skip library
+index layers/literacy/index.md level stale summary
 
 tree library
 nodes file layers/literacy/library grouped
