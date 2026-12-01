@@ -1096,6 +1096,29 @@ def inbox_items() -> list[str]:
     return sorted(name for name in os.listdir(INBOX) if not name.startswith(".") and name != "README.md")
 
 
+def hook_reminder() -> None:
+    """Whether Codex's start hook works, worked out each time: the hook sets SPHERE_HOOK=codex and leaves a
+    mark in surface/state/ (runtime, never committed). A mark newer than the hook file means the hook is
+    approved and running, so a start run by hand (a "where was I?") says nothing. A sphere whose hook file
+    has no marker (made before this) can't tell, so it says nothing either."""
+    mark = "surface/state/codex-hook-ran"
+    if os.environ.get("SPHERE_HOOK") == "codex":
+        os.makedirs(os.path.dirname(mark), exist_ok=True)
+        with open(mark, "w", encoding="utf-8") as handle:
+            handle.write(local_now() + "\n")
+        return
+    hook = ".codex/hooks.json"
+    if os.environ.get("SPHERE_HOOK") or "SPHERE_HOOK" not in read_text(hook):
+        return
+    if os.path.isfile(mark) and os.path.getmtime(mark) >= os.path.getmtime(hook):
+        return
+    print(
+        "== start hook: Codex hasn't run it since it was added or changed. If you're Codex, tell them once, "
+        "in a line: approve the sphere's start hook under Settings > Hooks (or /hooks in the CLI), and each "
+        "new chat opens already knowing where things stand. In any other tool, say nothing."
+    )
+
+
 def cmd_start(args: argparse.Namespace) -> None:
     """The whole startup in one command: the sphere, what's open, and the briefing to work from.
     Attaches once: the focus named; else the one open focus besides main; else, with several, asks."""
@@ -1106,6 +1129,7 @@ def cmd_start(args: argparse.Namespace) -> None:
     print(f"== {name or 'this sphere'} · {local_now()}")
     for label, text in startup_context():
         print(f"== {label}: {text}")
+    hook_reminder()
     arrived = inbox_items()
     if arrived:
         print(

@@ -15,9 +15,9 @@ Base, for someone who has never used a tool like this. Everything in base, with 
 scripts/new-sphere simple ~/sphere
 ```
 
-Then open `~/sphere` in your AI tool and say hello. If you're setting it up for someone else, open it for them and answer the tool's one-time questions (trust this folder; in Codex, also approve the sphere's start hook, which Codex doesn't ask about: in the desktop app it's under **Settings > Hooks**, or **Review hooks** in the chat box; in the CLI, `/hooks`. An updated hook needs approving again.), then let them say hello: the first conversation is theirs.
+Then open `~/sphere` in your AI tool and say hello. If you're setting it up for someone else, open it for them and answer the tool's trust question, then let them say hello: the first conversation is theirs.
 
-Without the hook the sphere still works: the AI runs `sphere start` itself, and just says a technical line first.
+In Codex, the sphere asks them at the end of setup to approve its start hook, so each new chat opens already knowing where things stand. Until then it still works: the AI just runs that step itself.
 
 ## What's here
 

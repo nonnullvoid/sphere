@@ -46,7 +46,7 @@ Suggest `~/sphere`. If that folder already exists and has something in it, or it
 Tell them how to open the folder in their AI tool, and what the tool will ask the first time:
 
 - **Claude Code:** `cd <folder> && claude`, or open the folder in the desktop app. Accept the *"trust this folder"* question.
-- **Codex:** open the folder and accept the trust question. Codex doesn't ask about the sphere's **start hook**, which opens each conversation with the sphere's summary: approve it once in the desktop app under **Settings > Hooks** (or **Review hooks** in the chat box), or with `/hooks` in the CLI. Without it the sphere still works; the AI just runs the summary itself.
+- **Codex:** open the folder and accept the trust question. The sphere's start hook comes later: the sphere asks them to approve it at the end of setup, the first moment Codex lists it.
 - **Another tool:** any tool that reads `AGENTS.md` and can run commands in the folder will work. Open the folder there.
 
 **Suggest their tool's more capable model for the first conversation.** Setup follows a few steps in order, and smaller, faster models tend to skip one.
@@ -54,7 +54,7 @@ Tell them how to open the folder in their AI tool, and what the tool will ask th
 ## 6. Hand over
 
 - **For themselves:** tell them to say hello in a new conversation in that folder. The sphere introduces itself and sets itself up with them in about ten minutes.
-- **For someone else:** open it in their tool and answer the trust questions (and the Codex hook) yourself, then stop. Leave the hello to them: the sphere's first conversation is how it gets to know them, so it should be theirs.
+- **For someone else:** open it in their tool and answer the trust question yourself, then stop. Leave the hello to them: the sphere's first conversation is how it gets to know them, so it should be theirs.
 
 Don't start the sphere's setup yourself, and don't open the sphere as one from here: this repository is the workshop, not a sphere.
 

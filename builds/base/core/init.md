@@ -90,6 +90,7 @@ Then ground: `scripts/sphere ground` (act on what it prints, then again with `--
 Say plainly that setup is done: *"That's us set up."* Then:
 
 - Open [`surface/projections.html`](../surface/projections.html) for them: *"These are your things. They'll fill in as we go."*
+- **In Codex,** one line before the next step: *"One last thing: approve the sphere's start hook under Settings > Hooks, so each new chat opens already knowing where things stand."* Codex only lists it once a chat has started here, so now is the first time they can. Other tools skip this.
 - Then the first basics, by doing them, not by explaining them: suggest they open a **new window** here and say *"where was I?"*, to see it pick up, and start there on the thing they most want to get going (each thing gets its own window). That's two basics at once (one window per thing, and picking up); tick them in the subject when they've done it. Leave the rest for when they come up.
 - If they started at `can-use`, offer the getting-started focus in a line instead, and open it only on a yes.
 
