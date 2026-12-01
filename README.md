@@ -4,7 +4,7 @@
 
 Sphere is a structured space you share with AI. It learns and grows by capturing your decisions, thought process and habits, so any conversation picks up where you left off. And it only learns something about you when you've said yes.
 
-Works with Claude Code, Codex or any AI tool that reads `AGENTS.md`. Open source, MIT.
+Works with Claude Code, Codex or any AI tool that reads `AGENTS.md`. Open source, Apache 2.0.
 
 ---
 
@@ -136,4 +136,4 @@ Sphere began as a folder where an AI could keep what it needed to remember, and 
 
 ## License
 
-MIT
+[Apache 2.0](LICENSE). Copies and adaptations keep the [NOTICE](NOTICE).
