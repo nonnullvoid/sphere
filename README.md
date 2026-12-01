@@ -1,8 +1,10 @@
 # Sphere
 
-**Give your AI a persistent home.**
+**Let AI grow beyond the chat. Shape it into your second self.**
 
-Stop starting every chat from scratch. Sphere gives your AI one place for everything you're working on, what you've decided, and how you think, so any conversation picks up where you left off. And it only learns something about you when you've said yes.
+Sphere is a structured space you share with AI. It learns and grows by capturing your decisions, thought process and habits, so any conversation picks up where you left off. And it only learns something about you when you've said yes.
+
+Works with Claude Code, Codex or any AI tool that reads `AGENTS.md`. Open source, MIT.
 
 ---
 
@@ -29,6 +31,20 @@ read, and Watson's account of the case is due with his publisher Friday.
 ```
 
 No re-explaining, and no hunting for the right chat. It knows who you are, everything you have on the go, how you like to work and what you decided last time, because all of it is in the folder.
+
+Give each thing you're working on its own window. When you stop, say *save*: the sphere writes down what happened, what was decided and what's next. A brand-new window, with no memory of the last one, picks up exactly where you left off, because the thread lives in the folder, not in the chat.
+
+---
+
+## What's inside
+
+A folder, carefully structured: plain files, laid out so the AI knows where everything belongs and how to keep it current. Open it and read any of it.
+
+| | |
+|---|---|
+| **`core/`** | Who you are, who the AI is, and the understanding and rules it works by. Read at the start of every conversation. |
+| **`layers/`** | Work, what you know, ideas, what you're learning, wins. Opened when the work needs them. |
+| **`surface/`** | Pages, drafts and whatever goes out. Always drawn from the layers, never the other way round. |
 
 ---
 
@@ -58,7 +74,7 @@ git clone https://github.com/nonnullvoid/sphere.git ~/sphere-repo
 cd ~/sphere && claude      # or open the folder in any AI tool that reads AGENTS.md
 ```
 
-Then say hello. In about ten minutes it sets itself up with you: who you are, what you'd like help with, one principle you live by, and what's on your plate. After that, give each thing you're working on its own window, say *save* when you stop, and ask *"where was I?"* when you come back.
+Swap `base` for `life`, `code` or `simple` ([choosing a build](#choosing-a-build)). Then say hello. In about ten minutes it sets itself up with you: who you are, what you'd like help with, one principle you live by, and what's on your plate.
 
 Or let your AI do it: open the cloned `sphere-repo` folder in your AI tool and ask it to set one up for you, or point it at [`assemble.md`](assemble.md). It asks what you'd like it for, picks a build with you, and tells you how to open it.
 
@@ -72,7 +88,7 @@ Or let your AI do it: open the cloned `sphere-repo` folder in your AI tool and a
 
 A build is a ready-made sphere for a kind of use. Pick one with `scripts/new-sphere <build> <folder>`; your sphere can grow its own way from there.
 
-Each build also comes with a few **pages:** small dashboards your sphere opens in your browser, showing what's on the go, what's waiting on you and what you've finished. They're drawn from the same files, so they're always current.
+Each build also comes with a few **pages:** small dashboards your sphere opens in your browser, showing what's on the go, what's waiting on you and what you've finished. They're drawn from the same files, so they're always current, and they grow with the sphere: change what a page shows, or ask for a new one (a page for the move, a reading list, a client tracker) and the sphere builds it from what it already holds.
 
 | Build | For | What you get | Pages | How it talks |
 |---|---|---|---|---|
@@ -90,6 +106,12 @@ Every build is assembled from [`common/`](common/): the same core, the same file
 Sphere didn't start from second brains or life OSes. It started from one idea, a folder where your AI keeps what it needs to remember, and grew from there through daily use. Today its shape supports what second brains and life OSes are used for (your projects, what you know, your routines, a record of how you're growing), and just as well, coding with AI all day, or learning something new.
 
 **You and your AI are the unit, working together in one place.** Not an assistant that studies you in the background and nudges you toward a goal, but a shared space where both of you work: the AI does the remembering and the legwork; you bring the judgment and stay the author. What it understands about you is written down with you, in your words. It proposes; you decide. It forecasts your day and never dictates it. It's built for the parts of life and work where *how you think* matters more than how much gets automated.
+
+---
+
+## Spheres make spheres
+
+A sphere keeps its shape (how it works: what it understands about working well, its routines, its pages) apart from its substance (your life). So the shape can travel: package it as a seed and start a new sphere from it, for a partner, a new job or a team. A seed is built from an allowlist and scanned for anything personal before it leaves. Your data stays home.
 
 ---
 
