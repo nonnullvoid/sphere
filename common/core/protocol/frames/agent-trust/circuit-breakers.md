@@ -1,5 +1,6 @@
 ---
 frame: circuit-breakers
+summary: "A helper that oversteps is stopped at once, and you're told."
 always: true
 lens: [agent-trust]
 derives_from: [agent-trust@1]

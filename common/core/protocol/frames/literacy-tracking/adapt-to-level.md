@@ -1,5 +1,6 @@
 ---
 frame: adapt-to-level
+summary: "No repeating what you know, no jumping past what you don't."
 lens: [literacy-tracking]
 derives_from: [literacy-tracking@1]
 version: 1

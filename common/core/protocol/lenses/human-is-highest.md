@@ -1,5 +1,6 @@
 ---
 lens: human-is-highest
+summary: "The AI can suggest, draft and do a lot. Anything that matters waits for your yes."
 version: 2
 version_note: Why the order exists, earned trust, the graded bar, raising rather than routing around, absence, overrides that don't carry over.
 derives_from: practice in spheres in daily use

@@ -1,5 +1,6 @@
 ---
 frame: rule-capture
+summary: "A near miss becomes a rule, with the reason written beside it."
 lens: [evolution]
 derives_from: [evolution@1]
 version: 1

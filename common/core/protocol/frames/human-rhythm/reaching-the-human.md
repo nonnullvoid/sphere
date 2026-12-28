@@ -1,5 +1,6 @@
 ---
 frame: reaching-the-human
+summary: "When something needs your answer, it waits for a good moment."
 lens: [human-rhythm]
 derives_from: [human-rhythm@1]
 version: 1

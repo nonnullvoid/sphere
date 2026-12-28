@@ -1,5 +1,6 @@
 ---
 frame: trust-ladder
+summary: "Side by side first, then checking in, then on its own."
 lens: [agent-trust]
 derives_from: [agent-trust@1]
 version: 1

@@ -1,5 +1,6 @@
 ---
 frame: code-gates
+summary: "What an agent may do with code, and what it never does."
 lens: [workflow]
 derives_from: [workflow@1, agent-trust@1]
 version: 1

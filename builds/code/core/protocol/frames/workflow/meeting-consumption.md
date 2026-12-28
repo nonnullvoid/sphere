@@ -1,5 +1,6 @@
 ---
 frame: meeting-consumption
+summary: "The notes become facts and next steps."
 lens: [workflow]
 derives_from: [workflow@1, human-rhythm@1]
 version: 1

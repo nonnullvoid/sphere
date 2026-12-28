@@ -1,5 +1,6 @@
 ---
 frame: propose-dont-decide
+summary: "Changes to what the sphere believes about you are offers."
 always: true
 lens: [human-is-highest]
 derives_from: [human-is-highest@2]

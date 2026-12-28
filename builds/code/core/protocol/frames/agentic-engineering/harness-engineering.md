@@ -1,5 +1,6 @@
 ---
 frame: harness-engineering
+summary: "Each mistake becomes a rule, a check or a shorter instruction."
 lens: [agentic-engineering]
 derives_from: [agentic-engineering@1]
 version: 1

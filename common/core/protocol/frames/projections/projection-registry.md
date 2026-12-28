@@ -1,5 +1,6 @@
 ---
 frame: projection-registry
+summary: "What views you have, and how to make or retire one."
 lens: [projections]
 derives_from: [projections@1]
 version: 1

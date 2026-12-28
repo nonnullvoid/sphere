@@ -1,5 +1,6 @@
 ---
 frame: state-machine
+summary: "Every save is a point you can return to."
 lens: [continuity]
 derives_from: [continuity@1]
 version: 1

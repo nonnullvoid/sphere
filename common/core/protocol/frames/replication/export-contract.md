@@ -1,5 +1,6 @@
 ---
 frame: export-contract
+summary: "Only what's on an explicit list, shown to you first."
 lens: [replication]
 derives_from: [replication@1]
 version: 1

@@ -1,5 +1,6 @@
 ---
 frame: focus-holds
+summary: "Two things can be underway at once without one writing over the other."
 lens: [focus, continuity]
 derives_from: [focus@1, continuity@1]
 version: 1

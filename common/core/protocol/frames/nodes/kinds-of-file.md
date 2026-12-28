@@ -1,5 +1,6 @@
 ---
 frame: kinds-of-file
+summary: "The rule that stops files writing over each other."
 always: true
 lens: [nodes]
 derives_from: [nodes@1]

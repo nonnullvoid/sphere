@@ -1,5 +1,6 @@
 ---
 frame: evaluator-not-self
+summary: "\"Done\" isn't taken on the AI's word alone."
 always: true
 lens: [human-is-highest]
 derives_from: [human-is-highest@2]

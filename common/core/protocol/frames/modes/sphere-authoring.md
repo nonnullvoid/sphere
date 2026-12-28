@@ -1,5 +1,6 @@
 ---
 frame: sphere-authoring
+summary: "Its own rules change only when you start it, one yes at a time."
 always: true
 lens: [modes, human-is-highest]
 derives_from: [modes@1, human-is-highest@2]

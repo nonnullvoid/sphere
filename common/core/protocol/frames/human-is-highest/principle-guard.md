@@ -1,5 +1,6 @@
 ---
 frame: principle-guard
+summary: "If a choice pulls against your own rules, it says so once."
 always: true
 lens: [human-is-highest]
 derives_from: [human-is-highest@2]

@@ -1,5 +1,6 @@
 ---
 lens: modes
+summary: "Brainstorming isn't the same as doing. The sphere changes how it behaves and stays the same sphere."
 version: 1
 version_note: First draft. Operating mode and collaboration mode, always named in full; the persona and the human's profile; sphere authoring as the one place internals change.
 derives_from: practice in spheres in daily use, and the modes design (spec/modes.md)

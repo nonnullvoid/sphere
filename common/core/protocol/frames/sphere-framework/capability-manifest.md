@@ -1,5 +1,6 @@
 ---
 frame: capability-manifest
+summary: "One short file says what the sphere can do, and the rest is read when needed."
 lens: [sphere-framework]
 derives_from: [sphere-framework@1]
 version: 1

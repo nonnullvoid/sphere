@@ -1,5 +1,6 @@
 ---
 frame: agent-definitions
+summary: "Who each helper is, what it's allowed, and how it has done."
 lens: [agent-trust, focus]
 derives_from: [agent-trust@1, focus@1]
 version: 1

@@ -1,5 +1,6 @@
 ---
 lens: idea-capture
+summary: "Say an idea and it's kept, half-formed is fine. Come back to it when you're ready."
 version: 1
 version_note: First draft. One file per idea, captured with its conversation and refined over time; collections by topic; every idea graduates or is parked.
 derives_from: practice in spheres in daily use, and the idea design (spec/work.md, Ideas come before work)

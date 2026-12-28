@@ -1,5 +1,6 @@
 ---
 frame: destructive-actions-ask
+summary: "Deleting or overwriting is proposed first."
 always: true
 lens: [human-is-highest]
 derives_from: [human-is-highest@2]

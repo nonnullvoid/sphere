@@ -1,5 +1,6 @@
 ---
 frame: reflection
+summary: "A look at what's missing, unused or awkward."
 lens: [evolution]
 derives_from: [evolution@1]
 version: 1

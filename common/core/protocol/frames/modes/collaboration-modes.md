@@ -1,5 +1,6 @@
 ---
 frame: collaboration-modes
+summary: "You alone, together, or a helper on its own."
 lens: [modes, agent-trust]
 derives_from: [modes@1, agent-trust@1]
 version: 1

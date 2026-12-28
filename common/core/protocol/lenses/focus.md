@@ -1,5 +1,6 @@
 ---
 lens: focus
+summary: "Know what you're on, right now. Set something down halfway, come back days later, and pick it up where you left it."
 version: 1
 version_note: First draft. Focus nodes as the fourth tree; the full tree on one branch.
 derives_from: practice in spheres in daily use, and the focus design (spec/focus.md)

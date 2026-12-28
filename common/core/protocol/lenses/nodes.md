@@ -1,5 +1,6 @@
 ---
 lens: nodes
+summary: "Work, facts and ideas are all kept the same way, so you can read any of them at a glance."
 version: 1
 version_note: First draft. The one shape, and designing with it.
 derives_from: the shape found across spheres in daily use; spec/nodes.md

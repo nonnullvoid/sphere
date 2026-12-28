@@ -1,5 +1,6 @@
 ---
 frame: work-progress
+summary: "Progress is read from what happened, not from ticked boxes. Stuck work shows."
 lens: [work-tracking]
 derives_from: [work-tracking@1]
 version: 1

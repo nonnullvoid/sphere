@@ -1,5 +1,6 @@
 ---
 lens: agentic-engineering
+summary: "AI makes code cheap, so what you decide before writing it matters more."
 version: 1
 version_note: First draft. AI multiplies what's upstream; understand, architect, then scale execution; distinct from vibe coding by structure; decomposition, the two loops, judgment stays human.
 derives_from: practice in an engineering sphere in daily use, made generic

@@ -1,5 +1,6 @@
 ---
 frame: library
+summary: "Good explanations are saved as guides and cheat sheets you can return to."
 lens: [literacy-tracking]
 derives_from: [literacy-tracking@1]
 version: 1

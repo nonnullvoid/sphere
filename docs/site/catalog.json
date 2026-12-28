@@ -1,0 +1,252 @@
+{
+  "page": {
+    "intro": {
+      "lede": "Sphere is a folder you share with an AI.",
+      "text": "How the AI should work with you is written there, in plain files you can read and change. It remembers what you decide, and you stay in charge."
+    },
+    "pieces": [
+      {
+        "name": "Lens",
+        "icon": "aperture",
+        "line": "Why something matters to you."
+      },
+      {
+        "name": "Frame",
+        "icon": "frame",
+        "line": "How it gets done."
+      },
+      {
+        "name": "Protocol",
+        "icon": "message-circle",
+        "line": "What you can ask for, in your own words. No commands to learn."
+      },
+      {
+        "name": "Build",
+        "icon": "blocks",
+        "line": "The set of lenses a sphere starts with."
+      }
+    ],
+    "shows": "This is a look inside: every lens and frame Sphere ships with. Pick a lens to see why it matters and the frames that carry it out, or open any of them to read the file the AI reads.",
+    "builds": {
+      "ask": "Choose a build to see what it comes with.",
+      "list": [
+        {
+          "id": "base",
+          "name": "Base",
+          "line": "Every sphere has this: work, ideas, facts, learning and the guardrails."
+        },
+        {
+          "id": "code",
+          "name": "Code",
+          "line": "Base, plus building software with AI."
+        },
+        {
+          "id": "life",
+          "name": "Life",
+          "line": "Base, plus your whole life, habits and what you believe."
+        },
+        {
+          "id": "simple",
+          "name": "Simple",
+          "line": "Base, for someone new to all this: plain words, saving that just happens. No new lenses."
+        }
+      ]
+    },
+    "own": {
+      "title": "Make your own",
+      "ask": "Want only some of this? Copy this to your AI.",
+      "prompt": "Set up a sphere for me from github.com/nonnullvoid/sphere. Show me its lenses in\nplain words and ask which ones I want. Keep every lens about how a sphere works,\nthen make my own build with the ones I pick, following assemble.md."
+    }
+  },
+  "groups": [
+    {
+      "id": "for-you",
+      "name": "What it does for you",
+      "line": "The parts you'll notice day to day.",
+      "lenses": [
+        {
+          "slug": "focus",
+          "icon": "crosshair"
+        },
+        {
+          "slug": "work-tracking",
+          "icon": "signpost"
+        },
+        {
+          "slug": "knowledge",
+          "icon": "library-big"
+        },
+        {
+          "slug": "idea-capture",
+          "icon": "lightbulb"
+        },
+        {
+          "slug": "human-rhythm",
+          "icon": "sunrise"
+        },
+        {
+          "slug": "projections",
+          "icon": "layout-dashboard"
+        },
+        {
+          "slug": "literacy-tracking",
+          "icon": "graduation-cap"
+        },
+        {
+          "slug": "growth-tracking",
+          "icon": "trending-up"
+        },
+        {
+          "slug": "agent-trust",
+          "icon": "shield-check"
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "name": "How it works",
+      "line": "The rules underneath that keep it trustworthy.",
+      "lenses": [
+        {
+          "slug": "human-is-highest",
+          "icon": "user-check"
+        },
+        {
+          "slug": "modes",
+          "icon": "sliders-horizontal"
+        },
+        {
+          "slug": "continuity",
+          "icon": "bookmark"
+        },
+        {
+          "slug": "evolution",
+          "icon": "sprout"
+        },
+        {
+          "slug": "nodes",
+          "icon": "network"
+        },
+        {
+          "slug": "sphere-framework",
+          "icon": "blocks"
+        },
+        {
+          "slug": "readable-substrate",
+          "icon": "book-open"
+        },
+        {
+          "slug": "replication",
+          "icon": "share-2"
+        },
+        {
+          "slug": "principles",
+          "icon": "scale",
+          "yours": true
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "name": "Added by Code",
+      "line": "For building software with AI.",
+      "build": "code",
+      "lenses": [
+        {
+          "slug": "agentic-engineering",
+          "icon": "bot"
+        },
+        {
+          "slug": "workflow",
+          "icon": "list-checks"
+        }
+      ]
+    },
+    {
+      "id": "life",
+      "name": "Added by Life",
+      "line": "For your whole life, habits and what you believe.",
+      "build": "life",
+      "lenses": [
+        {
+          "slug": "philosophy",
+          "icon": "lamp"
+        },
+        {
+          "slug": "values",
+          "icon": "gem",
+          "yours": true
+        },
+        {
+          "slug": "worldview",
+          "icon": "globe",
+          "yours": true
+        }
+      ]
+    }
+  ],
+  "frames": {
+    "focus-nodes": "notebook-pen",
+    "focus-holds": "hand",
+    "focus-tree": "list-tree",
+    "work-breakdown": "network",
+    "work-progress": "gauge",
+    "work-registry": "clipboard-list",
+    "plans": "map",
+    "knowledge-capture": "inbox",
+    "knowledge-compile": "refresh-cw",
+    "say-how-sure": "percent",
+    "idea-nodes": "sticky-note",
+    "daily-cadence": "calendar-days",
+    "reaching-the-human": "bell",
+    "projection-registry": "layout-grid",
+    "projection-freshness": "clock",
+    "projection-serving": "mouse-pointer-click",
+    "projection-templates": "copy",
+    "skill-progress": "chart-no-axes-column-increasing",
+    "adapt-to-level": "sliders-vertical",
+    "teaching": "presentation",
+    "library": "library",
+    "growth-ledger": "trophy",
+    "growth-themes": "gamepad-2",
+    "agent-definitions": "id-card",
+    "trust-ladder": "footprints",
+    "circuit-breakers": "octagon-x",
+    "outbound-guard": "send",
+    "destructive-actions-ask": "trash-2",
+    "propose-dont-decide": "message-circle-question-mark",
+    "evaluator-not-self": "clipboard-check",
+    "external-tools-untrusted": "globe-lock",
+    "principle-guard": "shield",
+    "operating-modes": "toggle-right",
+    "collaboration-modes": "users",
+    "persona": "smile",
+    "sphere-authoring": "pencil-ruler",
+    "state-machine": "history",
+    "check-shared-state": "eye",
+    "without-git": "unplug",
+    "crystallization": "gem",
+    "reflection": "scan-search",
+    "rule-capture": "pin",
+    "node-shape": "shapes",
+    "node-names": "tag",
+    "kinds-of-file": "files",
+    "capability-manifest": "table-of-contents",
+    "protocol-registry": "message-square-text",
+    "reactions": "zap",
+    "startup-bundle": "rocket",
+    "structure-check": "stethoscope",
+    "manifest-check": "list-checks",
+    "export-contract": "package-open",
+    "sphere-identity": "fingerprint",
+    "engineering-discipline": "search-check",
+    "harness-engineering": "wrench",
+    "pr-runbook": "git-pull-request",
+    "code-gates": "fence",
+    "worktree-lanes": "git-branch",
+    "channel-voices": "messages-square",
+    "meeting-readiness": "calendar-check",
+    "meeting-consumption": "notebook-text",
+    "realizations": "sparkles"
+  }
+}

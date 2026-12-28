@@ -1,5 +1,6 @@
 ---
 lens: evolution
+summary: "As your life changes, the sphere can too, and only when you say so."
 version: 1
 version_note: First draft. The sphere changes by crystallization, on the human's instruction and co-authored; reflection keeps it lean; rules are born from real moments; the checks change with the sphere.
 derives_from: practice in spheres in daily use; spec/evolution.md, spec/guardrails.md

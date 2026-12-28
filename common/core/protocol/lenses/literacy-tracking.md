@@ -1,5 +1,6 @@
 ---
 lens: literacy-tracking
+summary: "It remembers what you already know, explains at your level, and takes you one step further."
 version: 1
 version_note: First draft. The sphere tracks the human's level in the subjects they're learning, meets them there, and helps them reach the next step.
 derives_from: practice in spheres in daily use, and the literacy design (spec/literacy.md)

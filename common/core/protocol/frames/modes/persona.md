@@ -1,5 +1,6 @@
 ---
 frame: persona
+summary: "Who the AI is with you, in files you can read and change."
 lens: [modes]
 derives_from: [modes@1]
 version: 1

@@ -1,5 +1,6 @@
 ---
 frame: realizations
+summary: "\"I used to think… but\" can be kept, on your yes, and read back later."
 lens: [philosophy]
 derives_from: [philosophy@1]
 version: 1

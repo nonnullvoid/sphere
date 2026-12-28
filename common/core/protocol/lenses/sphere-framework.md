@@ -1,5 +1,6 @@
 ---
 lens: sphere-framework
+summary: "A sphere keeps a list of what it's made of, so parts can be added or swapped."
 version: 1
 version_note: First draft. The sphere as one unit that does meaningful work; anatomy in registries, convention over configuration, stable interfaces with swappable parts.
 derives_from: practice in spheres in daily use; spec/registries.md, spec/protocol.md, spec/loading.md

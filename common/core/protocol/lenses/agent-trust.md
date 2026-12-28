@@ -1,5 +1,6 @@
 ---
 lens: agent-trust
+summary: "Some helpers can work while you're away. They earn that a step at a time, and you can take it back."
 version: 1
 version_note: First draft. Trust per agent and kind of work, earned on evidence and granted by the human; the lower of earned and delegated; circuit breakers; definitions apart from runs.
 derives_from: practice in spheres in daily use, and the agent trust design (spec/agent-trust.md)

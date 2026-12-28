@@ -1,5 +1,6 @@
 ---
 frame: manifest-check
+summary: "Makes sure the list of abilities matches what's really there."
 lens: [readable-substrate, sphere-framework]
 derives_from: [readable-substrate@1, sphere-framework@1]
 version: 1

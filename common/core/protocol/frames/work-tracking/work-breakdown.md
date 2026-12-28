@@ -1,5 +1,6 @@
 ---
 frame: work-breakdown
+summary: "Any piece of work can hold smaller pieces, as deep as it needs and no deeper."
 lens: [work-tracking]
 derives_from: [work-tracking@1]
 version: 1

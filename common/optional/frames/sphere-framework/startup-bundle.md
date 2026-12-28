@@ -1,5 +1,6 @@
 ---
 frame: startup-bundle
+summary: "For a large sphere that's slow to get going."
 lens: [sphere-framework]
 derives_from: [sphere-framework@1]
 version: 1

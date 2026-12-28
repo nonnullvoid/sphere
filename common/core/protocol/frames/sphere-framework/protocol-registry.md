@@ -1,5 +1,6 @@
 ---
 frame: protocol-registry
+summary: "Everything you can ask for, in one place."
 lens: [sphere-framework]
 derives_from: [sphere-framework@1]
 version: 1

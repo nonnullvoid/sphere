@@ -1,5 +1,6 @@
 ---
 frame: idea-nodes
+summary: "Your words as you said them, shaped over time, then acted on or parked."
 lens: [idea-capture]
 derives_from: [idea-capture@1]
 version: 1

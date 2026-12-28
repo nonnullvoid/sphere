@@ -1,5 +1,6 @@
 ---
 frame: projection-templates
+summary: "Like the way a page looks? Reuse it."
 lens: [projections]
 derives_from: [projections@1]
 version: 1

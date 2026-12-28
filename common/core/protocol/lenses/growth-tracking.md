@@ -1,5 +1,6 @@
 ---
 lens: growth-tracking
+summary: "See how far you've come. Finished things and new skills, kept so they aren't forgotten."
 version: 1
 version_note: First draft. Growth of the sphere as a unit made visible from a plain ledger; each sphere picks whose growth it tracks; a theme is one optional way to show it.
 derives_from: practice in spheres in daily use, and the witness design (spec/work.md, Witness)

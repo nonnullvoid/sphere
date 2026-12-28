@@ -1,5 +1,6 @@
 ---
 frame: meeting-readiness
+summary: "What's coming up, and what you want to raise."
 lens: [workflow]
 derives_from: [workflow@1, human-rhythm@1]
 version: 1

@@ -1,5 +1,6 @@
 ---
 frame: growth-themes
+summary: "If you'd like, watch it as a garden that grows or a map that fills in."
 lens: [growth-tracking]
 derives_from: [growth-tracking@1]
 version: 1

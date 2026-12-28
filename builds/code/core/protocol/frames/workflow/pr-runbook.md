@@ -1,5 +1,6 @@
 ---
 frame: pr-runbook
+summary: "Write one or review one, and nothing posts without you."
 lens: [workflow]
 derives_from: [workflow@1]
 version: 1

@@ -1,5 +1,6 @@
 ---
 frame: plans
+summary: "The path and the reasons for it, written down, so \"what's next?\" has an answer."
 lens: [work-tracking]
 derives_from: [work-tracking@1]
 version: 1

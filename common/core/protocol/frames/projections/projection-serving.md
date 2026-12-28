@@ -1,5 +1,6 @@
 ---
 frame: projection-serving
+summary: "Open it, tick things off, and your files update."
 lens: [projections]
 derives_from: [projections@1]
 version: 1

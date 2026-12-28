@@ -1,5 +1,6 @@
 ---
 frame: focus-tree
+summary: "Break a big thing into a smaller one, or hand a part to a helper, and hear back when it's done."
 lens: [focus]
 derives_from: [focus@1]
 version: 1

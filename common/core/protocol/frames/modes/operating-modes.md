@@ -1,5 +1,6 @@
 ---
 frame: operating-modes
+summary: "Planning, reviewing, reflecting: each has its own manner."
 lens: [modes]
 derives_from: [modes@1]
 version: 1

@@ -1,5 +1,6 @@
 ---
 lens: work-tracking
+summary: "Everything you're trying to change, from a job hunt to a new kitchen. Where it's meant to go, and where it really is."
 version: 1
 version_note: First draft. One node system for work, depth as a dial; plan asserted, progress measured.
 derives_from: practice in spheres in daily use, and the work design (spec/work.md)

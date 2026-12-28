@@ -52,7 +52,7 @@ values status open closed
 tree lens
 nodes file core/protocol/lenses
 scheme plain
-keys lens version version_note derives_from status updated verified sharing until? frames
+keys lens summary? version version_note derives_from status updated verified sharing until? frames
 values status active drafting deprecated
 values verified true false
 values sharing public protected private
@@ -61,7 +61,7 @@ format until date
 tree frame
 nodes file core/protocol/frames deep
 scheme plain
-keys frame always? lens derives_from version version_note status updated sharing until? reads writes protocol
+keys frame summary? always? lens derives_from version version_note status updated sharing until? reads writes protocol
 values always true
 values status active drafting deprecated
 values sharing public protected private

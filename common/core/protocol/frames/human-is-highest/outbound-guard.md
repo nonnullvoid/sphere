@@ -1,5 +1,6 @@
 ---
 frame: outbound-guard
+summary: "Nothing goes out in your name without your yes."
 always: true
 lens: [human-is-highest]
 derives_from: [human-is-highest@2]

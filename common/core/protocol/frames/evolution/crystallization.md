@@ -1,5 +1,6 @@
 ---
 frame: crystallization
+summary: "A habit you keep repeating can become part of the sphere."
 lens: [evolution]
 derives_from: [evolution@1]
 version: 1

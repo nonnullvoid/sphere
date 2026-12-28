@@ -1,5 +1,6 @@
 ---
 frame: channel-voices
+summary: "A chat message and an email don't read alike."
 lens: [workflow]
 derives_from: [workflow@1]
 version: 1

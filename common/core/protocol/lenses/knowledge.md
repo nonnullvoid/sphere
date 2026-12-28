@@ -1,5 +1,6 @@
 ---
 lens: knowledge
+summary: "The things about your world worth getting right: dates, people, places, numbers. Each one says where it came from."
 version: 1
 version_note: First draft. A sourced, graded home for facts; nothing lands without the human's say; the sphere says how sure it is.
 derives_from: practice in spheres in daily use, and the knowledge design (spec/knowledge.md)

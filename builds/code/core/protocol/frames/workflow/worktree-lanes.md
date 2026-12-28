@@ -1,5 +1,6 @@
 ---
 frame: worktree-lanes
+summary: "Switch between pieces of work without losing any."
 lens: [workflow]
 derives_from: [workflow@1]
 version: 1

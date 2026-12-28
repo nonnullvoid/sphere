@@ -1,5 +1,6 @@
 ---
 frame: work-registry
+summary: "Ask and see all of it, or just what you're on. Finished work moves out of the way."
 lens: [work-tracking]
 derives_from: [work-tracking@1]
 version: 1

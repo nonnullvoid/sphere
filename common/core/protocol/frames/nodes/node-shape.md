@@ -1,5 +1,6 @@
 ---
 frame: node-shape
+summary: "What it is, where it stands, what happened."
 lens: [nodes]
 derives_from: [nodes@1]
 version: 1

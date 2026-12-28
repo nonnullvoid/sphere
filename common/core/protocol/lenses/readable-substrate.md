@@ -1,5 +1,6 @@
 ---
 lens: readable-substrate
+summary: "Nothing is hidden. Every file is one you can open and read."
 version: 1
 version_note: First draft. Auditability is the floor; readability is a dial; checks keep the readable picture true.
 derives_from: practice in spheres in daily use; spec/registries.md (drift checks), spec/nodes.md (the shape check)

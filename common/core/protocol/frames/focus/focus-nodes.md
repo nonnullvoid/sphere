@@ -1,5 +1,6 @@
 ---
 frame: focus-nodes
+summary: "Each thing you're working on keeps its own notes: why you're doing it, and what's happened so far."
 lens: [focus, continuity]
 derives_from: [focus@1, continuity@1]
 version: 1

@@ -1,5 +1,6 @@
 ---
 lens: principles
+summary: "The rules you live by, in your own words. It starts empty."
 version: 1
 version_note: Empty slot, filled with the human during init and grown through use.
 derives_from: the human, in their own words

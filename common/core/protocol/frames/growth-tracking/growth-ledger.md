@@ -1,5 +1,6 @@
 ---
 frame: growth-ledger
+summary: "A plain record of wins, with what shows each one."
 lens: [growth-tracking]
 derives_from: [growth-tracking@1]
 version: 1

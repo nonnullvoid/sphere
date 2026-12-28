@@ -1,5 +1,6 @@
 ---
 frame: teaching
+summary: "It spots a gap and offers to explain it, at a good moment."
 lens: [literacy-tracking]
 derives_from: [literacy-tracking@1]
 version: 1

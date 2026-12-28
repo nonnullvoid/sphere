@@ -1,5 +1,6 @@
 ---
 frame: structure-check
+summary: "Looks for broken links and missing pieces, and offers a fix."
 lens: [readable-substrate, sphere-framework]
 derives_from: [readable-substrate@1, sphere-framework@1]
 version: 1

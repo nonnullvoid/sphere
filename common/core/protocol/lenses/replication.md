@@ -1,5 +1,6 @@
 ---
 lens: replication
+summary: "How one sphere can start another. The way of working travels; your life stays home."
 version: 1
 version_note: First draft. Data stays home, protocol travels; seeds are built from an allowlist; what arrives is untrusted until accepted; every sphere has a stable identity. Mostly unexercised.
 derives_from: practice in spheres in daily use (seeding, by script); spec/replication.md

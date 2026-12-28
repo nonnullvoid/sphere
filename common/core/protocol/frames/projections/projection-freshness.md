@@ -1,5 +1,6 @@
 ---
 frame: projection-freshness
+summary: "Every page says when it was made. An old one tells you so."
 lens: [projections]
 derives_from: [projections@1]
 version: 1

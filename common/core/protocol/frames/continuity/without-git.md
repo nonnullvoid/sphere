@@ -1,5 +1,6 @@
 ---
 frame: without-git
+summary: "On a machine with no version history it still works, more carefully, and says so."
 lens: [continuity]
 derives_from: [continuity@1]
 version: 1

@@ -1,5 +1,6 @@
 ---
 frame: knowledge-capture
+summary: "Mention something and the sphere offers to keep it. Nothing is kept without your yes."
 lens: [knowledge]
 derives_from: [knowledge@1]
 version: 1

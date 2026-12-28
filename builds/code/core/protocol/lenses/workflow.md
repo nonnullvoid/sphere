@@ -1,5 +1,6 @@
 ---
 lens: workflow
+summary: "The jobs you repeat, written down as steps."
 version: 1
 version_note: First draft. A workflow is a named, repeatable runbook; it composes gates rather than sitting under one; modes live inside it.
 derives_from: practice in an engineering sphere in daily use, made generic

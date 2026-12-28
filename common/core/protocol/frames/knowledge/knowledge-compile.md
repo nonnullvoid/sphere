@@ -1,5 +1,6 @@
 ---
 frame: knowledge-compile
+summary: "Build a page on a topic from your documents and sources, and refresh it when it's old."
 lens: [knowledge]
 derives_from: [knowledge@1]
 version: 1

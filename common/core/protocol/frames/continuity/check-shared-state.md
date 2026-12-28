@@ -1,5 +1,6 @@
 ---
 frame: check-shared-state
+summary: "It rereads before changing anything others share."
 always: true
 lens: [continuity]
 derives_from: [continuity@1]

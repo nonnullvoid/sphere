@@ -1,5 +1,6 @@
 ---
 lens: human-rhythm
+summary: "It works around your day, not the other way round. A morning hello or a wrap at night, only if you want it."
 version: 1
 version_note: First draft. The gap between real time and the last ground, routine as weather, anchors as offers, reaching the human when they're there.
 derives_from: practice in spheres in daily use, and the rhythm design (spec/rhythm.md)

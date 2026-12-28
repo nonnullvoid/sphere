@@ -1,5 +1,6 @@
 ---
 lens: continuity
+summary: "Chats end. What you were doing doesn't. It's saved, so the next chat picks up the thread."
 version: 1
 version_note: First draft.
 derives_from: practice in spheres in daily use

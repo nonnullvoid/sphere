@@ -1,5 +1,6 @@
 ---
 frame: skill-progress
+summary: "For each thing you're learning: your level and your open questions."
 lens: [literacy-tracking]
 derives_from: [literacy-tracking@1]
 version: 1

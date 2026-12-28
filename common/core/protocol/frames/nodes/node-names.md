@@ -1,5 +1,6 @@
 ---
 frame: node-names
+summary: "Clear names that are never reused."
 lens: [nodes]
 derives_from: [nodes@1]
 version: 1

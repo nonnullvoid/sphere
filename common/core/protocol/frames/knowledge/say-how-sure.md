@@ -1,5 +1,6 @@
 ---
 frame: say-how-sure
+summary: "It says whether something is checked, told or guessed, and how old it is."
 always: true
 lens: [knowledge]
 derives_from: [knowledge@1]

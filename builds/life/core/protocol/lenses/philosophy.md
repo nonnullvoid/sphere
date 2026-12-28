@@ -1,5 +1,6 @@
 ---
 lens: philosophy
+summary: "The moments something clicks, kept in your own words."
 version: 1
 version_note: First draft. The human's thinking is theirs; realizations kept in their words; moving from a moment to a settled view only on their yes.
 derives_from: practice in a sphere in daily use, made generic

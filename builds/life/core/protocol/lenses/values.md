@@ -1,5 +1,6 @@
 ---
 lens: values
+summary: "What you care about most, and in what order."
 version: 1
 version_note: Empty slot, filled with the human and grown through use.
 derives_from: the human, in their own words

@@ -1,5 +1,6 @@
 ---
 frame: engineering-discipline
+summary: "Trace the whole problem before fixing one spot."
 lens: [agentic-engineering]
 derives_from: [agentic-engineering@1]
 version: 1

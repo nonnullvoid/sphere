@@ -1,5 +1,6 @@
 ---
 frame: daily-cadence
+summary: "Offers for the start, middle and end of a day, and a weekly look back. Skip any of them."
 lens: [human-rhythm]
 derives_from: [human-rhythm@1]
 version: 1

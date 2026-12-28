@@ -1,5 +1,6 @@
 ---
 lens: projections
+summary: "See your work and your world as pages you can look at, without opening a single file."
 version: 1
 version_note: First draft. A projection is a view of the sphere's files, never their source; it shows the human's matter, never the machinery, and it says how fresh it is.
 derives_from: practice in spheres in daily use; spec/projections.md

@@ -1,5 +1,6 @@
 ---
 frame: sphere-identity
+summary: "Each sphere has an ID that says nothing about you."
 lens: [replication]
 derives_from: [replication@1]
 version: 1
