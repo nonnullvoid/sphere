@@ -2,7 +2,7 @@
   "page": {
     "intro": {
       "lede": "Sphere is a folder you share with an AI.",
-      "text": "How the AI should work with you is written there, in plain files you can read and change. It remembers what you decide, and you stay in charge."
+      "text": "Lenses hold why. Frames hold how. Both are plain files, open to you and to your AI."
     },
     "pieces": [
       {
@@ -26,7 +26,7 @@
         "line": "The set of lenses a sphere starts with."
       }
     ],
-    "shows": "This is a look inside: every lens and frame Sphere ships with. Pick a lens to see why it matters and the frames that carry it out, or open any of them to read the file the AI reads.",
+    "shows": "Every lens and frame Sphere ships with, and the choices made in each. Open any of them to read the file the AI reads.",
     "builds": {
       "ask": "Choose a build to see what it comes with.",
       "list": [
