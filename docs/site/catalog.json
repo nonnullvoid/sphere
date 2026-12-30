@@ -66,6 +66,7 @@
     },
     "own": {
       "title": "Make your own",
+      "paste": "Paste this into your AI tool",
       "ask": "Keep just the parts you want. Copy this to your AI: it shows you every lens in plain words, asks which ones are for you, and builds a sphere with those. The ones a sphere needs to work stay in.",
       "prompt": "Set up a sphere for me from github.com/nonnullvoid/sphere. Show me its lenses in\nplain words and ask which ones I want. Keep every lens about how a sphere works,\nthen make my own build with the ones I pick, following assemble.md."
     }
