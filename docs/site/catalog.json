@@ -26,7 +26,8 @@
         "line": "The set of lenses a sphere starts with."
       }
     ],
-    "shows": "Every lens and frame Sphere ships with, and the choices made in each. Open any of them to read the file the AI reads.",
+    "shows_title": "What makes a sphere a sphere",
+    "shows": "A folder becomes a sphere when your AI has these lenses and frames to work by. Each build ships with its own set: choose one to see it, and open any lens or frame to read the file the AI reads.",
     "builds": {
       "label": "Build",
       "shown": "In this view",
