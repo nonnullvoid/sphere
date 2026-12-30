@@ -6,15 +6,18 @@ _Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, 
 
 ---
 
-## Three kinds of version
+## Kinds of version
 
 | What's versioned | Scheme | Who sets it | Example |
 |---|---|---|---|
 | **The architecture**: this spec | `SPHERE-ARCH major.minor` | the published repository | `SPHERE-ARCH 1.0` |
 | **A build**: a ready-to-use sphere in the repository | semantic versioning, per build | the published repository | `base 1.0.0` |
+| **A release**: every build, zipped and ready to download | `vmajor.minor.patch` | the published repository | `v1.0.0` |
 | **A sphere**: one person's living sphere | its own tag, by its own scheme | the sphere, through its [`sphere-identity`](../common/core/protocol/frames/replication/sphere-identity.md) frame | `2026.10.3` |
 
 They move independently. A build can get a bug-fix release without the architecture changing. A sphere's own version moves whenever its protocol changes, whatever happens upstream.
+
+**A release is the shelf the builds sit on.** It carries every build at whatever version that build is at, and its notes say which. It moves whenever any build does, by as much as the build that moved most. `scripts/release` makes it, and its notes are kept in [`docs/releases/`](../docs/releases/).
 
 ---
 
