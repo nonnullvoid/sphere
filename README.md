@@ -134,7 +134,7 @@ A sphere keeps its shape (how it works: what it understands about working well, 
 - **Not an app.** No server, no account, no sync service. Files and a few small scripts.
 - **Not a model, or the tool that runs one.** It works inside the AI tool you already use, and makes that AI oriented, not smarter.
 - **Not automatic.** It proposes; you confirm. Its picture of you never changes behind your back.
-- **Not finished.** The architecture is versioned because it will change. What's in it has held up in two spheres in daily use over six months; what hasn't been proven yet is marked as such.
+- **Not finished.** The architecture is versioned because it will change. What's in it has held up in two spheres in daily use over six months.
 
 **Probably not for you if** you mainly want an AI to run errands and automate your day. Agent platforms and automation-first life OSes do that very well.
 
