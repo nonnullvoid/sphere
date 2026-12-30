@@ -23,13 +23,21 @@ Works with Claude Code, Codex or any AI tool that reads `AGENTS.md`. Open source
 
 ## What it looks like
 
-Say Sherlock Holmes keeps his sphere at 221B. He opens a new window and asks *"where was I?"*:
+You closed every chat last night. This morning you open a new one and ask *"where was I?"*:
 
 ```
-Good morning, Holmes. The Baskerville case: you'd ruled out the
-supernatural and were looking at who gains from the estate. Next: the
-convict on the moor. Your monograph on tobacco ash is waiting on a final
-read, and Watson's account of the case is due with his publisher Friday.
+Good morning. Three things were open last night.
+
+The conference talk. You cut the history part because it ran long.
+It still needs an ending.
+
+The anniversary. A picnic by the lake, not a restaurant, because
+that's where you met. Next: order the cake.
+
+The balcony. Tomatoes over roses, for the morning sun. Next: pick
+the pots.
+
+The talk is on Thursday. Shall we find its ending?
 ```
 
 No re-explaining, and no hunting for the right chat. It knows who you are, everything you have on the go, how you like to work and what you decided last time, because all of it is in the folder.
