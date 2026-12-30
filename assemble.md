@@ -12,7 +12,7 @@ If you're already inside a clone of `nonnullvoid/sphere` (this file sits next to
 git clone https://github.com/nonnullvoid/sphere.git ~/sphere-repo
 ```
 
-**Check what it needs:** Python 3.9 or later (`python3 --version`) and git (`git --version`). If Python is missing or too old, stop and tell them how to install it for their system. If git is missing, carry on: the sphere works without it, but undo needs it, so say so in one line and offer to help install it later.
+**Check what it needs:** Python 3.9 or later (`python3 --version`) and git (`git --version`). If Python is missing or too old, stop and tell them how to install it for their system. If git is missing, carry on: the sphere works without it, but undo needs it, so say so in one line and offer to help install it later. Without git there's no clone either: in step 4, download the build instead.
 
 ## 2. What it's for
 
@@ -40,6 +40,8 @@ Suggest `~/sphere`. If that folder already exists and has something in it, or it
 ```
 
 `<repository>` is this repository's folder (`~/sphere-repo` if you cloned it in step 1).
+
+**Without a clone,** download `https://github.com/nonnullvoid/sphere/releases/latest/download/sphere-<build>.zip` and unzip it. It holds the same thing, already made, in a folder called `sphere`: move that to where the sphere should live.
 
 ## 5. Open it
 

@@ -68,19 +68,23 @@ It's all plain files on your computer, so you can open the folder and read every
 
 **Sphere runs in an AI tool that can work with files on your computer,** such as [Claude Code](https://claude.com/claude-code) or Codex, rather than in a browser chat. If you've only used the chat apps, that's the one new step. The first conversation does the rest.
 
+**Download a build** and unzip it: [Base](https://github.com/nonnullvoid/sphere/releases/latest/download/sphere-base.zip) · [Life](https://github.com/nonnullvoid/sphere/releases/latest/download/sphere-life.zip) · [Code](https://github.com/nonnullvoid/sphere/releases/latest/download/sphere-code.zip) · [Simple](https://github.com/nonnullvoid/sphere/releases/latest/download/sphere-simple.zip) ([which one?](#choosing-a-build)). You get a folder called `sphere`. Put it wherever you like, open it in your AI tool and say hello.
+
+**Or make one from the repository:**
+
 ```bash
 git clone https://github.com/nonnullvoid/sphere.git ~/sphere-repo
 ~/sphere-repo/scripts/new-sphere base ~/sphere
 cd ~/sphere && claude      # or open the folder in any AI tool that reads AGENTS.md
 ```
 
-Swap `base` for `life`, `code` or `simple` ([choosing a build](#choosing-a-build)). Then say hello. In about ten minutes it sets itself up with you: who you are, what you'd like help with, one principle you live by, and what's on your plate.
+Swap `base` for `life`, `code` or `simple`. Then say hello. In about ten minutes it sets itself up with you: who you are, what you'd like help with, one principle you live by, and what's on your plate.
 
 Or let your AI do it: open the cloned `sphere-repo` folder in your AI tool and ask it to set one up for you, or point it at [`assemble.md`](assemble.md). It asks what you'd like it for, picks a build with you, and tells you how to open it.
 
 **You'll need** an AI tool that can read files and run commands in a folder, Python 3.9 or later for the sphere's scripts, and git for undo and history (recommended).
 
-**Keeping it current:** after a `git pull` in `~/sphere-repo`, `~/sphere-repo/scripts/update-sphere ~/sphere` brings your sphere's tools up to date. It changes nothing you and your AI have written.
+**Keeping it current:** clone the repository if you downloaded a build, and after a `git pull` in `~/sphere-repo`, `~/sphere-repo/scripts/update-sphere ~/sphere` brings your sphere's tools up to date. It changes nothing you and your AI have written.
 
 ---
 
