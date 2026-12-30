@@ -1,8 +1,8 @@
 # Agent trust
 
-How an agent earns the right to do more of the work on its own, how that trust is measured and withdrawn, and how agents are put to work. This is about trust in agents. Trust between spheres is in [replication](replication.md#trusted-spheres--unexercised).
+How an agent earns the right to do more of the work on its own, how that trust is measured and withdrawn, and how agents are put to work. This is about trust in agents. Trust between spheres is in [replication](replication.md#trusted-spheres).
 
-_Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, proven but with sharp edges) · **unexercised** (designed, not yet used in practice). This chapter holds the architecture: what's guaranteed, how the parts fit and why. The mechanics live in the frames it links to._
+_This chapter holds the architecture: what's guaranteed, how the parts fit and why. The mechanics live in the frames it links to._
 
 ---
 
@@ -12,13 +12,13 @@ _Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, 
 
 ## The parts
 
-| Part | Status | Mechanics |
-|---|---|---|
-| **The trust ladder:** *together*, *supervised*, *unattended*, held per kind of work, with gates the work defines | **proven** | [trust-ladder](../common/core/protocol/frames/agent-trust/trust-ladder.md) |
-| **Earning trust:** outcomes, reject reasons, the computed streak, promotion on the human's yes | **proven** | [trust-ladder](../common/core/protocol/frames/agent-trust/trust-ladder.md#earning-the-next-rung) |
-| **Circuit breakers,** and the refit after any demotion | **proven** | [circuit-breakers](../common/core/protocol/frames/agent-trust/circuit-breakers.md) |
-| **Agents:** where each is defined, its trust and its history, delegate or dispatch, teams, right-sized intelligence | _unexercised_ | [agent-definitions](../common/core/protocol/frames/agent-trust/agent-definitions.md) |
-| **Always-on agents,** which surface what they did instead of gating every action | _planned_ | [agent-definitions](../common/core/protocol/frames/agent-trust/agent-definitions.md#always-on-agents) |
+| Part | Mechanics |
+|---|---|
+| **The trust ladder:** *together*, *supervised*, *unattended*, held per kind of work, with gates the work defines | [trust-ladder](../common/core/protocol/frames/agent-trust/trust-ladder.md) |
+| **Earning trust:** outcomes, reject reasons, the computed streak, promotion on the human's yes | [trust-ladder](../common/core/protocol/frames/agent-trust/trust-ladder.md#earning-the-next-rung) |
+| **Circuit breakers,** and the refit after any demotion | [circuit-breakers](../common/core/protocol/frames/agent-trust/circuit-breakers.md) |
+| **Agents:** where each is defined, its trust and its history, delegate or dispatch, teams, right-sized intelligence | [agent-definitions](../common/core/protocol/frames/agent-trust/agent-definitions.md) |
+| **Always-on agents,** which surface what they did instead of gating every action | [agent-definitions](../common/core/protocol/frames/agent-trust/agent-definitions.md#always-on-agents) |
 
 **Builds define the gates** for the work they're built for; the architecture defines only the ladder.
 
@@ -43,7 +43,7 @@ _Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, 
 - **[Evolution](evolution.md):** an agent corrected again and again for the same reason is a reflection finding about its definition, not its fault.
 - **[Projections](projections.md):** outcomes can feed a view of how each agent is doing.
 
-## Senses and commands — _unexercised_
+## Senses and commands
 
 **Senses:** `trust-candidate` and `circuit-breaker-tripped`. A run's outcome and a trust change are records in the agent's history, not senses (see [reactions](protocol.md#guarantees)).
 

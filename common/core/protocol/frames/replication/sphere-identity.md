@@ -17,8 +17,6 @@ protocol: [I-know-where-it-came-from, A-show-identity, A-name-sphere, A-advance-
 
 **Applies to:** init, naming or renaming a sphere, any change to its protocol, every export, and *"which sphere is this?"*
 
-_Decided, not yet exercised._
-
 ## Who a sphere is
 
 Every sphere has a stable identity, so provenance always names spheres the same way:

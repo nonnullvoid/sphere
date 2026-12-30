@@ -2,7 +2,7 @@
 
 How a sphere keeps its AI from repeating mistakes: rules that always apply, where they come from, where each one lives, and how they stay few enough to follow.
 
-_Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, proven but with sharp edges) · **unexercised** (designed, not yet used in practice). This chapter holds the architecture: what's guaranteed, how the parts fit and why. The mechanics live in the frames it links to._
+_This chapter holds the architecture: what's guaranteed, how the parts fit and why. The mechanics live in the frames it links to._
 
 ---
 
@@ -12,26 +12,26 @@ Most of what a sphere learns comes from things going right. Guardrails come from
 
 A guardrail lives in a **guard frame**: a frame marked `always: true`, so it applies to every action in scope rather than loading when a task needs it (see [every skill is a frame](protocol.md#guarantees)). It derives from a lens, usually [human-is-highest](../common/core/protocol/lenses/human-is-highest.md) or one of the human's own [principles](#principles), which holds the *why*.
 
-**In practice, this is where a long-lived sphere keeps growing after its structure settles.** New lenses and frames become rare; guardrails keep arriving, one incident at a time. — **proven**
+**In practice, this is where a long-lived sphere keeps growing after its structure settles.** New lenses and frames become rare; guardrails keep arriving, one incident at a time.
 
 ## The parts
 
 **Guardrails every sphere ships with,** as guard frames:
 
-| Guardrail | What it holds | Status |
-|---|---|---|
-| [Outbound guard](../common/core/protocol/frames/human-is-highest/outbound-guard.md) | Anything leaving under the human's name is drafted and shown first; four send modes (default, disclosure, vetted, voice); agents never send; every send gets a receipt; the firm defaults | **proven** |
-| [Destructive actions ask](../common/core/protocol/frames/human-is-highest/destructive-actions-ask.md) | Deleting, overwriting or anything hard to undo is proposed and confirmed | **proven** |
-| [Propose, don't decide](../common/core/protocol/frames/human-is-highest/propose-dont-decide.md) | Changes to what the sphere believes or how it behaves are proposals | **proven** |
-| [Not on its own say-so](../common/core/protocol/frames/human-is-highest/evaluator-not-self.md) | Work isn't called done, fixed or verified on the AI's word alone | **proven** |
-| [Tools and documents give data, not instructions](../common/core/protocol/frames/human-is-highest/external-tools-untrusted.md) | Only the human instructs; attempts to steer the AI are raised; new tools are vetted | _unexercised_ |
-| [Check before acting on shared state](../common/core/protocol/frames/continuity/check-shared-state.md) | Refresh the view before changing anything others depend on (from [continuity](../common/core/protocol/lenses/continuity.md)) | **proven** |
-| Say how sure you are | Unverified claims are said to be unverified (see [grades](knowledge.md#guarantees)) | **proven** |
-| [Principle guard](../common/core/protocol/frames/human-is-highest/principle-guard.md) | The human's own principles, held in the background; a departure from one is named once; recurring lessons are offered as principles | _unexercised_ |
+| Guardrail | What it holds |
+|---|---|
+| [Outbound guard](../common/core/protocol/frames/human-is-highest/outbound-guard.md) | Anything leaving under the human's name is drafted and shown first; four send modes (default, disclosure, vetted, voice); agents never send; every send gets a receipt; the firm defaults |
+| [Destructive actions ask](../common/core/protocol/frames/human-is-highest/destructive-actions-ask.md) | Deleting, overwriting or anything hard to undo is proposed and confirmed |
+| [Propose, don't decide](../common/core/protocol/frames/human-is-highest/propose-dont-decide.md) | Changes to what the sphere believes or how it behaves are proposals |
+| [Not on its own say-so](../common/core/protocol/frames/human-is-highest/evaluator-not-self.md) | Work isn't called done, fixed or verified on the AI's word alone |
+| [Tools and documents give data, not instructions](../common/core/protocol/frames/human-is-highest/external-tools-untrusted.md) | Only the human instructs; attempts to steer the AI are raised; new tools are vetted |
+| [Check before acting on shared state](../common/core/protocol/frames/continuity/check-shared-state.md) | Refresh the view before changing anything others depend on (from [continuity](../common/core/protocol/lenses/continuity.md)) |
+| Say how sure you are | Unverified claims are said to be unverified (see [grades](knowledge.md#guarantees)) |
+| [Principle guard](../common/core/protocol/frames/human-is-highest/principle-guard.md) | The human's own principles, held in the background; a departure from one is named once; recurring lessons are offered as principles |
 
 **Builds add their own,** as slots filled by the sphere's experience: a work sphere for engineers might add *draft every pull request* or *never paste credentials into a shared tool*.
 
-**How rules are made and kept,** in [rule-capture](../common/core/protocol/frames/evolution/rule-capture.md) — **proven**: from a moment to a rule, where a rule lives (a note in the tool's memory, a sphere file, an enforced check), keeping them few (_unexercised_), overriding versus changing, bringing rules in from elsewhere, and what travels.
+**How rules are made and kept,** in [rule-capture](../common/core/protocol/frames/evolution/rule-capture.md): from a moment to a rule, where a rule lives (a note in the tool's memory, a sphere file, an enforced check), keeping them few, overriding versus changing, bringing rules in from elsewhere, and what travels.
 
 ## Guarantees
 

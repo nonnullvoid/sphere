@@ -111,7 +111,7 @@ Then scan for your own private terms before anything leaves, and read what's sta
 
 ## 12. Be honest about what's proven
 
-Mark what you've exercised for real versus what you've only designed. Ideas look finished on paper long before they survive real use. A sphere, or an architecture, that says "this part isn't proven yet" is one people can trust about the parts that are.
+Mark what you've exercised for real versus what you've only designed. Ideas look finished on paper long before they survive real use. A sphere that says "this part isn't proven yet" is one people can trust about the parts that are.
 
 ---
 

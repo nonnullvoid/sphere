@@ -2,7 +2,7 @@
 
 How spheres reproduce and learn from each other: what can leave a sphere, how a new sphere starts from another, and how one sphere safely takes in what another learned.
 
-_Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, proven but with sharp edges) · **unexercised** (designed, not yet used in practice). This chapter holds the architecture: what's guaranteed, how the parts fit and why. The mechanics live in the frames it links to._
+_This chapter holds the architecture: what's guaranteed, how the parts fit and why. The mechanics live in the frames it links to._
 
 ---
 
@@ -16,23 +16,23 @@ A sphere holds two very different kinds of thing. **Its shape** is the structure
 
 ## The parts
 
-| Part | Status | Mechanics |
-|---|---|---|
-| **What never travels, what can, and to whom** | **proven** | [export-contract](../common/core/protocol/frames/replication/export-contract.md#what-never-travels) |
-| **Grains:** whole sphere, lens cluster, single frame | **proven** | [export-contract](../common/core/protocol/frames/replication/export-contract.md#grains) |
-| **Seeds,** bare or dehydrated, built from an allowlist, leak-scanned, staged in `surface/outbox/`, with provenance | **proven** (scripted, both grains) | [export-contract](../common/core/protocol/frames/replication/export-contract.md#building-a-seed) |
-| **Sphere identity:** id (UUID v7), name, version, `born_from` | _unexercised_ | [sphere-identity](../common/core/protocol/frames/replication/sphere-identity.md) |
-| **Init:** the first conversation, filling the empty slots | partly exercised | [export-contract](../common/core/protocol/frames/replication/export-contract.md#starting-a-sphere-init), and each build's `core/init.md` |
-| **Absorb** another sphere's items, and **compare** two spheres' shapes | _unexercised_ | [export-contract](../common/core/protocol/frames/replication/export-contract.md#taking-something-in-absorb) |
-| **Upgrading from a newer build:** absorb's *same source, newer version* case, on the sphere's own lineage | _unexercised_ | [versions](VERSIONS.md) |
-| **Trusted spheres** and **the network** | _unexercised_, not yet framed | below |
+| Part | Mechanics |
+|---|---|
+| **What never travels, what can, and to whom** | [export-contract](../common/core/protocol/frames/replication/export-contract.md#what-never-travels) |
+| **Grains:** whole sphere, lens cluster, single frame | [export-contract](../common/core/protocol/frames/replication/export-contract.md#grains) |
+| **Seeds,** bare or dehydrated, built from an allowlist, leak-scanned, staged in `surface/outbox/`, with provenance | [export-contract](../common/core/protocol/frames/replication/export-contract.md#building-a-seed) |
+| **Sphere identity:** id (UUID v7), name, version, `born_from` | [sphere-identity](../common/core/protocol/frames/replication/sphere-identity.md) |
+| **Init:** the first conversation, filling the empty slots | [export-contract](../common/core/protocol/frames/replication/export-contract.md#starting-a-sphere-init), and each build's `core/init.md` |
+| **Absorb** another sphere's items, and **compare** two spheres' shapes | [export-contract](../common/core/protocol/frames/replication/export-contract.md#taking-something-in-absorb) |
+| **Upgrading from a newer build:** absorb's *same source, newer version* case, on the sphere's own lineage | [versions](VERSIONS.md) |
+| **Trusted spheres** and **the network** (not built yet) | below |
 
 ## Guarantees
 
 1. **The substance never travels** unless the human names a specific item and approves it: the human's profile, voice and principles; the AI's personas; focus nodes, records and decisions; everything in `layers/`; rendered views; private lenses and the frames that inherit their level; facts about other people; the incidents behind guardrails.
 2. **Each export carries only what its audience may see.** Public lenses and frames go to anyone; protected ones only to recipients the human chooses at the time.
 3. **A seed is assembled from an allowlist, never scrubbed.** *Why:* copy-then-delete fails quietly; one stray file in an unexpected folder survives every cleanup pass and ships. An allowlist can't leak what it never listed. Then a leak scan (against private patterns kept in a file that never travels), a staged copy the human can read, and the outbound guard.
-4. **History stays home by placement.** — **proven** A lens or frame keeps at most a short changelog; the story of why it changed lives in `core/records/`, which never travels; examples use roles, not names. *Why:* when one sphere in daily use first ran its seed script, about four in ten exported files held something identifying, mostly in revision histories.
+4. **History stays home by placement.** A lens or frame keeps at most a short changelog; the story of why it changed lives in `core/records/`, which never travels; examples use roles, not names. *Why:* when one sphere in daily use first ran its seed script, about four in ten exported files held something identifying, mostly in revision histories.
 5. **Generated files never travel.** The receiving sphere rebuilds the manifest, any startup bundle and every index from its own files. *Why:* they describe the sphere that built them.
 6. **Builds ship dehydrated,** with empty-state data files, so *clone it and it works.* Only live views can ship that way: a view with data baked into it stays home.
 7. **Pick the smallest grain that carries the capability.** A frame carries its own mechanics, so it can travel alone and attach to the receiver's lens.
@@ -41,7 +41,7 @@ A sphere holds two very different kinds of thing. **Its shape** is the structure
 10. **Upgrading never overwrites.** A newer build's changes are proposed against the sphere as it is now; a sphere that has grown its own way keeps it.
 11. **Replication isn't forking.** A [fork](evolution.md) rebuilds your own sphere alongside the old; replication moves capabilities between spheres.
 
-## Trusted spheres — _unexercised_
+## Trusted spheres
 
 Spheres can let other spheres in, in specific and limited ways: one person's sphere helping look after a partner's, keeping its machinery healthy and offering improvements, with authority the partner's sphere granted. **Every sphere decides whom it trusts,** and keeps that list itself.
 
@@ -53,7 +53,7 @@ Spheres can let other spheres in, in specific and limited ways: one person's sph
 
 For a non-technical human, all of it happens in plain words: *"Sam's sphere can suggest changes and keep things tidy. Want to change that?"*
 
-## The network — _unexercised_
+## The network
 
 Everything above is file-level: one sphere hands something to another. A **network** is a standing connection between spheres that stay live to each other. A sphere on one is a node, and what it offers is open-ended (lenses and frames, documents, live views, files, tools other agents can call, running apps), taken in three ways: **absorb** (into your own protocol, always gated), **consume** (read-only), and **invoke** (governed like any outside tool). Connection comes in steps, each more automated: advertise, browse, a supervised sync, auto-sync.
 

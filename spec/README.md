@@ -2,9 +2,7 @@
 
 _The first stable architecture. Start with the overview, [ARCHITECTURE.md](../ARCHITECTURE.md)._
 
-_Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, proven but with sharp edges) · **unexercised** (designed, not yet used in practice)._
-
-**How to read a chapter.** The spec holds the architecture: each chapter gives the idea, its parts (with their status, and a link down to the [frame](../common/core/protocol/frames/) that says how each one works), the **guarantees** every build keeps and why, and how it fits with the other chapters. The step-by-step mechanics live in the frames a sphere actually runs, so they're written once. A frame never links back up to the spec.
+**How to read a chapter.** The spec holds the architecture: each chapter gives the idea, its parts (each with a link down to the [frame](../common/core/protocol/frames/) that says how each one works), the **guarantees** every build keeps and why, and how it fits with the other chapters. The step-by-step mechanics live in the frames a sphere actually runs, so they're written once. A frame never links back up to the spec.
 
 ## Chapters
 

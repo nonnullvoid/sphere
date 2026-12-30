@@ -2,7 +2,7 @@
 
 How a sphere helps its human understand more: what it tracks about what they know, when it teaches, how it keeps what it has taught, and how it teaches its own workings.
 
-_Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, proven but with sharp edges) · **unexercised** (designed, not yet used in practice). This chapter holds the architecture: what's guaranteed, how the parts fit and why. The mechanics live in the frames it links to._
+_This chapter holds the architecture: what's guaranteed, how the parts fit and why. The mechanics live in the frames it links to._
 
 ---
 
@@ -12,13 +12,13 @@ _Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, 
 
 ## The parts
 
-| Part | Status | Mechanics |
-|---|---|---|
-| **What the human understands:** subjects, three levels (*skimmed*, *can use*, *can teach*), open questions, evidence | _unexercised_ | [skill-progress](../common/core/protocol/frames/literacy-tracking/skill-progress.md) |
-| **When and how to teach:** gaps found before they cause trouble, the right-sized offer, generic or personalized | _unexercised_ | [teaching](../common/core/protocol/frames/literacy-tracking/teaching.md) |
-| **Speaking at the human's level** | _unexercised_ | [adapt-to-level](../common/core/protocol/frames/literacy-tracking/adapt-to-level.md) |
-| **The library:** explanations kept as tagged artifacts, browsed as a projection | **proven** | [library](../common/core/protocol/frames/literacy-tracking/library.md) |
-| **Teaching the sphere itself,** at three depths: use, understand, extend | _unexercised_ | [teaching](../common/core/protocol/frames/literacy-tracking/teaching.md#teaching-the-sphere-itself) |
+| Part | Mechanics |
+|---|---|
+| **What the human understands:** subjects, three levels (*skimmed*, *can use*, *can teach*), open questions, evidence | [skill-progress](../common/core/protocol/frames/literacy-tracking/skill-progress.md) |
+| **When and how to teach:** gaps found before they cause trouble, the right-sized offer, generic or personalized | [teaching](../common/core/protocol/frames/literacy-tracking/teaching.md) |
+| **Speaking at the human's level** | [adapt-to-level](../common/core/protocol/frames/literacy-tracking/adapt-to-level.md) |
+| **The library:** explanations kept as tagged artifacts, browsed as a projection | [library](../common/core/protocol/frames/literacy-tracking/library.md) |
+| **Teaching the sphere itself,** at three depths: use, understand, extend | [teaching](../common/core/protocol/frames/literacy-tracking/teaching.md#teaching-the-sphere-itself) |
 
 **Literacy is a layer of its own** (`layers/literacy/`), shaped like [knowledge](knowledge.md): a folder per subject with current state and dated evidence, a `library/` of artifacts, `archived/`, and a generated index. It's the human's side of knowledge: the knowledge layer holds what's true about the world; this holds what the human has made their own.
 
@@ -38,10 +38,10 @@ _Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, 
 - **[Knowledge](knowledge.md):** a subject can rest on knowledge topics; a change to one makes the subject suspect stale, by comparing dates.
 - **[Evolution](evolution.md#guarantees):** each change to the sphere is announced with a line that teaches it, which is how the sphere teaches itself while working.
 - **[Projections](projections.md):** the library is browsed as a view built from its artifacts' tags.
-- **[Replication](replication.md#trusted-spheres--unexercised):** a trusted sphere can be granted the library to read; each artifact's visibility still applies, and personalized ones never travel.
+- **[Replication](replication.md#trusted-spheres):** a trusted sphere can be granted the library to read; each artifact's visibility still applies, and personalized ones never travel.
 - **[State](state.md):** evidence, *taught* entries and draft tagging happen at ground.
 
-## Senses and commands — _unexercised_
+## Senses and commands
 
 **Senses:** `new-territory`, `gap-detected`, and `node-archived` for a subject no longer tracked or a retired artifact. Literacy reacts to `focus-grounding` and `stale-found`. Each frame defines when its senses fire.
 

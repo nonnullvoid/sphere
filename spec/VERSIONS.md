@@ -2,8 +2,6 @@
 
 How the architecture, the builds and each sphere are versioned, and how a sphere takes in what a newer version offers without being forced to.
 
-_Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, proven but with sharp edges) · **unexercised** (designed, not yet used in practice)._
-
 ---
 
 ## Kinds of version
@@ -21,16 +19,15 @@ They move independently. A build can get a bug-fix release without the architect
 
 ---
 
-## Architecture versions — _unexercised_
+## Architecture versions
 
 A published architecture version is a **reference point**: something a sphere can say it was born from, and something [compare](replication.md#guarantees) can measure a sphere against. **It is never a contract.** A sphere that has grown away from its architecture isn't out of compliance; it's simply further from that reference point, and compare can say how.
 
 - **Major** (`1.0` → `2.0`): a structural change, where something an older sphere relies on works differently. Examples: files move, a core concept is redefined, a layout changes.
 - **Minor** (`1.0` → `1.1`): additive. New chapters, new optional mechanics, new frames. Nothing an existing sphere relies on changes meaning.
-- **Status tags move without a version change.** When something marked *unexercised* gets proven in real use, its tag is updated. That's a correction to the description, not a change to the architecture.
 - **Deprecation is announced a version ahead.** Anything that will change in the next major version is marked deprecated in the current one, with what replaces it. A deprecated thing lives for one major version, following common practice, and is removed in the next.
 
-## Build versions — _unexercised_
+## Build versions
 
 Each build in the repository is versioned on its own, with semantic versioning:
 
@@ -40,7 +37,7 @@ Each build in the repository is versioned on its own, with semantic versioning:
 
 Every build records the architecture version it was built from. Builds also say plainly what they include, for example which layers ship and which words they use for saving (*ground* or *save*), so nobody has to infer it.
 
-## A sphere's own version — _unexercised_
+## A sphere's own version
 
 A sphere versions its own shape. How is up to its [`sphere-identity`](../common/core/protocol/frames/replication/sphere-identity.md) frame: by date, by counting protocol changes, or only at exports. **The default is `YYYY.MM.N`,** the Nth change to the sphere's protocol in that month, moving only when the protocol changes. Each version is a git tag, `sphere-<version>`, and the next one is computed from the tags; if `core/identity.json` disagrees with the latest tag, the tag wins. The version appears in `core/identity.json` and in every seed's provenance, so anything that came from the sphere can say which version of it.
 
@@ -74,7 +71,7 @@ Every release of the architecture or a build ships an **upgrade note**. A living
 
 The first public release (v0.1, April 2026) was an early sketch. It described a sphere with a single protocol file, layer registries kept by hand inside the orchestrator, and an untyped output folder.
 
-**1.0 is the first stable architecture.** Almost none of it is invented for this release: it comes from two spheres in daily use over six months, including what broke along the way. Where something hasn't been proven yet, the chapters say so with their status tags.
+**1.0 is the first stable architecture.** Almost none of it is invented for this release: it comes from two spheres in daily use over six months, including what broke along the way.
 
 **The spec holds the architecture; the frames hold the mechanics.** Each chapter gives the idea, its parts (with status, linking down to the frame that says how each works), the guarantees every build keeps and why, and how it fits with the rest. A frame never links up to the spec, so the two don't drift.
 

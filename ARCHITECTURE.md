@@ -116,9 +116,8 @@ These run through every chapter:
 2. **Truth lives in one place.** Everything else is a view of it, and views are checked, not trusted. See [registries](spec/registries.md).
 3. **Everything is readable.** Plain files, plain words. If a human can't audit it, it doesn't belong in a sphere.
 4. **Promise boundaries, not ambience.** A sphere guarantees what's true when a window attaches and when it grounds, not continuous perfection in between.
-5. **Honest status.** Every chapter marks what's **proven** in daily use, what's **advanced** with known sharp edges, and what's still **unexercised**.
-6. **Conventions, with swappable parts.** Every part has a standard shape, and any part can be replaced by another that honors the same interface. See [registries](spec/registries.md#guarantees).
-7. **Never against the human's will.** A sphere records where it came from and can compare itself to a published architecture, but nothing forces it to conform. See [versions](spec/VERSIONS.md).
+5. **Conventions, with swappable parts.** Every part has a standard shape, and any part can be replaced by another that honors the same interface. See [registries](spec/registries.md#guarantees).
+6. **Never against the human's will.** A sphere records where it came from and can compare itself to a published architecture, but nothing forces it to conform. See [versions](spec/VERSIONS.md).
 
 ---
 

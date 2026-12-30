@@ -17,8 +17,6 @@ protocol: [I-share-without-leaking, A-seed, A-export, A-init, A-absorb, A-compar
 
 **Applies to:** *"seed"*, exporting a lens or a frame, starting a new sphere (*init*), taking something in from another sphere (*absorb*), comparing two spheres, and changing what a lens or frame may be shared with.
 
-_Seeding has been run by script, at both grains. Init has been partly exercised. Absorbing and comparing are unexercised._
-
 ## What never travels
 
 No export, seed or published view includes these, unless the human names a specific item and approves it:

@@ -2,7 +2,7 @@
 
 How a sphere changes what it's doing and who's doing it, without becoming a different sphere. Also who the AI is in the sphere (its persona) and how it relates to who the human is.
 
-_Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, proven but with sharp edges) · **unexercised** (designed, not yet used in practice). This chapter holds the architecture: what's guaranteed, how the parts fit and why. The mechanics live in the frames it links to._
+_This chapter holds the architecture: what's guaranteed, how the parts fit and why. The mechanics live in the frames it links to._
 
 ---
 
@@ -19,13 +19,13 @@ They combine freely: coding can happen together at the desk, or unattended overn
 
 ## The parts
 
-| Part | Status | Mechanics |
-|---|---|---|
-| **The persona:** its file and sections, its journal, the two views of the human, voice and tone | **proven** (one persona) | [persona](../common/core/protocol/frames/modes/persona.md) |
-| **More than one persona** | _unexercised_ | [persona](../common/core/protocol/frames/modes/persona.md#more-than-one-persona) |
-| **Operating modes:** the file (behavior and loadout), what one can and can never change, switching, refining through use | _unexercised_ | [operating-modes](../common/core/protocol/frames/modes/operating-modes.md) |
-| **Sphere authoring:** the one operating mode in which the sphere's internals can change | _unexercised_ | [sphere-authoring](../common/core/protocol/frames/modes/sphere-authoring.md) |
-| **Collaboration modes:** human only, together, supervised, unattended | _unexercised_ | [collaboration-modes](../common/core/protocol/frames/modes/collaboration-modes.md) |
+| Part | Mechanics |
+|---|---|
+| **The persona:** its file and sections, its journal, the two views of the human, voice and tone | [persona](../common/core/protocol/frames/modes/persona.md) |
+| **More than one persona** | [persona](../common/core/protocol/frames/modes/persona.md#more-than-one-persona) |
+| **Operating modes:** the file (behavior and loadout), what one can and can never change, switching, refining through use | [operating-modes](../common/core/protocol/frames/modes/operating-modes.md) |
+| **Sphere authoring:** the one operating mode in which the sphere's internals can change | [sphere-authoring](../common/core/protocol/frames/modes/sphere-authoring.md) |
+| **Collaboration modes:** human only, together, supervised, unattended | [collaboration-modes](../common/core/protocol/frames/modes/collaboration-modes.md) |
 
 **Builds ship starter operating modes** (for example coding, brainstorming, planning, reviewing, research, reflecting, non-technical and sphere authoring), and the sphere refines them through use.
 

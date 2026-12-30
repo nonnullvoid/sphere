@@ -2,7 +2,7 @@
 
 How a sphere fits around the human's days: when it orients them, when it wraps up, how it learns their pattern without holding them to it, and how work done without them reaches them when they're there.
 
-_Status tags: **proven** (exercised in real daily use) · **advanced** (opt-in, proven but with sharp edges) · **unexercised** (designed, not yet used in practice). This chapter holds the architecture: what's guaranteed, how the parts fit and why. The mechanics live in the frames it links to._
+_This chapter holds the architecture: what's guaranteed, how the parts fit and why. The mechanics live in the frames it links to._
 
 ---
 
@@ -12,14 +12,14 @@ The human lives in real time; the sphere lives on its last grounded state (see [
 
 ## The parts
 
-| Part | Status | Mechanics |
-|---|---|---|
-| **Anchors** (morning, midday, wrap, weekly) and the morning signal | **proven** | [daily-cadence](../common/core/protocol/frames/human-rhythm/daily-cadence.md) |
-| **The forgotten wrap**, with optional scheduling | **proven** | [daily-cadence](../common/core/protocol/frames/human-rhythm/daily-cadence.md#the-forgotten-wrap) |
-| **The real clock** | **proven** | [daily-cadence](../common/core/protocol/frames/human-rhythm/daily-cadence.md#the-real-clock) |
-| **The human's pattern** | _unexercised_ | [daily-cadence](../common/core/protocol/frames/human-rhythm/daily-cadence.md#the-humans-pattern) |
-| **The ground line** (what's waiting, after every ground) | **proven** | [reaching-the-human](../common/core/protocol/frames/human-rhythm/reaching-the-human.md#where-waiting-work-shows-up) |
-| **Reaching a human who's present**: waiting entries, the escalation order, the after-hours lean | _unexercised_ | [reaching-the-human](../common/core/protocol/frames/human-rhythm/reaching-the-human.md) |
+| Part | Mechanics |
+|---|---|
+| **Anchors** (morning, midday, wrap, weekly) and the morning signal | [daily-cadence](../common/core/protocol/frames/human-rhythm/daily-cadence.md) |
+| **The forgotten wrap**, with optional scheduling | [daily-cadence](../common/core/protocol/frames/human-rhythm/daily-cadence.md#the-forgotten-wrap) |
+| **The real clock** | [daily-cadence](../common/core/protocol/frames/human-rhythm/daily-cadence.md#the-real-clock) |
+| **The human's pattern** | [daily-cadence](../common/core/protocol/frames/human-rhythm/daily-cadence.md#the-humans-pattern) |
+| **The ground line** (what's waiting, after every ground) | [reaching-the-human](../common/core/protocol/frames/human-rhythm/reaching-the-human.md#where-waiting-work-shows-up) |
+| **Reaching a human who's present**: waiting entries, the escalation order, the after-hours lean | [reaching-the-human](../common/core/protocol/frames/human-rhythm/reaching-the-human.md) |
 
 **Builds choose their anchors.** The base build ships the wrap and the ground line; morning, midday and weekly come with richer builds.
 
@@ -44,7 +44,7 @@ Whatever a build ships, these hold:
 - **[Modes](modes.md#the-parts):** supervised and unattended work is what needs reaching the human.
 - **[Work](work.md#witness-optional):** the anchors are where growth becomes visible. A witness layer listens at the wrap and the weekly look; rhythm itself scores nothing.
 
-## Senses and commands — _unexercised_
+## Senses and commands
 
 **Senses:** `day-started`, `day-wrapped` and `waiting-on-human` are core moments that several frames hook; `week-reviewed` and `wrap-missed` complete the set. Each is defined, with when it fires, in its frame.
 

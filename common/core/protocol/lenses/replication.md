@@ -2,7 +2,7 @@
 lens: replication
 summary: "How one sphere can start another. The way of working travels; your life stays home."
 version: 1
-version_note: First draft. Data stays home, protocol travels; seeds are built from an allowlist; what arrives is untrusted until accepted; every sphere has a stable identity. Mostly unexercised.
+version_note: First draft. Data stays home, protocol travels; seeds are built from an allowlist; what arrives is untrusted until accepted; every sphere has a stable identity.
 derives_from: practice in spheres in daily use (seeding, by script); spec/replication.md
 status: drafting
 updated: 2026-11-13
@@ -13,7 +13,7 @@ frames: [export-contract, sphere-identity]
 
 # Data stays home, protocol travels
 
-_Mostly unexercised. Seeding a new sphere from an existing one has been run by script, in a sphere in daily use. Taking things in from another sphere, comparing spheres, trusting another sphere and joining a network haven't been tried; they're written down so the design is clear before it's built._
+_Trusting another sphere and joining a network aren't built yet; they're written down so the design is clear first._
 
 **A sphere holds two very different kinds of thing.** Its **shape** is how it works: lenses about sphere mechanics, frames, registries, templates, the tooling that checks it. Its **substance** is the human's life: their work, knowledge, principles, history. The shape can be shared, and that's how a good idea in one sphere reaches another. The substance never leaves.
 
