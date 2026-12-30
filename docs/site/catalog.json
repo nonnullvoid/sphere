@@ -2,7 +2,7 @@
   "page": {
     "intro": {
       "lede": "Sphere is a folder you share with an AI.",
-      "text": "Lenses hold why. Frames hold how. Both are plain files, open to you and to your AI."
+      "text": "AI is far more useful when it knows how you see the world and what matters to you. Sphere writes that down as Lenses and Frames. A Lens holds the why. The Frames under it hold the how."
     },
     "pieces": [
       {
@@ -28,25 +28,37 @@
     ],
     "shows": "Every lens and frame Sphere ships with, and the choices made in each. Open any of them to read the file the AI reads.",
     "builds": {
+      "label": "Build",
+      "shown": "In this view",
       "ask": "Choose a build to see what it comes with.",
       "list": [
         {
+          "id": "all",
+          "icon": "layers",
+          "name": "All",
+          "line": "Every lens and frame Sphere ships with."
+        },
+        {
           "id": "base",
+          "icon": "circle-dot",
           "name": "Base",
           "line": "Every sphere has this: work, ideas, facts, learning and the guardrails."
         },
         {
           "id": "code",
+          "icon": "code",
           "name": "Code",
           "line": "Base, plus building software with AI."
         },
         {
           "id": "life",
+          "icon": "heart",
           "name": "Life",
           "line": "Base, plus your whole life, habits and what you believe."
         },
         {
           "id": "simple",
+          "icon": "feather",
           "name": "Simple",
           "line": "Base, for someone new to all this: plain words, saving that just happens. No new lenses."
         }
@@ -54,7 +66,7 @@
     },
     "own": {
       "title": "Make your own",
-      "ask": "Want only some of this? Copy this to your AI.",
+      "ask": "Keep just the parts you want. Copy this to your AI: it shows you every lens in plain words, asks which ones are for you, and builds a sphere with those. The ones a sphere needs to work stay in.",
       "prompt": "Set up a sphere for me from github.com/nonnullvoid/sphere. Show me its lenses in\nplain words and ask which ones I want. Keep every lens about how a sphere works,\nthen make my own build with the ones I pick, following assemble.md."
     }
   },
