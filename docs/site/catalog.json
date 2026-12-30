@@ -83,7 +83,7 @@
         },
         {
           "slug": "work-tracking",
-          "icon": "signpost"
+          "icon": "check-circle"
         },
         {
           "slug": "knowledge",
@@ -122,7 +122,7 @@
       "lenses": [
         {
           "slug": "human-is-highest",
-          "icon": "user-check"
+          "icon": "crowned"
         },
         {
           "slug": "modes",
@@ -142,7 +142,7 @@
         },
         {
           "slug": "sphere-framework",
-          "icon": "blocks"
+          "icon": "sphere-mark"
         },
         {
           "slug": "readable-substrate",
@@ -183,7 +183,7 @@
       "lenses": [
         {
           "slug": "philosophy",
-          "icon": "lamp"
+          "icon": "brain"
         },
         {
           "slug": "values",
@@ -199,7 +199,7 @@
     }
   ],
   "frames": {
-    "focus-nodes": "notebook-pen",
+    "focus-nodes": "focus-filled",
     "focus-holds": "hand",
     "focus-tree": "list-tree",
     "work-breakdown": "network",
@@ -209,12 +209,12 @@
     "knowledge-capture": "inbox",
     "knowledge-compile": "refresh-cw",
     "say-how-sure": "percent",
-    "idea-nodes": "sticky-note",
+    "idea-nodes": "idea-filled",
     "daily-cadence": "calendar-days",
     "reaching-the-human": "bell",
-    "projection-registry": "layout-grid",
+    "projection-registry": "views-filled",
     "projection-freshness": "clock",
-    "projection-serving": "mouse-pointer-click",
+    "projection-serving": "server",
     "projection-templates": "copy",
     "skill-progress": "chart-no-axes-column-increasing",
     "adapt-to-level": "sliders-vertical",
@@ -223,7 +223,7 @@
     "growth-ledger": "trophy",
     "growth-themes": "gamepad-2",
     "agent-definitions": "id-card",
-    "trust-ladder": "footprints",
+    "trust-ladder": "certificate",
     "circuit-breakers": "octagon-x",
     "outbound-guard": "send",
     "destructive-actions-ask": "trash-2",
@@ -232,10 +232,10 @@
     "external-tools-untrusted": "globe-lock",
     "principle-guard": "shield",
     "operating-modes": "toggle-right",
-    "collaboration-modes": "users",
+    "collaboration-modes": "yin-yang",
     "persona": "smile",
     "sphere-authoring": "pencil-ruler",
-    "state-machine": "history",
+    "state-machine": "states",
     "check-shared-state": "eye",
     "without-git": "unplug",
     "crystallization": "gem",
@@ -245,9 +245,9 @@
     "node-names": "tag",
     "kinds-of-file": "files",
     "capability-manifest": "table-of-contents",
-    "protocol-registry": "message-square-text",
+    "protocol-registry": "barcode",
     "reactions": "zap",
-    "startup-bundle": "rocket",
+    "startup-bundle": "power",
     "structure-check": "stethoscope",
     "manifest-check": "list-checks",
     "export-contract": "package-open",
