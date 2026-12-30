@@ -61,7 +61,7 @@
   "groups": [
     {
       "id": "for-you",
-      "name": "What it does for you",
+      "name": "Features",
       "line": "The parts you'll notice day to day.",
       "lenses": [
         {
@@ -104,7 +104,7 @@
     },
     {
       "id": "how",
-      "name": "How it works",
+      "name": "Internals",
       "line": "The rules underneath that keep it trustworthy.",
       "lenses": [
         {
@@ -148,7 +148,7 @@
     },
     {
       "id": "code",
-      "name": "Added by Code",
+      "name": "Code",
       "line": "For building software with AI.",
       "build": "code",
       "lenses": [
@@ -164,7 +164,7 @@
     },
     {
       "id": "life",
-      "name": "Added by Life",
+      "name": "Life",
       "line": "For your whole life, habits and what you believe.",
       "build": "life",
       "lenses": [
