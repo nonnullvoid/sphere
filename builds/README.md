@@ -4,10 +4,10 @@ A build is a ready-to-assemble sphere: a folder of only what it adds, laid over 
 
 | Build | What it is |
 |---|---|
-| [Base](base/) · `base` | Everything a sphere needs: focus, work, knowledge, ideas, literacy, a growth ledger, and the Today and Work pages. Every other build extends it |
-| [Life](life/) · `life` | Base, for a whole life: life areas and habits, a Life page, the morning and weekly anchors, and a place for what you come to see and value |
-| [Code](code/) · `code` | Base, for software engineering with AI: an agentic-engineering stance, the PR runbook, gates for agents doing code work, worktree lanes, meetings, and a record of your codebases |
-| [Simple](simple/) · `simple` | Base, for someone who's never used a tool like this: plain words only, saving that just happens, and two pages (Home and My things). |
+| [Base Sphere](base/) · `base` | Everything a sphere needs: focus, work, knowledge, ideas, literacy, a growth ledger, and the Today and Work pages. Every other build extends it |
+| [Life Sphere](life/) · `life` | Base Sphere, for a whole life: life areas and habits, a Life page, the morning and weekly anchors, and a place for what you come to see and value |
+| [Code Sphere](code/) · `code` | Base Sphere, for software engineering with AI: an agentic-engineering stance, the PR runbook, gates for agents doing code work, worktree lanes, meetings, and a record of your codebases |
+| [Simple Sphere](simple/) · `simple` | Base Sphere, for someone who's never used a tool like this: plain words only, saving that just happens, and two pages (Home and My things) |
 
 ## How a build is put together
 

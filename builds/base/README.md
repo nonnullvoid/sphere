@@ -1,4 +1,4 @@
-# base
+# Base Sphere
 
 _Build 1.0.0 · SPHERE-ARCH 1.0_
 

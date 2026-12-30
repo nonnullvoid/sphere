@@ -2,18 +2,20 @@
 
 **Let AI grow beyond the chat. Shape it into your second self.**
 
-Sphere is a structured space you share with AI. It learns and grows by capturing your decisions, thought process and habits, so any conversation picks up where you left off. And it only learns something about you when you've said yes.
+Sphere is a structured space you share with AI: a folder on your computer that holds your work, your decisions and how you think. The more you shape it together, the better it fits you. And it only learns something about you when you've said yes.
 
 Works with Claude Code, Codex or any AI tool that reads `AGENTS.md`. Open source, Apache 2.0.
+
+**New here?** [See it in action](https://rutvijshah.com/content/sphere) · [Understand how it works](https://rutvijshah.com/content/sphere/concepts), one picture at a time · [Browse the Catalog](https://rutvijshah.com/content/sphere/catalog), every lens and frame it can come with
 
 ---
 
 ## Who it's for
 
-- **You code with AI all day.** It knows your codebases, your conventions and the threads you have open, so a new session picks up mid-task instead of rediscovering your repo. → [Code](builds/code/)
-- **You use AI at work, and keep re-explaining things.** Your projects, the people involved and what was decided stay put between chats, so you stop pasting the same background in. → [Base](builds/base/)
-- **You want one command center for your life.** Every project in one place (the move, the taxes, the side project, the health goal) instead of a separate chat for each that forgets the others. → [Life](builds/life/)
-- **You're learning with AI.** It keeps track of what you understand, explains at your level, and keeps the explanations worth keeping. → [Base](builds/base/)
+- **You code with AI all day.** It knows your codebases, your conventions and the threads you have open, so a new session picks up mid-task instead of rediscovering your repo. → [Code Sphere](builds/code/)
+- **You use AI at work, and keep re-explaining things.** Your projects, the people involved and what was decided stay put between chats, so you stop pasting the same background in. → [Base Sphere](builds/base/)
+- **You want one command center for your life.** Every project in one place (the move, the taxes, the side project, the health goal) instead of a separate chat for each that forgets the others. → [Life Sphere](builds/life/)
+- **You're learning with AI.** It keeps track of what you understand, explains at your level, and keeps the explanations worth keeping. → [Base Sphere](builds/base/)
 - **You use ChatGPT or Claude in the browser, and suspect there's a better way.** There is: an AI that works from a folder that's yours, instead of a chat that forgets. [Get started](#get-started) shows the one new step.
 - **You know second brains and life OSes.** This is a different take on one, built around your understanding rather than around automating you. See [a different take](#a-different-take-on-the-second-brain).
 
@@ -68,7 +70,7 @@ It's all plain files on your computer, so you can open the folder and read every
 
 **Sphere runs in an AI tool that can work with files on your computer,** such as [Claude Code](https://claude.com/claude-code) or Codex, rather than in a browser chat. If you've only used the chat apps, that's the one new step. The first conversation does the rest.
 
-**Download a build** and unzip it: [Base](https://github.com/nonnullvoid/sphere/releases/latest/download/sphere-base.zip) · [Life](https://github.com/nonnullvoid/sphere/releases/latest/download/sphere-life.zip) · [Code](https://github.com/nonnullvoid/sphere/releases/latest/download/sphere-code.zip) · [Simple](https://github.com/nonnullvoid/sphere/releases/latest/download/sphere-simple.zip) ([which one?](#choosing-a-build)). You get a folder called `sphere`. Put it wherever you like, open it in your AI tool and say hello.
+**Download a build** and unzip it: [Base Sphere](https://github.com/nonnullvoid/sphere/releases/latest/download/sphere-base.zip) · [Life Sphere](https://github.com/nonnullvoid/sphere/releases/latest/download/sphere-life.zip) · [Code Sphere](https://github.com/nonnullvoid/sphere/releases/latest/download/sphere-code.zip) · [Simple Sphere](https://github.com/nonnullvoid/sphere/releases/latest/download/sphere-simple.zip) ([which one?](#choosing-a-build)). You get a folder called `sphere`. Put it wherever you like, open it in your AI tool and say hello.
 
 **Or make one from the repository:**
 
@@ -96,10 +98,10 @@ Each build also comes with a few **pages:** small dashboards your sphere opens i
 
 | Build | For | What you get | Pages | How it talks |
 |---|---|---|---|---|
-| [**Base**](builds/base/) | Anyone; start here | All your projects in one place, plus what's true in your world, your ideas, what you're learning, and a record of wins | Today, Work | Plain, and names its parts when you want to know |
-| [**Life**](builds/life/) | Running your whole life from one place | Base, plus life areas and habits, morning and weekly check-ins, and a place for what you come to value | Today, Work, Life | As Base |
-| [**Code**](builds/code/) | Software engineering with AI | Base, plus a record of your codebases, a pull-request runbook, gates for agents doing code work, worktree lanes, meetings | Today, Work | Technical |
-| [**Simple**](builds/simple/) | Someone who's never used a tool like this | Base, with plain words only, saving that just happens, and no permission prompts for its own tools | Home, My things | Plain words only |
+| [**Base Sphere**](builds/base/) | Anyone; start here | All your projects in one place, plus what's true in your world, your ideas, what you're learning, and a record of wins | Today, Work | Plain, and names its parts when you want to know |
+| [**Life Sphere**](builds/life/) | Running your whole life from one place | Base Sphere, plus life areas and habits, morning and weekly check-ins, and a place for what you come to value | Today, Work, Life | As Base Sphere |
+| [**Code Sphere**](builds/code/) | Software engineering with AI | Base Sphere, plus a record of your codebases, a pull-request runbook, gates for agents doing code work, worktree lanes, meetings | Today, Work | Technical |
+| [**Simple Sphere**](builds/simple/) | Someone who's never used a tool like this | Base Sphere, with plain words only, saving that just happens, and no permission prompts for its own tools | Home, My things | Plain words only |
 
 Every build is assembled from [`common/`](common/): the same core, the same files, the same rules. [`builds/`](builds/) says how.
 
@@ -132,7 +134,7 @@ A sphere keeps its shape (how it works: what it understands about working well, 
 
 ## Going deeper
 
-[ARCHITECTURE.md](ARCHITECTURE.md) is the overview: what's in a sphere and how it runs. [`spec/`](spec/) has a chapter per concern, from focus and work to how a sphere grows and how spheres share with each other. [BUILDING.md](BUILDING.md) is for making a build of your own.
+[The Catalog](docs/site/CATALOG.md) lists every lens and frame, one line each. [ARCHITECTURE.md](ARCHITECTURE.md) is the overview: what's in a sphere and how it runs. [`spec/`](spec/) has a chapter per concern, from focus and work to how a sphere grows and how spheres share with each other. [BUILDING.md](BUILDING.md) is for making a build of your own.
 
 Sphere began as a folder where an AI could keep what it needed to remember, and everything here grew from using it. It works with the open Agent Skills format, and any AI tool that reads `AGENTS.md`.
 
