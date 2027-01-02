@@ -1,6 +1,6 @@
 {
   "build": "life",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "architecture": "SPHERE-ARCH 1.0",
   "extends": "base",
   "summary": "Base, for a whole life: life areas and habits, a Life page, the morning and weekly anchors, and a place for what you come to see and value.",

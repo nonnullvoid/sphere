@@ -1,6 +1,6 @@
 # Life Sphere
 
-_Build 1.0.0 · SPHERE-ARCH 1.0 · extends [base](../base/)_
+_Build 1.0.1 · SPHERE-ARCH 1.0 · extends [base](../base/)_
 
 Base, for a whole life rather than one project. Everything in base, plus:
 

@@ -1,6 +1,6 @@
 # Base Sphere
 
-_Build 1.0.0 · SPHERE-ARCH 1.0_
+_Build 1.0.1 · SPHERE-ARCH 1.0_
 
 The week-one starter, and the build every other one derives from. It ships the whole common protocol set (17 lenses with their frames), an empty slot for the human's principles, one persona (*Companion*), two operating modes (*everyday*, *planning*), seven layers (focus, work, knowledge, ideas, literacy, witness, projections) and two views (*Today* and *Work*).
 

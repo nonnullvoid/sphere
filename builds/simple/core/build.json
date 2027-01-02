@@ -1,6 +1,6 @@
 {
   "build": "simple",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "architecture": "SPHERE-ARCH 1.0",
   "extends": "base",
   "summary": "Base, for someone who has never used a tool like this: plain words only, saving that just happens, and two pages to see their things.",

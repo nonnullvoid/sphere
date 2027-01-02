@@ -94,7 +94,7 @@ Or let your AI do it: open the cloned `sphere-repo` folder in your AI tool and a
 
 **You'll need** an AI tool that can read files and run commands in a folder, Python 3.9 or later for the sphere's scripts, and git for undo and history (recommended).
 
-**Keeping it current:** clone the repository if you downloaded a build, and after a `git pull` in `~/sphere-repo`, `~/sphere-repo/scripts/update-sphere ~/sphere` brings your sphere's tools up to date. It changes nothing you and your AI have written.
+**Keeping it current:** clone the repository if you downloaded a build, and after a `git pull` in `~/sphere-repo`, `~/sphere-repo/scripts/update-sphere ~/sphere` brings your sphere's tools up to date. It changes nothing you and your AI have written. For everything else that's new, each [release](https://github.com/nonnullvoid/sphere/releases) has a message to paste into your sphere, and it proposes the changes to you.
 
 ---
 

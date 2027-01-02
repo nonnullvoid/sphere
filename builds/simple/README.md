@@ -1,6 +1,6 @@
 # Simple Sphere
 
-_Build 1.0.0 · SPHERE-ARCH 1.0 · extends [base](../base/)_
+_Build 1.0.1 · SPHERE-ARCH 1.0 · extends [base](../base/)_
 
 Base, for someone who has never used a tool like this. Everything in base, with nothing technical in the way:
 

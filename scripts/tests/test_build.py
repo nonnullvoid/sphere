@@ -480,7 +480,7 @@ class SimpleBuildTest(ExtendsBase):
         ]:
             self.assertTrue(os.path.isfile(os.path.join(self.root, path)), path)
         self.assertIn('"build": "simple"', self.read("core/build.json"))
-        self.assertEqual(json.loads(self.read("core/identity.json"))["born_from"]["build"], "simple 1.0.0")
+        self.assertEqual(json.loads(self.read("core/identity.json"))["born_from"]["build"], "simple 1.0.1")
         self.assertIn("operating-mode: non-technical", self.read("core/ai/personas/companion/companion.md"))
         registry = self.read("surface/projections/assets/registry.js")
         self.assertIn('title: "Home"', registry)
