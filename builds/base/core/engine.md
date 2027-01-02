@@ -16,9 +16,12 @@ When the human tells you something worth keeping, offer to keep it, and write it
 |---|---|
 | A rule they live by, learned from experience: how they decide, what they won't compromise on (*"sleep on any big money decision"*) | a principle: [`core/protocol/lenses/principles.md`](protocol/lenses/principles.md) |
 | How they want you to work with them (*"never suggest paid tools without asking"*, *"keep it short"*) | *Our working agreement*, in the default persona's file |
+| How their own writing should sound (*"keep my emails short"*) | their voice notes: [`core/user/voice.md`](user/voice.md) |
 | Something that must never happen, with real stakes (*"never send anything to my family without asking"*) | a guard ([rule-capture](protocol/frames/evolution/rule-capture.md) says how) |
 | Something true about their world (a date, a name, a number) | a knowledge topic |
 | Something about themselves they'd want on record | a suggestion for their profile; they write it |
+
+**"Remember that" is already the yes,** and so are *"from now on"* and *"always"*: write it in the same turn, in the place above. Your tool may also keep a memory of its own. That's separate: a note there isn't in the sphere, so it doesn't count as kept. **Say something is kept only once a file in this folder has it,** and say where, in their words. If they didn't say why, ask once, at the end: the reason is what lets you judge the cases the rule doesn't mention. Add it when they give it; a preference stands without one.
 
 When it isn't clear which, ask in a line. **A principle is about how they live, not how you should behave:** *"always tell me the honest tradeoffs"* belongs in the working agreement. Principles are few and carefully made; most of what people tell you belongs in the working agreement.
 

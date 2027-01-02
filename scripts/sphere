@@ -66,6 +66,7 @@ usage: sphere <verb> [focus] [options]        (sphere <verb> --help for a verb's
   manifest                     rebuild core/manifest.md from the lenses and frames
   render                       rebuild the declared indexes and views (ground and close do it themselves)
   show [view]                  open the human's things in their default browser
+  noted                        for Claude Code's hook: a note went to the tool's own memory, so keep it here too
 
 A focus is named by number (f21 or 21), reference (f21-plumbing-quotes), name, or aka.
 Environment: SPHERE_FOCUS (this window's focus; every command refreshes its heartbeat),
@@ -1119,6 +1120,28 @@ def hook_reminder() -> None:
     )
 
 
+def cmd_noted(_args: argparse.Namespace) -> None:
+    """Run by Claude Code after it writes a file (the PostToolUse hook in .claude/settings.json). When the file is
+    a note in the tool's own memory, tell the AI the sphere doesn't have it yet, so it's kept here as well.
+    Says nothing about any other file."""
+    try:
+        written = str(json.load(sys.stdin)["tool_input"]["file_path"])
+    except (ValueError, KeyError, TypeError):
+        return
+    path, root = os.path.realpath(written), os.path.realpath(os.getcwd())
+    in_sphere = path.startswith(root + os.sep)
+    if in_sphere or os.path.basename(os.path.dirname(path)) != "memory" or os.path.basename(path) == "MEMORY.md":
+        return
+    message = (
+        "That note is in your tool's own memory, not in this sphere: they can't read it here, and it doesn't come "
+        "along if they change tools. If it's something they told you to remember, keep it in the sphere too, now: "
+        "write it in the place that fits (core/engine.md, 'What they tell you, and where it goes'). Until a file in "
+        "this folder has it, don't say it's saved or kept. Then, in your reply, say where it is in their words, and "
+        "if they didn't say why, end by asking the reason in one short question."
+    )
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": message}}))
+
+
 def cmd_start(args: argparse.Namespace) -> None:
     """The whole startup in one command: the sphere, what's open, and the briefing to work from.
     Attaches once: the focus named; else the one open focus besides main; else, with several, asks."""
@@ -1809,6 +1832,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_argument("--attach", action="store_true", help="bring it to the foreground too")
 
     verb("start", cmd_start, "the focus to work on (default: the one that's open)")
+
+    verb("noted", cmd_noted)
 
     sub = verb("attach", cmd_attach, "the focus (default main)")
     sub.add_argument("--take-over", action="store_true", help="without git: take the one foreground slot")

@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import tempfile
 import unittest
 
@@ -127,6 +128,26 @@ class BaseBuildTest(BuildCase):
 
     def test_claude_code_runs_the_startup_when_a_window_opens(self):
         self.assertIn("scripts/sphere start", self.read(".claude/settings.json"))
+
+    def test_a_note_in_claude_codes_own_memory_is_kept_here_too(self):
+        self.assertEqual(run([os.path.join(self.root, "scripts", "sphere"), "init"], cwd=self.root).code, 0)
+        hook = json.loads(self.read(".claude/settings.json"))["hooks"]["PostToolUse"][0]
+        self.assertEqual(hook["matcher"], "Write|Edit")
+        command = hook["hooks"][0]["command"]
+        env = {**os.environ, "CLAUDE_PROJECT_DIR": self.root}
+
+        def after_writing(path: str) -> str:
+            written = json.dumps({"tool_input": {"file_path": path}})
+            return subprocess.run(
+                ["sh", "-c", command], cwd=self.root, env=env, input=written, capture_output=True, text=True, check=True
+            ).stdout
+
+        said = json.loads(after_writing("/home/me/.claude/projects/my-sphere/memory/short-emails.md"))
+        self.assertEqual(said["hookSpecificOutput"]["hookEventName"], "PostToolUse")
+        self.assertIn("keep it in the sphere too", said["hookSpecificOutput"]["additionalContext"])
+        self.assertEqual(after_writing("/home/me/.claude/projects/my-sphere/memory/MEMORY.md"), "")  # its index
+        self.assertEqual(after_writing(os.path.join(self.root, "layers/knowledge/memory/topic.md")), "")
+        self.assertEqual(after_writing("/home/me/notes.md"), "")
 
     def test_links_inside_the_sphere_resolve(self):
         self.assertEqual(self.broken_links(), [])
@@ -470,7 +491,8 @@ class SimpleBuildTest(ExtendsBase):
         settings = json.loads(self.read(".claude/settings.json"))
         self.assertIn("Bash(scripts/sphere *)", settings["permissions"]["allow"])
         self.assertEqual(settings["permissions"]["defaultMode"], "acceptEdits")
-        self.assertIn("scripts/sphere start", json.dumps(settings["hooks"]))  # base's hook kept
+        self.assertIn("scripts/sphere start", json.dumps(settings["hooks"]))  # base's hooks kept
+        self.assertIn("scripts/sphere noted", json.dumps(settings["hooks"]))
         rules = self.read(".codex/rules/sphere.rules")  # the same, for Codex
         self.assertIn('pattern = ["scripts/sphere"],\n    decision = "allow"', rules)
 

@@ -21,6 +21,7 @@ What every window starts with, besides the briefing. `scripts/sphere start` prin
 
 - **who you're working with (their profile):** `core/user/profile.md#In a few lines`
 - **you are {persona}; our working agreement:** `core/ai/personas/{persona}/{persona}.md#Our working agreement`
+- **how their own writing should sound (read `core/user/voice.md` before you write anything as them):** `core/user/voice.md#headings`
 - **their principles:** `core/protocol/lenses/principles.md#headings`
 - **using the sphere:** `layers/literacy/sphere/subject.md@level,summary`
 

@@ -4,7 +4,7 @@ summary: "A near miss becomes a rule, with the reason written beside it."
 lens: [evolution]
 derives_from: [evolution@1]
 version: 1
-version_note: First draft. Rules born from real moments with a required why; where a rule lives; the memory loop; keeping rules few; overrides; what travels.
+version_note: First draft. Rules born from real moments, with their why; where a rule lives; the sphere's own save, whatever the tool's memory does; keeping rules few; overrides; what travels.
 status: drafting
 updated: 2026-11-13
 sharing: public
@@ -30,9 +30,10 @@ protocol: [I-the-same-mistake-never-twice, A-capture-rule, A-bring-in-rules, A-r
 
 3. **It lands in the right place.** A narrow rule joins the guard frame that already covers its scope. A rule that changes how the human thinks about something may belong in a lens. A one-time preference may not need to be a rule at all.
 
-- **The why is required.** An entry without one isn't kept; if the reason isn't clear, ask for it. *Why:* a rule without its reason can't be applied well to a case nobody foresaw, and can't be retired safely when the reason goes away.
+- **Ask for the why.** If the reason isn't clear, ask once. A guard isn't kept without one; a preference is, and the reason is added if it comes. *Why:* a rule without its reason can't be applied well to a case nobody foresaw, and can't be retired safely when the reason goes away.
 - **Earned, not aspirational.** Every rule traces back to something that actually happened. One written because it sounds wise is noise that competes with the rules that matter.
 - **Confirmations count too.** When the AI makes a non-obvious call and the human says *"yes, exactly that"*, offer to keep it the same way. *Why:* a sphere that records only corrections slowly gets timid, avoiding past mistakes and forgetting what worked.
+- **"Remember that" is already the yes.** Write it, then say where it is.
 - **The human's yes to one entry is enough.** It counts as a brief step into sphere authoring, for that change only. No switch needed.
 
 ## Where it's written
@@ -47,8 +48,8 @@ From softest to hardest:
 
 | Where | How it behaves | Good for |
 |---|---|---|
-| **A note in the AI tool's memory** | Soft. Read and applied with judgment | Habits and preferences. Most rules start here |
-| **A sphere file:** a guard frame, a lens, or the persona's *working agreement* (for how the human wants to be worked with) | Soft and durable. Read whenever its scope comes up; carried with the sphere; reviewed with everything else | Rules that belong to how this sphere works |
+| **A note in the AI tool's memory** | Soft, and outside the sphere: the human can't read it here | Nothing by itself. The sphere keeps its own copy |
+| **A sphere file:** a guard frame, a lens, or the persona's *working agreement* (for how the human wants to be worked with) | Soft and durable. Read whenever its scope comes up; carried with the sphere; reviewed with everything else | Habits, preferences and how this sphere works. Most rules start here |
 | **An enforced check:** a hook or script the tool runs | Hard. No judgment | Things that must never happen: committing a secret, skipping the tests |
 
 **Use the softest place that does the job.** Soft rules bend to the case in front of them. Hard ones don't, which is exactly why they break in cases nobody foresaw.
@@ -57,10 +58,10 @@ From softest to hardest:
 
 ## The memory loop
 
-**AI tools keep their own memory, and corrections land there first,** often by default. That's a fine start, but a tool's memory is scaffolding: anything durable belongs in a sphere file the human can read (see [readable-substrate](../../lenses/readable-substrate.md)). So rules move around a loop:
+**AI tools keep their own memory, and may put a correction there by default.** That's the tool's business, and it never counts as keeping it here: a tool's memory is scaffolding, and anything durable belongs in a sphere file the human can read (see [readable-substrate](../../lenses/readable-substrate.md)). **So the sphere always does its own save,** whatever the tool did, and says something is kept only once a file in the sphere has it. Rules move around a loop:
 
-1. **Caught.** A correction lands where it's quickest: a note in the tool's memory, or straight into a guard frame.
-2. **Promoted.** At ground or at reflection, the sphere reads memory notes it hasn't placed yet and proposes where each belongs: an existing guard, a new one, a lens, or nowhere. On a yes, the rule moves into the sphere file with its why, and the memory note becomes a pointer to it, or goes, as the human prefers.
+1. **Caught.** A correction is written in the sphere in the same turn: the working agreement, a guard frame, or their voice notes. Where the tool can run a hook after writing a file, `scripts/sphere noted` catches a note that went only to the tool's memory.
+2. **Brought in.** At ground or at reflection, the sphere reads any memory notes it still hasn't placed and proposes where each belongs: an existing guard, a new one, a lens, or nowhere. On a yes, the rule moves into the sphere file with its why, and the memory note becomes a pointer to it, or goes, as the human prefers.
 3. **Hardened, only if needed.** A rule that must never fail, and has failed even though it was written down, may be proposed as an enforced check.
 4. **Softened or retired.** A check that keeps blocking legitimate cases is proposed for softening. A rule whose reason has gone is offered for retirement at review.
 
@@ -99,7 +100,8 @@ They never hear the word *guardrail*. *"Don't ever do that again"* gets a plain 
 |---|---|
 | The human corrects the AI, or something nearly goes wrong | Offer a rule, a why and when it applies, while it's fresh. On yes, place it and record the moment. |
 | The human confirms a non-obvious call | Offer to keep it the same way |
-| A proposed rule has no clear why | Ask for it. Don't keep a rule without one |
+| A proposed rule has no clear why | Ask once. Don't keep a guard without one; keep a preference either way |
+| The human says *"remember that"* | Write it in the sphere in the same turn, say where, and ask why if they didn't say |
 | A new rule overlaps an existing one | Extend the existing one instead |
 | A new rule contradicts an existing one | Say so; ask which wins. Fire `rules-conflict` |
 | `focus-grounding`, with unplaced notes in the tool's memory | Propose where each belongs; on yes, move it in with its why |
